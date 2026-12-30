@@ -15,7 +15,8 @@ or a message without your click.
 
 [What it does](#what-it-does) · [Screenshots](#screenshots) · [Quick start](#quick-start) ·
 [Guide](#guide) · [Privacy](#privacy) · [Use it responsibly](#use-it-responsibly) ·
-[Limits](#limits) · [Development](#development) · [Credits](#credits) · [Full reference](docs/reference.md)
+[Limits](#limits) · [Development](#development) · [Credits](#credits) · [License](#license) ·
+[Full reference](docs/reference.md)
 
 ## What it does
 
@@ -275,3 +276,8 @@ How scoring, sources, rate limits, caching and backups work is in [docs/referenc
   [Frankfurter](https://frankfurter.dev).
 - The freehire.me search parameters were found in
   [ai-job-search](https://github.com/ai-job-search-dev/ai-job-search)'s `freehire-search` skill.
+
+## License
+
+[MIT](LICENSE). The sample job postings in `tests/fixtures/` belong to the sites they came from and are
+there for the tests only.
