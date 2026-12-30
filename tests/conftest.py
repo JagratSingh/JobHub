@@ -1,7 +1,16 @@
 import asyncio
+import os
+import tempfile
 
 import pytest
 from fastapi.testclient import TestClient
+
+# Inside the app's container these name the real data folder, database and keys. No test may see
+# them, and app.db reads them on import, so they go before any test file imports the app.
+_scratch = tempfile.TemporaryDirectory(prefix="jobhub-tests-", ignore_cleanup_errors=True)
+os.environ["JOBHUB_DATA"] = _scratch.name
+for _name in ("JOBHUB_DB_DIR", "ADZUNA_APP_ID", "ADZUNA_APP_KEY", "TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID"):
+    os.environ.pop(_name, None)
 
 
 class FakeClock:
@@ -48,8 +57,6 @@ def env(tmp_path, monkeypatch):
     monkeypatch.setattr(db, "DB_DIR", None)
     monkeypatch.setattr(discover, "SEED_CSV", tmp_path / "no-seed.csv")
     monkeypatch.setattr(discover, "COMPANIES_CSV", tmp_path / "no-companies.csv", raising=False)
-    monkeypatch.delenv("ADZUNA_APP_ID", raising=False)
-    monkeypatch.delenv("ADZUNA_APP_KEY", raising=False)
     # Fixtures carry fixed posting dates; the age limit has its own tests, which switch it on.
     monkeypatch.setitem(db.DEFAULT_SETTINGS, "max_age_days", 0)
     db.kv_clear()
