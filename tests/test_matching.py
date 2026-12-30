@@ -3,7 +3,7 @@ from datetime import date
 from app import matching as m
 from app import resume
 from app.discover import parse_company_url
-from app.skills import extract_skills
+from app.skills import canonical, extract_skills, mentions
 
 COMMON_SKILLS = [
     "Angular", "Apache Superset", "AWS Bedrock", "Azure", "Azure Blob Storage", "Azure Data Factory", "Bull",
@@ -39,6 +39,23 @@ def test_no_false_positives_for_ambiguous_names():
 def test_ambiguous_names_match_in_real_context():
     found = set(extract_skills("Languages: Go, R, Swift. Tools: Express framework, Apache Spark, MS Excel"))
     assert {"Go", "R", "Swift", "Express", "Spark", "Excel"} <= found
+
+
+def test_spring_the_framework_is_not_the_season():
+    for text in ("Java, Spring, Hibernate", "Java and Spring", "SPRING / STRUTS", "Spring 5 with JPA",
+                 "Fall in love with our stack: Spring Security, Spring Cloud", "a Spring based service",
+                 "Winter project in Spring Boot", "core java, spring and hibernate", "apis using spring/springboot",
+                 "ruby, spring We are hiring", "spring mvc", "java spring developer"):
+        assert "Spring" in extract_skills(text), text
+    for text in ("more hours in spring if you like", "We spring into action", "Spring into action with us",
+                 "Internship, Spring 2027", "Winter 2026 - Spring 2027", "WINTER/SPRING/SUMMER 2026",
+                 "our Fall, Spring, and Summer cohorts", "Spring internship", "in late spring 2026",
+                 "obsolete by next spring. Learn Java", "Starting this spring, Java teams grow",
+                 "e.g. spring planning, daily standups", "therapy through Spring Health", "Silver Spring, MD"):
+        assert "Spring" not in extract_skills(text), text
+    # the wrong ones do not add to a skill that is really asked for, and what I type is still known
+    assert mentions("Spring Health. Java, Spring and Spring Cloud. Starts in Spring 2027.", ["Spring"]) == {"Spring": 2}
+    assert canonical("spring") == "Spring"
 
 
 def test_keyword_derivation():

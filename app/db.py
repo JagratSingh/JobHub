@@ -229,7 +229,7 @@ CREATE INDEX IF NOT EXISTS jobs_title  ON jobs(title COLLATE NOCASE);
 CREATE INDEX IF NOT EXISTS jobs_url_direct ON jobs(url_direct);
 """
 
-SCHEMA_VERSION = 13
+SCHEMA_VERSION = 14
 BACKUPS_KEPT = 3
 
 # Starting values. The resume upload overwrites roles and keywords later; nothing here is
@@ -590,8 +590,13 @@ def _step_13(conn: sqlite3.Connection) -> None:
     _kv_put(conn, "needs_recompute", True)
 
 
+def _step_14(conn: sqlite3.Connection) -> None:
+    """The season "spring" (and Spring Health) is no longer read as the Java framework: re-score."""
+    _kv_put(conn, "needs_recompute", True)
+
+
 STEPS = {2: _step_2, 3: _step_3, 4: _step_4, 5: _step_5, 6: _step_6, 7: _step_7, 8: _step_8, 9: _step_9,
-         10: _step_10, 11: _step_11, 12: _step_12, 13: _step_13}
+         10: _step_10, 11: _step_11, 12: _step_12, 13: _step_13, 14: _step_14}
 
 
 def _kv_put(conn: sqlite3.Connection, key: str, value: Any) -> None:

@@ -1,5 +1,6 @@
 """Skill dictionary and extraction. No model: aliases matched on word boundaries."""
 import re
+from collections.abc import Iterator
 
 # "Canonical|alias|alias". The canonical name is always an alias of itself.
 _PLAIN = """
@@ -292,16 +293,53 @@ _COMBINED = re.compile(rf"(?<![A-Za-z0-9+#])(?:{_alts})(?![A-Za-z0-9+#]|\.[A-Za-
 _STRICT_RE = [(name, re.compile(pat, flags)) for name, pat, flags in _STRICT]
 _WORD = re.compile(r"[A-Za-z0-9+#.]+")
 
+# "Spring" is also a season, a town (Silver Spring) and a benefits company (Spring Health). In real
+# job ads it is the framework about 98 times in 100, so it counts unless the words beside it say no.
+_SEASON = r"(?:winter|summer|fall|autumn)"
+_NOT_SPRING_BEFORE = re.compile(
+    rf"\b(?:silver[ \t]+|{_SEASON}(?:[ \t]+20[23]\d)?[ \t,/&–-]*(?:\b(?:and|or|to)[ \t]+)?)$", re.I)
+_NOT_SPRING_AFTER = re.compile(
+    rf"[ \t,/&–-]*(?:\b(?:and|or|to|of)[ \t]+)?(?:{_SEASON}|20[23]\d)\b"
+    r"|[ \t]+(?:health|semester|term|quarter|season|break|intern(?:ship)?s?|co-?ops?|into[ \t]+action)\b", re.I)
+# Written small it is more often the season, so it needs a telling word or another skill beside it.
+_SEASON_TALK = re.compile(r"\b(?:this|next|last|late|early|every)[ \t]+$", re.I)
+_SPRING_WORK = re.compile(r"[\s-]+(?:mvc|security|data|cloud|batch|webflux|core|jpa|jdbc|aop|ecosystem|frameworks?"
+                          r"|developers?|engineers?)\b", re.I)
+_LIST_SIGNS = re.compile(r"(?:[\s,/&+|()•·*]|\b(?:and|or|with|using)\b)*", re.I)
+
+
+def _is_framework(text: str, m: re.Match, last: int | None) -> bool:
+    """Whether this "spring" is the Java framework. `last` is where the skill before it ended."""
+    start, end = m.span()
+    near = max(0, start - 30)
+    if _NOT_SPRING_BEFORE.search(text, near, start) or _NOT_SPRING_AFTER.match(text, end):
+        return False
+    if m.group(0) != "spring":
+        return True
+    if _SEASON_TALK.search(text, near, start):
+        return False
+    return bool(_SPRING_WORK.match(text, end)
+                or _COMBINED.match(text, _LIST_SIGNS.match(text, end).end())
+                or (last is not None and _LIST_SIGNS.fullmatch(text, last, start)))
+
+
+def _named(text: str) -> Iterator[tuple[str, str]]:
+    """Each plain dictionary name in the text, in order: (alias as found, canonical name)."""
+    last = None
+    for m in _COMBINED.finditer(text):
+        alias = re.sub(r"[\s-]+", " ", m.group(0).lower())
+        name = _ALIAS.get(alias) or _ALIAS.get(alias.replace(" ", "-"))
+        if not name or (alias == "spring" and not _is_framework(text, m, last)):
+            continue
+        last = m.end()
+        yield alias, name
+
 
 def extract_skills(text: str) -> list[str]:
     """Canonical skill names found in the text, in dictionary order."""
     found: set[str] = set()
-    for m in _COMBINED.finditer(text or ""):
-        alias = re.sub(r"[\s-]+", " ", m.group(0).lower())
-        canonical = _ALIAS.get(alias) or _ALIAS.get(alias.replace(" ", "-"))
-        if not canonical:
-            continue
-        found.add(canonical)
+    for alias, name in _named(text or ""):
+        found.add(name)
         if " " in alias:  # "azure data factory" also means Azure
             for word in _WORD.findall(alias):
                 if word in _ALIAS and len(word) > 2:
@@ -358,10 +396,8 @@ def mentions(text: str, names: list[str]) -> dict[str, int]:
     """How often each of these skills is named in the text, by any alias. Ranks a job's asks."""
     want = {n.lower(): n for n in names}
     counts = {n: 0 for n in names}
-    for m in _COMBINED.finditer(text or ""):
-        alias = re.sub(r"[\s-]+", " ", m.group(0).lower())
-        name = _ALIAS.get(alias) or _ALIAS.get(alias.replace(" ", "-"))
-        if name and name.lower() in want:
+    for _, name in _named(text or ""):
+        if name.lower() in want:
             counts[want[name.lower()]] += 1
     for name, pattern in _STRICT_RE:
         name = "Ruby on Rails" if name == "Rails" else name
