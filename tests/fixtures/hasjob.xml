@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/">
+  <title>All jobs – Hasjob</title>
+  <link href="https://hasjob.co/"/>
+  <link rel="self" href="https://hasjob.co/feed"/>
+  <link rel="search" type="application/opensearchdescription+xml" href="https://hasjob.co/opensearch.xml" title="Hasjob" />
+  <updated>2026-11-10T12:11:19.105332+00:00Z</updated>
+  <id>https://hasjob.co/</id>
+  <icon>https://static.hasjob.co/static/img/hasjob-logo-200x200.png</icon>
+  <author><name>Hasjob</name></author>
+
+  <entry>
+    <title type="text">Digital Marketing Agency</title>
+    <id>https://hasjob.co/hookstech.in/l38x2</id>
+    <link href="https://hasjob.co/hookstech.in/l38x2"/>
+    <updated>2026-11-10T12:11:19.105332+00:00</updated>
+    <published>2026-11-10T12:11:19.105332+00:00</published>
+    <location>Madurai</location>
+    <content type="html">
+      &lt;p&gt;
+          &lt;strong&gt;&lt;a href="https://hookstech.in/"&gt;Azim&lt;/a&gt;&lt;/strong&gt;&lt;br/&gt;Madurai
+      &lt;/p&gt;
+      &lt;p&gt;Hooks Tech, a growth-focused digital partner based in Madurai, Tamil Nadu, helps businesses connect their brand, website, and marketing into one practical growth system. Its BUILD, GROW and SCALE approach covers branding, web development, SEO, paid campaigns, content, automation, and analytics.&lt;/p&gt;
+    </content>
+  </entry>
+<entry>
+    <title type="text">Cybersecurity Intern</title>
+    <id>https://hasjob.co/nestack.com/85q9v</id>
+    <link href="https://hasjob.co/nestack.com/85q9v"/>
+    <updated>2026-11-06T14:16:30.081137+00:00</updated>
+    <published>2026-11-06T14:16:30.081137+00:00</published>
+    <location>Hyderabad, Telangana, India (on-site, no WFH)</location>
+    <content type="html">
+      &lt;p&gt;
+          &lt;strong&gt;&lt;a href="https://nestack.com"&gt;Nestack Technologies Pvt Ltd&lt;/a&gt;&lt;/strong&gt;&lt;br/&gt;Hyderabad, Telangana, India (on-site, no WFH)
+      &lt;/p&gt;
+      &lt;p&gt;Nestack Technologies is hiring 2 Cybersecurity Interns at our Hyderabad office (Hyderabad, Telangana 500062) to help build and validate a platform supporting our healthcare cybersecurity services. Six-month, on-site internship (no work from home). Stipend: INR 12,000 per month for all six months.&lt;/p&gt;
+&lt;p&gt;Responsibilities: research security controls and translate them into platform requirements; perform authorized vulnerability assessments and web/API security testing in test environments; help develop risk assessments, security checklists and reporting workflows; validate findings, recommend fixes and document results; support integrations with security assessment tools.&lt;/p&gt;
+&lt;p&gt;Requirements: studying or recently completed a degree in Cybersecurity, Information Security, Computer Science or a related field; practical understanding of networking, Linux, web/API security, authentication and access controls; hands-on familiarity with Burp Suite, OWASP ZAP, Nmap or Wireshark; security projects, lab work, CTF participation or vulnerability reports; basic Python or scripting preferred.&lt;/p&gt;
+&lt;p&gt;In-person interviews are required. Nestack Technologies does not hire without an in-person interview.&lt;/p&gt;
+&lt;p&gt;Apply here: &lt;a href=&#34;https://neilp.nestack.ai/career/cybersecurity-intern&#34; rel=&#34;nofollow&#34;&gt;https://neilp.nestack.ai/career/cybersecurity-intern&lt;/a&gt;&lt;/p&gt;
+    </content>
+  </entry></feed>

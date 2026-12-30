@@ -1,0 +1,44 @@
+[
+ {
+  "id": "45319f2c-a3dd-f111-84e8-6045bda7a05d",
+  "guid": "45319f2c-a3dd-f111-84e8-6045bda7a05d",
+  "title": "Cloud Engineer",
+  "category": "Software Engineering",
+  "description": "&lt;p&gt;&lt;span style=\"color:#00a2e8;\"&gt;&lt;strong&gt;Summary -&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;We are looking for a Cloud Infrastructure Engineer to build and operate the Azure foundation for our AI workloads and serve as the working bridge between the Cloud Infrastructure and Data teams. You will own Terraform-driven Azure infrastructure, DevOps pipelines, and hands-on platform components, including Azure AI Foundry, Model Context Protocol (MCP) servers, and Databricks.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;span style=\"color:#00a2e8;\"&gt;&lt;strong&gt;Responsibilitie",
+  "pubDate": "Wed, 11 Nov 2026 07:45:33 Z",
+  "jobType": "Full-Time",
+  "location": "Remote",
+  "country": "India",
+  "emailAddress": "apply-1@example.com",
+  "applicationUrl": "https://portal.dynamicsats.com/Application/WebForm/67e1fd07-3ddf-457e-abaa-c35795c4a8cf?portal=5c25501e-af6e-439e-a42b-92792719590d&job=45319f2c-a3dd-f111-84e8-6045bda7a05d&",
+  "link": "https://portal.dynamicsats.com/JobListing/Details/5c25501e-af6e-439e-a42b-92792719590d/45319f2c-a3dd-f111-84e8-6045bda7a05d"
+ },
+ {
+  "id": "5b31d280-d14a-f111-bec6-7ced8d1cf42e",
+  "guid": "5b31d280-d14a-f111-bec6-7ced8d1cf42e",
+  "title": "Golang Developer",
+  "category": "Software Engineering",
+  "description": "&lt;h2 dir=\"ltr\" style=\"font-size:1em;font-family:Inter, sans-serif;scroll-behavior:smooth;box-sizing:border-box;margin:0px;line-height:1.6em;color:#131131;letter-spacing:-0.82px;padding:0px;background-color:#ffffff;\"&gt;&lt;/h2&gt;&lt;div style=\"font-family:Inter, sans-serif;scroll-behavior:smooth;box-sizing:border-box;color:#5a5b75;font-size:16px;background-color:#ffffff;\"&gt;&lt;span style=\"scroll-behavior:smooth;box-sizing:border-box;\"&gt;&lt;strong&gt;&lt;/strong&gt;&lt;/span&gt;&lt;/div&gt;&lt;p&gt;&lt;span style=\"color:#3f48cc;\"&gt;&lt;strong&gt;Technical Skills&lt;/strong&gt;&lt;/span&",
+  "pubDate": "Wed, 30 Sep 2026 11:26:37 Z",
+  "jobType": "Full-Time",
+  "location": "Bengaluru",
+  "country": "India",
+  "emailAddress": "apply-2@example.com",
+  "applicationUrl": "https://portal.dynamicsats.com/Application/WebForm/67e1fd07-3ddf-457e-abaa-c35795c4a8cf?portal=5c25501e-af6e-439e-a42b-92792719590d&job=5b31d280-d14a-f111-bec6-7ced8d1cf42e&",
+  "link": "https://portal.dynamicsats.com/JobListing/Details/5c25501e-af6e-439e-a42b-92792719590d/5b31d280-d14a-f111-bec6-7ced8d1cf42e"
+ },
+ {
+  "id": "98d7e6fb-d218-f111-8341-000d3a58069e",
+  "guid": "98d7e6fb-d218-f111-8341-000d3a58069e",
+  "title": "AI Senior Software Engineer",
+  "category": "AI & Machine Learning",
+  "description": "&lt;p style=\"margin-bottom:0in;line-height:normal;\"&gt;&lt;strong&gt;Senior Software Engineer/AI&lt;/strong&gt;&lt;/p&gt;&lt;p style=\"margin-bottom:0in;line-height:normal;\"&gt;&lt;strong&gt;&amp;nbsp;&lt;/strong&gt;&lt;/p&gt;&lt;p style=\"margin-bottom:0in;line-height:normal;\"&gt;Leads software engineering teams in reinforcing the DLP, adopting AI-enabled development practices at scale. Defines standards for AI-assisted development and architects solutions that effectively leverage AI capabilities alongside traditional engineering excellence.&lt;/p&gt;&lt;p style=\"margin-bottom:0in;line-height:",
+  "pubDate": "Thu, 05 Mar 2026 20:42:51 Z",
+  "jobType": "Full-Time",
+  "location": "Houston, TX",
+  "country": "United States",
+  "emailAddress": "apply-3@example.com",
+  "applicationUrl": "https://portal.dynamicsats.com/Application/WebForm/67e1fd07-3ddf-457e-abaa-c35795c4a8cf?portal=5c25501e-af6e-439e-a42b-92792719590d&job=98d7e6fb-d218-f111-8341-000d3a58069e&",
+  "link": "https://portal.dynamicsats.com/JobListing/Details/5c25501e-af6e-439e-a42b-92792719590d/98d7e6fb-d218-f111-8341-000d3a58069e"
+ }
+]

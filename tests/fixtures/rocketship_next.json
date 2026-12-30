@@ -1,0 +1,99 @@
+{
+ "props": {
+  "pageProps": {
+   "initialJobOpenings": [
+    {
+     "id": 20751159,
+     "roleTitle": "Senior Software Engineer",
+     "company": {
+      "name": "Resilinc"
+     },
+     "url": "https://jobs.lever.co/resilinc/9325213f-77c3-4e20-af7d-0968def5b197",
+     "location": "India",
+     "locationType": "remote",
+     "isEntryLevel": false,
+     "isJunior": false,
+     "isMidLevel": false,
+     "isSenior": true,
+     "isLead": false,
+     "techStack": [
+      "Airflow",
+      "Apache",
+      "AWS",
+      "Azure",
+      "Cloud",
+      "Distributed Systems",
+      "ETL",
+      "Flask",
+      "Java",
+      "Kafka",
+      "Kubernetes",
+      "PySpark",
+      "Python",
+      "Redis",
+      "Snowflake",
+      "SQL"
+     ],
+     "salaryRange": null,
+     "created_at": "2026-11-11T11:51:01.811+00:00",
+     "dateDeleted": null,
+     "jobDescriptionSummary": "Senior Software Engineer building backend data platforms for Resilinc’s supply chain AI",
+     "twoLineJobDescriptionSummary": "Senior Software Engineer building scalable Python backend services and data pipelines. Powering Resilinc’s agentic AI for global supply chain risk management."
+    },
+    {
+     "id": 20750548,
+     "roleTitle": "Senior Software Engineer – Full Stack",
+     "company": {
+      "name": "AHEAD"
+     },
+     "url": "https://jobs.lever.co/thinkahead/f8be6807-403c-4073-bb1e-5ed5e16ca171",
+     "location": "India",
+     "locationType": "remote",
+     "isEntryLevel": false,
+     "isJunior": false,
+     "isMidLevel": false,
+     "isSenior": true,
+     "isLead": false,
+     "techStack": [
+      "JavaScript",
+      "Next.js",
+      "TypeScript",
+      "Go"
+     ],
+     "salaryRange": null,
+     "created_at": "2026-11-11T10:17:41.088+00:00",
+     "dateDeleted": null,
+     "jobDescriptionSummary": "Senior Software Engineer building secure full-stack platforms for AHEAD’s digital transformation solutions",
+     "twoLineJobDescriptionSummary": "Senior Software Engineer building secure, scalable full-stack platforms across cloud, data, AI, and software delivery. AHEAD helps enterprises achieve digital transformation."
+    },
+    {
+     "id": 20740572,
+     "roleTitle": "Senior AI Engineer, Python",
+     "company": {
+      "name": "Miratech"
+     },
+     "url": "https://jobs.smartrecruiters.com/miratech1/744000160914062-senior-ai-engineer-python-",
+     "location": "India",
+     "locationType": "remote",
+     "isEntryLevel": false,
+     "isJunior": false,
+     "isMidLevel": false,
+     "isSenior": true,
+     "isLead": false,
+     "techStack": [
+      "AWS",
+      "Azure",
+      "Cloud",
+      "Google Cloud Platform",
+      "Python"
+     ],
+     "salaryRange": null,
+     "created_at": "2026-11-10T15:56:31.243+00:00",
+     "dateDeleted": null,
+     "jobDescriptionSummary": "Senior AI Engineer building agentic AI platforms for Miratech’s enterprise clients",
+     "twoLineJobDescriptionSummary": "Senior AI Engineer building Python-based agentic AI platforms for Miratech’s enterprise clients. Developing LangGraph and LangChain workflows, conversational AI, and scalable automation."
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,87 @@
+{
+ "comments": "Captured 2026-12-22 from /jobs/api/search?q=backend developer&employment_type=Contractor&country=IN, cut to two jobs.",
+ "offset": 0,
+ "limit": 20,
+ "totalCount": 2,
+ "jobs": [
+  {
+   "title": "Software Engineer Backend(Django)",
+   "excerpt": "Job Overview: As a Backend Software Engineer, you will be responsible for server-side web application logic.",
+   "companyName": "uvation",
+   "companySlug": "uvation",
+   "companyLogo": "",
+   "employmentType": "Contractor",
+   "minSalary": null,
+   "maxSalary": null,
+   "salaryPeriod": "annual",
+   "seniority": [
+    "Mid-level"
+   ],
+   "currency": null,
+   "locationRestrictions": [
+    "India"
+   ],
+   "timezoneRestrictions": [
+    5.5
+   ],
+   "categories": [
+    "Backend-Development",
+    "Software-Engineer",
+    "Django-Development",
+    "Python-Development",
+    "Backend-Engineer",
+    "Python-Backend-Engineer",
+    "Python-Backend-Developer"
+   ],
+   "parentCategories": [
+    "Developer"
+   ],
+   "description": "<div class=\"description\">\n<h3>Job Overview: </h3>\n<p>As a Backend Software Engineer, you will be responsible for server-side web application logic. You will work hand in hand with frontend developers to integrate their work with the server-side logic, ensuring the development of robust and efficient systems. </p>\n<h3>Key Responsibilities:</h3>\n<p><strong>Development and Design:</strong> Develop high-quality software design and architecture. Design and implement efficient APIs for the front-end team. </p>\n<p><strong>Coding and Implementation: </strong>Write clean, functional, and scalable code for the back-end of web applications. Implement and manage databases and applications. </p>\n<p><stro",
+   "pubDate": 1796662383,
+   "expiryDate": null,
+   "applicationLink": "https://himalayas.app/companies/uvation/jobs/software-engineer-backend-django?utm_source=api",
+   "guid": "https://himalayas.app/companies/uvation/jobs/software-engineer-backend-django"
+  },
+  {
+   "title": "Python Backend Developer",
+   "excerpt": "🔹 Key Responsibilities Design, develop, and maintain scalable backend services using Python & FastAPI Build and optimize RESTful APIs and real-time features using WebSockets Work with MongoDB for efficient data storage and retrieval Deploy and manage applications on AWS (EC2, S3, ECS, Lambda, etc.",
+   "companyName": "Ziventra",
+   "companySlug": "ziventra",
+   "companyLogo": "",
+   "employmentType": "Contractor",
+   "minSalary": null,
+   "maxSalary": null,
+   "salaryPeriod": "annual",
+   "seniority": [
+    "Mid-level"
+   ],
+   "currency": "USD",
+   "locationRestrictions": [
+    "India"
+   ],
+   "timezoneRestrictions": [
+    5.5
+   ],
+   "categories": [
+    "Python-Backend-Developer",
+    "Backend-Engineer",
+    "FastAPI-Developer",
+    "Python-Developer",
+    "Backend-Development",
+    "Python-Backend-Engineer",
+    "Python-Backend-Development",
+    "Python-Backend-Engineering",
+    "Backend-API-Developer",
+    "Django-Backend-Development"
+   ],
+   "parentCategories": [
+    "Developer"
+   ],
+   "description": "<h3>🔹 Key Responsibilities</h3><p>Design, develop, and maintain scalable backend services using Python &amp; FastAPI</p><p>Build and optimize RESTful APIs and real-time features using WebSockets</p><p>Work with MongoDB for efficient data storage and retrieval</p><p>Deploy and manage applications on AWS (EC2, S3, ECS, Lambda, etc.)</p><p>Containerize applications using Docker and support CI/CD pipelines</p><p>Integrate and work with Studio APIs (Agents, Knowledge Bases)</p><p>Collaborate closely with frontend, product, and AI teams</p><p>Ensure performance, security, and scalability of applications</p><h3>🔹 Required Skills &amp; Qualifications</h3><p>✅ 3–4 years of hands-on experience in back",
+   "pubDate": 1796144070,
+   "expiryDate": null,
+   "applicationLink": "https://himalayas.app/companies/ziventra/jobs/python-backend-developer?utm_source=api",
+   "guid": "https://himalayas.app/companies/ziventra/jobs/python-backend-developer"
+  }
+ ]
+}

@@ -1,0 +1,204 @@
+{
+ "data": [
+  {
+   "public_slug": "software-engineer-i-backend-abnormal-security-ltpa3at3",
+   "source": "greenhouse",
+   "manually_added": false,
+   "external_id": "abnormalsecurity:8196521003",
+   "url": "https://abnormal.ai/careers/jobs/8196521003?gh_jid=8196521003&utm_source=freehire.me",
+   "title": "Software Engineer I - Backend",
+   "company": "Abnormal Security",
+   "company_slug": "abnormal-security",
+   "location": "Hybrid - Bangalore, India",
+   "description": "--------------\nAbout the Role\n--------------\n\nThis position exists to build and improve the configuration platform owned by the Config Platform team, within the Multi-Product Platform (MPP) division. The role plays a critical part in helping the team deliver on its mission: making configuration easier to access, reuse, and operate across Abnormal, so product teams can spend more time on customer-facing capabilities and less on infrastructure plumbing. You will contribute directly to the backend systems that control how Abnormal products are configured.\n\n----------------\nWhat you will do\n----------------\n\nAbnormal AI is looking for a driven and growth-oriented Backend Software Engineer to join the Config Platform team. The team builds and maintains the shared systems behind product settings, feature toggles, and tenant configuration. As a member of the team, you will build and scale backend services, help make platform capabilities more reliable, scalable, and observable, and work with engineers across product teams to turn their configuration needs into maintainable software. You’ll work across APIs, backend services, and data workflows, and take part in code reviews, testing, releases, and operational learning as you grow toward owning well-scoped components end to end. We’re looking for candidates who are eager to learn, excited to work collaboratively, and motivated by building foundations that many engineering teams rely on.\n\n----------\nMust Haves\n----------\n\n* 1+ years o",
+   "countries": [
+    "in"
+   ],
+   "regions": [
+    "apac"
+   ],
+   "work_mode": "hybrid",
+   "skills": [
+    "ai",
+    "ai-enablement",
+    "api",
+    "aws",
+    "cloud",
+    "cloud-native",
+    "github",
+    "github-copilot",
+    "go",
+    "llm",
+    "python",
+    "rest"
+   ],
+   "cities": [
+    "Bengaluru"
+   ],
+   "metros": [
+    "Bengaluru (IN)"
+   ],
+   "collections": [],
+   "perks": [],
+   "engagement": [],
+   "is_tech": "tech",
+   "auto_apply_available": true,
+   "apply_questions": 11,
+   "posted_at": "2026-11-11T10:24:57Z",
+   "created_at": "2026-11-11T13:07:31Z",
+   "updated_at": "2026-11-11T13:07:31Z",
+   "last_seen_at": "2026-11-11T13:07:31Z",
+   "closed_at": null,
+   "enrichment": {
+    "seniority": "junior",
+    "experience_years_min": 1,
+    "category": "backend"
+   },
+   "enriched_at": null,
+   "enrichment_version": 0,
+   "view_count": 0,
+   "applied_count": 0,
+   "upvote_count": 0,
+   "downvote_count": 0,
+   "my_vote": 0,
+   "reality": {
+    "class": "fresh",
+    "age_days": 0,
+    "repost_count": 1,
+    "mass_posting_count": 1,
+    "fake_freshness": false
+   }
+  },
+  {
+   "public_slug": "senior-backend-engineer-python-node-js-scaling-theory-technologies-od6vhblf",
+   "source": "hirist",
+   "manually_added": false,
+   "external_id": "1:1682975",
+   "url": "https://www.hirist.tech/j/senior-backend-engineer-python-node-js-1682975?utm_source=freehire.me",
+   "title": "Senior Backend Engineer - Python/Node.js",
+   "company": "Scaling Theory Technologies",
+   "company_slug": "scaling-theory-technologies",
+   "location": "Bangalore",
+   "description": "*Role Overview:*\n\nWe are looking for a hands-on Senior Backend Engineer with 8-10 years of experience to design, build, and scale production-grade backend systems. You will work on distributed systems, workflow orchestration, and backend APIs using Python and Node.js.\n\n*Key Responsibilities:*\n\n- Design and scale production-grade backend systems.\n\n- Build and integrate REST APIs using frameworks like FastAPI, Flask, Django, or NestJS.\n\n- Implement workflow orchestration and event-driven distributed systems.\n\n- Work with caching, queues, and state management using Redis.\n\n- Develop applications leveraging conversational AI and LLMs.\n\n*Tech Stack:*\n\n- Languages: Python, Node.js, TypeScript.\n\n- Frameworks: FastAPI, Flask, Django, Express, NestJS.\n\n- Tools: Redis, LangGraph, Temporal.\n\n- Engineering: CI/CD, Logging, Monitoring, Security, Testing.\n\n*Requirements:*\n\n- 8-10 years of hands-on software engineering experience.\n\n- Strong experience with Python and backend service development.\n\n- Experience with distributed system patterns and workflow orchestration.\n\n- Familiarity with AI-powered automation or LLM-based applications.\n\n- Strong engineering fundamentals regarding reliability and maintainability.",
+   "countries": [
+    "in"
+   ],
+   "regions": [
+    "apac"
+   ],
+   "skills": [
+    "ai",
+    "api",
+    "automation",
+    "ci-cd",
+    "conversational-ai",
+    "distributed-systems",
+    "django",
+    "event-driven-architecture",
+    "express",
+    "fastapi",
+    "flask",
+    "langgraph",
+    "llm",
+    "nestjs",
+    "nodejs",
+    "python",
+    "redis",
+    "rest",
+    "typescript",
+    "workflow-orchestration"
+   ],
+   "cities": [
+    "Bengaluru"
+   ],
+   "metros": [
+    "Bengaluru (IN)"
+   ],
+   "collections": [],
+   "perks": [],
+   "engagement": [],
+   "is_tech": "tech",
+   "posted_at": "2026-11-11T08:12:20Z",
+   "created_at": "2026-11-11T11:13:37Z",
+   "updated_at": "2026-11-11T11:13:37Z",
+   "last_seen_at": "2026-11-11T11:13:37Z",
+   "closed_at": null,
+   "enrichment": {
+    "seniority": "senior",
+    "experience_years_min": 7,
+    "category": "backend"
+   },
+   "enriched_at": null,
+   "enrichment_version": 0,
+   "view_count": 0,
+   "applied_count": 0,
+   "upvote_count": 0,
+   "downvote_count": 0,
+   "my_vote": 0,
+   "reality": {
+    "class": "fresh",
+    "age_days": 0,
+    "repost_count": 1,
+    "mass_posting_count": 1,
+    "fake_freshness": false
+   }
+  },
+  {
+   "public_slug": "software-engineering-intern-backend-frontend-insureka-zrp2xsvz",
+   "source": "telegram",
+   "manually_added": false,
+   "external_id": "cs_algo/23317/0",
+   "url": "https://www.linkedin.com/jobs/view/4488664314/?utm_source=freehire.me",
+   "title": "Software Engineering Intern (Backend + Frontend)",
+   "company": "insureka",
+   "company_slug": "insureka",
+   "location": "Bengaluru",
+   "description": "💰 Salary: Not specified\n📍 Location: Bengaluru\n💼 Mode: Onsite\n🎓 Level: Fresher / Entry level\n\n🔗 Apply Here\n\n#FresherJobs #OffCampus2026 #Hiring",
+   "countries": [
+    "in"
+   ],
+   "regions": [
+    "apac"
+   ],
+   "skills": [],
+   "cities": [
+    "Bengaluru"
+   ],
+   "metros": [
+    "Bengaluru (IN)"
+   ],
+   "collections": [],
+   "perks": [],
+   "engagement": [],
+   "is_tech": "tech",
+   "posted_at": "2026-11-11T07:13:52Z",
+   "created_at": "2026-11-11T07:51:48Z",
+   "updated_at": "2026-11-11T08:18:09Z",
+   "last_seen_at": "2026-11-11T07:51:48Z",
+   "closed_at": null,
+   "enrichment": {
+    "seniority": "intern",
+    "category": "backend"
+   },
+   "enriched_at": "2026-11-11T08:18:09Z",
+   "enrichment_version": 2,
+   "view_count": 0,
+   "applied_count": 0,
+   "upvote_count": 0,
+   "downvote_count": 0,
+   "my_vote": 0,
+   "reality": {
+    "class": "fresh",
+    "age_days": 0,
+    "repost_count": 1,
+    "mass_posting_count": 1,
+    "fake_freshness": false
+   }
+  }
+ ],
+ "meta": {
+  "total": 3,
+  "limit": 50,
+  "offset": 0
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "props": {
+  "pageProps": {
+   "initialJobOpenings": [
+    {
+     "id": 20737638,
+     "roleTitle": "Senior Backend Developer – Go, JavaScript",
+     "company": {
+      "name": "Bright Data"
+     },
+     "url": "https://www.comeet.com/jobs/brightdata/88.007/senior-backend-go--javascript-developer-unlocker-team/AF.47A",
+     "location": "Worldwide",
+     "locationType": "remote",
+     "isLead": false,
+     "isSenior": true,
+     "isMidLevel": false,
+     "isJunior": false,
+     "isEntryLevel": false,
+     "techStack": [
+      "DNS",
+      "JavaScript",
+      "TCP/IP",
+      "Go"
+     ],
+     "salaryRange": null,
+     "jobDescriptionSummary": "Senior backend developer building Go and JavaScript features for Bright Data’s Unlocker Team",
+     "twoLineJobDescriptionSummary": "Senior backend developer building Go and JavaScript features for Bright Data’s Unlocker Team. Owning end-to-end development, system architecture, and scalable network-focused services.",
+     "created_at": "2026-11-10T10:27:45.453+00:00",
+     "dateDeleted": null
+    },
+    {
+     "id": 20685704,
+     "roleTitle": "Middle Backend Engineer, Pensions & Transfer Team – Python",
+     "company": {
+      "name": "InvestEngine"
+     },
+     "url": "https://careers.investengine.com/jobs/8662989-middle-backend-engineer-pensions-transfer-team-python",
+     "location": "Worldwide",
+     "locationType": "remote",
+     "isLead": false,
+     "isSenior": true,
+     "isMidLevel": true,
+     "isJunior": false,
+     "isEntryLevel": false,
+     "techStack": [
+      "AWS",
+      "Django",
+      "Docker",
+      "Kafka",
+      "MySQL",
+      "Python",
+      "RabbitMQ",
+      "Redis"
+     ],
+     "salaryRange": null,
+     "jobDescriptionSummary": "Backend engineer automating fintech investment-platform systems with Python and Django",
+     "twoLineJobDescriptionSummary": "Backend engineer building Python and Django services for InvestEngine’s ETF investment platform. Automating back-office workflows, integrations, and scalable internal systems.",
+     "created_at": "2026-11-04T09:41:18.379+00:00",
+     "dateDeleted": null
+    }
+   ],
+   "initialTotalJobCount": 26
+  }
+ }
+}

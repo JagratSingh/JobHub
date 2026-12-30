@@ -1,0 +1,158 @@
+{
+ "totalCount": 3,
+ "jobs": [
+  {
+   "title": "🚀 Senior Backend Engineer (Node.js / TypeScript)",
+   "excerpt": "Senior Backend Engineer (Node. js / TypeScript) We’re looking for experienced Senior Backend Engineers (4+ years) who can join immediately and are excited to work on a production-grade SaaS platform.",
+   "companyName": "One Tech Capital",
+   "companySlug": "one-tech-capital",
+   "employmentType": "Full Time",
+   "minSalary": null,
+   "maxSalary": null,
+   "salaryPeriod": "annual",
+   "seniority": [
+    "Senior"
+   ],
+   "currency": null,
+   "locationRestrictions": [
+    "Egypt",
+    "India",
+    "Pakistan"
+   ],
+   "timezoneRestrictions": [
+    2,
+    5,
+    5.5
+   ],
+   "categories": [
+    "Backend-Engineer",
+    "Node.Js-Engineer",
+    "Software-Engineer",
+    "Senior-TypeScript-Backend-Developer",
+    "Senior-Backend-Engineering",
+    "Senior-Node.Js-Engineer",
+    "Senior-Backend-Development",
+    "Remote-Senior-Backend-Engineer"
+   ],
+   "parentCategories": [
+    "Developer"
+   ],
+   "description": "<p>Senior Backend Engineer (Node.js / TypeScript)</p><p>We’re looking for experienced Senior Backend Engineers (4+ years) who can join immediately and are excited to work on a production-grade SaaS platform.</p><p>This is a full-time role only — we are not considering part-time, freelance, or multi-job setups.</p><h3>🔧 Must-Have Skills (Non-Negotiable)</h3><ul>\n<li>TypeScript + Node.js</li>\n<li>PostgreSQL</li>\n<li>Prisma</li>\n<li>GraphQL</li>\n<li>Strong backend fundamentals (performance, scalability, clean code)</li>\n</ul><h3>👤 Experience Requirements</h3><ul>\n<li>4+ years of backend development experience</li>\n<li>Hands-on experience building and maintaining production systems</li>\n<li>Comfortable working with modern backend architectures</li>\n<li>Able to take ownership of features and services end-to-end</li>\n</ul><h3>🌍 Preferred Locations</h3><ul>\n<li>Pakistan</li>\n<li>India</li>\n<li>Egypt</li>\n</ul><h3>(Remote, full-time)</h3><h3>⏱ Availability</h3><ul>\n<li>Immediate joiners only</li>\n<li>Team needs to be finalized within 3–4 days</li>\n</ul><p>If you have a notice period or ongoing commitments, this role is not a fit.</p><p>Originally posted on <a href=\"https://himalayas.app\">Himalayas</a></p>",
+   "pubDate": 1793533788,
+   "expiryDate": 1798091324,
+   "applicationLink": "https://himalayas.app/companies/one-tech-capital/jobs/senior-backend-engineer-node-js-typescript-9091066319?utm_source=api",
+   "guid": "https://himalayas.app/companies/one-tech-capital/jobs/senior-backend-engineer-node-js-typescript-9091066319"
+  },
+  {
+   "title": "Rust Architect / Backend Developer",
+   "excerpt": "Rust Architect / Backend DeveloperPay: $50–$70/hour Location: Global, fully remote Job Type: Contractor (~15 hours per week) Schedule: Flexible—you can choose the hours and days you work, including weekends if desired (As long as you're active) We are looking for a highly skilled Rust Architect / Backend Developer to contribute to an AI-training project involving production Rust, backend architecture, asynchronous and concurrent systems, service design, infrastructure, and technical debugging.",
+   "companyName": "micro1",
+   "companySlug": "micro1",
+   "employmentType": "Contractor",
+   "minSalary": null,
+   "maxSalary": null,
+   "salaryPeriod": "hourly",
+   "seniority": [
+    "Senior",
+    "Director"
+   ],
+   "currency": "USD",
+   "locationRestrictions": [],
+   "timezoneRestrictions": [
+    -11,
+    -10,
+    -9.5,
+    -9,
+    -8,
+    -7,
+    -6,
+    -5,
+    -4,
+    -3.5,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    2,
+    3,
+    3.5,
+    4,
+    4.5,
+    5,
+    5.5,
+    5.75,
+    6,
+    6.5,
+    7,
+    8,
+    8.75,
+    9,
+    9.5,
+    10,
+    10.5,
+    11,
+    12,
+    12.75,
+    13,
+    14
+   ],
+   "categories": [
+    "Senior-Backend-Rust-Engineer",
+    "Senior-Rust-Developer",
+    "Backend-Architect",
+    "Senior-Rust-Engineer",
+    "Backend-Software-Architect",
+    "Senior-DeFi-Rust-Engineer",
+    "Backend-Systems-Architect"
+   ],
+   "parentCategories": [],
+   "description": "<h3>Rust Architect / Backend Developer</h3><p><strong>Pay:</strong> $50–$70/hour</p><p><strong>Location:</strong> Global, fully remote</p><p><strong>Job Type:</strong> Contractor (~15 hours per week)</p><p><strong>Schedule:</strong> Flexible—you can choose the hours and days you work, including weekends if desired (As long as you're active)</p><p>We are looking for a highly skilled <strong>Rust Architect / Backend Developer</strong> to contribute to an AI-training project involving production Rust, backend architecture, asynchronous and concurrent systems, service design, infrastructure, and technical debugging. The role requires strong programming ability and the judgment to evaluate whether backend systems are correct, reliable, maintainable, and suitable for production use.</p><h3>Scope of Work</h3><ol>\n<li>Solve and validate Rust backend problems involving service behavior, APIs, persistence, concurrency, performance, and reliability.</li>\n<li>Translate functional requirements, performance targets, and failure-handling expectations into reproducible implementation and testing workflows.</li>\n<li>Prepare Rust crate workspaces, configuration files, test fixtures, dependency services, databases, and containerized environments.</li>\n</ol><h3>Preferred Qualifications</h3><ol>\n<li>Strong knowledge of Rust, backend service design, APIs, data systems, concurrency, and production software architecture.</li>\n<li>Experience formulating and completing technical analyses involving bac",
+   "pubDate": 1792901119,
+   "expiryDate": 1798085118,
+   "applicationLink": "https://himalayas.app/companies/micro1/jobs/rust-architect-backend-developer?utm_source=api",
+   "guid": "https://himalayas.app/companies/micro1/jobs/rust-architect-backend-developer"
+  },
+  {
+   "title": "Backend Engineer - AI Coding Agent",
+   "excerpt": "About the jobMercor connects elite creative and technical talent with leading AI research labs.",
+   "companyName": "mercor",
+   "companySlug": "mercor",
+   "employmentType": "Contractor",
+   "minSalary": null,
+   "maxSalary": null,
+   "salaryPeriod": "hourly",
+   "seniority": [
+    "Mid-level"
+   ],
+   "currency": "USD",
+   "locationRestrictions": [
+    "India"
+   ],
+   "timezoneRestrictions": [
+    5.5
+   ],
+   "categories": [
+    "Backend-Engineering",
+    "Software-Engineer",
+    "AI-ML-Engineer",
+    "API-Development",
+    "Code-Review",
+    "Backend-AI-Engineer",
+    "AI-Backend-Engineer",
+    "Backend-AI-Engineering",
+    "AI-Backend-Development",
+    "AI-Coding-Agent-Development",
+    "Backend-Engineer"
+   ],
+   "parentCategories": [
+    "Developer"
+   ],
+   "description": "<h3>About the job</h3><p><strong>Mercor</strong> connects elite creative and technical talent with leading AI research labs. Headquartered in San Francisco, our investors include <strong>Benchmark</strong>, <strong>General Catalyst</strong>, <strong>Peter Thiel</strong>, <strong>Adam D'Angelo</strong>, <strong>Larry Summers</strong>, and <strong>Jack Dorsey</strong>.</p><p><strong>Position:</strong> Backend Engineer (Coding Agent Experience)<br><strong>Type:</strong><strong>Contract</strong><br><strong>Compensation:</strong><strong>$85/hour</strong><br><strong>Location:</strong><strong>Remote</strong></p><h3>Role Responsibilities</h3><ul>\n<li>Use frontier <strong>AI coding agents</strong> to complete and evaluate complex engineering tasks.</li>\n<li>Review model-generated code for correctness, quality, maintainability, and performance.</li>\n<li>Identify bugs, edge cases, and failure modes in model outputs.</li>\n<li>Compare outputs from multiple frontier models and assess their strengths and weaknesses.</li>\n<li>Apply professional engineering judgment to realistic backend engineering scenarios.</li>\n<li>Work <strong>independently and asynchronously</strong> to meet deadlines while improving <strong>AI model performance</strong>.</li>\n</ul><h3>Qualifications</h3><p></p><p><strong>Must-Have</strong></p><ul>\n<li><strong><strong>2+ years</strong> of professional backend engineering experience.</strong></li>\n<li><strong>Experience building <strong>APIs</strong>, distributed systems,",
+   "pubDate": 1789921889,
+   "expiryDate": 1795105888,
+   "applicationLink": "https://himalayas.app/companies/mercor/jobs/backend-engineer-ai-coding-agent-2832690889?utm_source=api",
+   "guid": "https://himalayas.app/companies/mercor/jobs/backend-engineer-ai-coding-agent-2832690889"
+  }
+ ]
+}

@@ -1,0 +1,98 @@
+{
+ "title": "Workable",
+ "totalSize": 128,
+ "nextPageToken": null,
+ "jobs": [
+  {
+   "department": "Engineering",
+   "id": "5b9e1c92-54a1-4328-a540-168feec8e5db",
+   "title": "Backend Engineer - Java (6-month contract)",
+   "state": "published",
+   "description": "<p>We are looking for experienced <strong>Java Backend Engineers</strong> to work on backend systems powering the <strong>Subscriptions and Payments ecosystem</strong>.</p><p></p><p>The engineers will contribute to <strong>Fire TV In-App Purchase (IAP)</strong> capabilities and build services responsible for subscriptions, payments, entitlements and transaction processing.</p><p></p><p>These systems operate at significant scale and need to remain <strong>highly available, fault tolerant and performant during major traffic spikes</strong>, including live sporting events and large content releases.</p><p></p><h3><strong>Responsibilities</strong></h3><ul><li>Design and build scalable backend services using <strong>Java and Spring Boot</strong>.</li><li>Develop high-performance <strong>REST APIs and microservices</strong>.</li><li>Build backend capabilities for subscriptions, payments and user entitlements.</li><li>Implement <strong>Fire TV IAP</strong> purchase and subscription workflows.</li><li>Integrate with app stores, payment providers and external platform APIs.</li><li>Build workflows covering purchases, renewals, cancellations, refunds and subscription-state changes.</li><li>D",
+   "employmentType": "Full-time",
+   "benefitsSection": "<ul><li>Best-in-class salary: We hire strong talent and compensate accordingly.</li><li>Proximity Talks: Meet and learn from designers, engineers, product leaders, and AI practitioners.</li><li>Continuous learning: Work with a world-class team and stay close to the latest in AI, engineering, and product development.</li><li>High-impact work: Build AI-first systems and products used at scale by global clients.</li></ul><p><br /><br /><strong>About Us</strong><br />Proximity is the trusted technology, design, and consulting partner for some of the biggest Sports, Media, and Entertainment companies in the world. We’re headquartered in San Francisco and have offices in Palo Alto, Dubai, Mumbai, and Bangalore.<br />Since 2019, Proximity has built high-impact, scalable products used by millions of users every day. Today, we are a global team of engineers, designers, product managers, and experts solving complex problems and building cutting-edge technology at scale.</p>",
+   "requirementsSection": "<ul><li>Strong programming experience with <strong>Java</strong>.</li><li>Strong experience with <strong>Spring Boot / Spring ecosystem</strong>.</li><li>Strong experience designing <strong>RESTful APIs and microservices</strong>.</li><li>Solid understanding of <strong>distributed systems, concurrency and asynchronous processing</strong>.</li><li>Experience with SQL databases such as PostgreSQL/MySQL.</li><li>Experience with NoSQL databases is desirable.</li><li>Experience with caching technologies such as <strong>Redis</strong>.</li><li>Experience with <strong>Kafka or similar event-streaming/messaging platforms</strong>.</li><li>Understanding of transaction management, idempotency and data consistency.</li><li>Experience with <strong>AWS or similar cloud platforms</strong>.</li><li>Familiarity with Docker, Kubernetes and CI/CD pipelines.</li><li>Strong production-debugging and performance-optimization skills.</li></ul><p></p><h3><strong>Experience</strong></h3><ul><li><strong>4-7 years</strong> of backend engineering experience.</li><li>Strong hands-on Java and microservices development.</li><li>Ability to independently design and deliver backend services.</li><li>Experience work",
+   "url": "https://jobs.workable.com/view/cjb4nftLA3SzQZ9i1C6qtn/remote-backend-engineer---java-(6-month-contract)-in-india-at-proximity-works",
+   "language": "en",
+   "locations": [
+    "TELECOMMUTE",
+    "India"
+   ],
+   "location": {
+    "city": "",
+    "subregion": null,
+    "countryName": "India"
+   },
+   "created": "2026-11-06T05:58:07.227Z",
+   "updated": "2026-11-06T05:58:07.227Z",
+   "company": {
+    "id": "d86159ca-f5b1-4398-af48-2b499c598e56",
+    "title": "Proximity Works",
+    "website": "https://www.proximity.tech/",
+    "url": "https://jobs.workable.com/company/sHJAABy6xjXaWA6Y4f1vZq/jobs-at-proximity-works"
+   },
+   "isFeatured": false,
+   "workplace": "remote"
+  },
+  {
+   "department": "Development",
+   "id": "12b57196-ab3b-411d-b9e8-aec05d5ed1df",
+   "title": "VN3076 - Full Stack Developer",
+   "state": "published",
+   "description": "<p>We are looking for a Java Software Developer with 4–5 years of experience to join our engineering team and work on scalable, distributed systems. The role involves building and maintaining backend services using Java 11+, working with Apache Spark, Kafka, and Apache Camel, and collaborating closely with frontend teams using Angular. The applications are deployed on AWS, focusing on performance, reliability, and scalability. This role is primarily backend-focused with frontend collaboration using Angular.</p><p></p><p><strong>Key Responsibilities</strong></p><p>• Develop, test, and maintain scalable Java applications.</p><p>• Collaborate with cross-functional teams to define, design, and ship new features.</p><p>• Write clean, efficient, and reusable code.</p><p>• Participate in code reviews and contribute to team knowledge sharing.</p><p>• Troubleshoot, debug, and upgrade existing systems.</p><p>• Stay updated with the latest industry trends and technologies.</p><p>•Troubleshoot, debug, and resolve application issues in a timely manner</p><p>•Collaborate with product managers, QA, and other developers to deliver features</p><p>•Optimize application performance, scalability, and ",
+   "employmentType": "Full-time",
+   "benefitsSection": "",
+   "requirementsSection": "<p><strong>Key Skills</strong></p><p>• Strong proficiency in Core Java, OOP principles, and design patterns</p><p>• Experience with IDEs like Eclipse, VS Code.</p><p>• Unit testing and test-driven development.</p><p>• Sound Knowledge of software design patterns.  </p><p>• Working knowledge of No-SQL databases(MongoDb)</p><p>• Good problem-solving skills and attention to detail.</p><p>• Strong communication and teamwork abilities.</p><p>• Experience with Spring / Spring Boot frameworks</p><p>• Hands-on experience with RESTful APIs and microservices architecture</p><p>• Familiarity with ORM frameworks</p><p>• Experience with version control systems such as Git</p><p>• Understanding of Agile / Scrum development methodologies</p><p>• Strong communication skills  • Experience with messaging systems (Apache Kafka).</p><p>• Frontend exposure (Angular, JavaScript)</p><p>• Experience with Apache Spark and distributed computing frameworks.</p><p>• Exposure to AI-assisted development and data-driven systems; ability to leverage tools such as AWS Kiro or similar platforms to improve productivity and software quality.</p><p>• Curiosity and openness to adopting emerging tools, frameworks, and AI",
+   "url": "https://jobs.workable.com/view/3iZDa3ZKuM8Rbj8BfDLXB6/hybrid-vn3076---full-stack-developer-in-mumbai-at-smartstream-limited",
+   "language": "en",
+   "locations": [
+    "Mumbai, Maharashtra, India"
+   ],
+   "location": {
+    "city": "Mumbai",
+    "subregion": "Maharashtra",
+    "countryName": "India"
+   },
+   "created": "2026-08-13T07:19:43.861Z",
+   "updated": "2026-08-13T07:19:43.861Z",
+   "company": {
+    "id": "fea2761c-b6ac-4917-bd56-2e96ddefe357",
+    "title": "Smartstream Limited",
+    "website": "https://smart.stream/",
+    "url": "https://jobs.workable.com/company/xrHunSPFFf6yxYNqT477c2/jobs-at-smartstream-limited"
+   },
+   "isFeatured": false,
+   "workplace": "hybrid"
+  },
+  {
+   "department": "Tech",
+   "id": "79e2ca3b-54b3-4080-a5c5-fe1fa3be6783",
+   "title": "Full Stack Developer",
+   "state": "published",
+   "description": "<p><strong>Job Title:</strong> Full Stack Developer (.NET + Angular)<br /> <strong>Experience:</strong> 5–9 Years<br /> <strong>Location:</strong> Surat<br /> <strong>Employment Type:</strong> Full-Time</p><h3>About the Role</h3><p>We are looking for a talented <strong>Full Stack Developer</strong> with strong expertise in <strong>.NET</strong> and <strong>Angular</strong> to design, develop, and maintain scalable web applications. The ideal candidate should have experience across both front-end and back-end development, with a passion for building high-quality, secure, and performance-driven applications.</p>",
+   "employmentType": "Full-time",
+   "benefitsSection": "<ul> <li> Be part of a cutting-edge payment technology team.</li> <li>Work on complex, high-impact projects in the payments space.</li> <li>Competitive compensation and benefits.</li> <li>Opportunity to lead and grow a high-performing technical team.</li>  <li> Be part of a cutting-edge payment technology team.</li> <li>Work on complex, high-impact projects in the payments space.</li> <li>Competitive compensation and benefits.</li> <li>Opportunity to lead and grow a high-performing technical team.</li> <li>Private Health Insurance</li><li>Paid Time Off</li><li>Training &amp; Development</li></ul>",
+   "requirementsSection": "<p>Design, develop, test, and deploy full-stack web applications using <strong>.NET</strong> and <strong>Angular</strong>. </p><p> Build responsive and user-friendly interfaces using Angular, HTML5, CSS3, and TypeScript. </p><p> Develop robust RESTful APIs and backend services using <strong>ASP.NET Core/.NET Framework</strong>. </p><p> Integrate front-end applications with backend APIs and third-party services. </p><p> Write clean, reusable, and maintainable code following coding standards and best practices. </p><p> Optimize application performance, scalability, and security. </p><p> Troubleshoot, debug, and resolve application issues across the technology stack. </p><p> Participate in code reviews and ensure adherence to development standards. </p><p> Collaborate with Product Managers, UI/UX Designers, QA Engineers, and DevOps teams throughout the software development lifecycle. </p><p> Contribute to architecture discussions and technical solution design. </p><p> Maintain technical documentation and support production deployments.</p>",
+   "url": "https://jobs.workable.com/view/g3XwQ6ZysPtWp49SGKEeci/full-stack-developer-in-surat-at-vsi-infotech-llp",
+   "language": "en",
+   "locations": [
+    "Surat, Gujarat, India"
+   ],
+   "location": {
+    "city": "Surat",
+    "subregion": "Gujarat",
+    "countryName": "India"
+   },
+   "created": "2026-08-07T11:11:02.667Z",
+   "updated": "2026-08-07T11:11:02.667Z",
+   "company": {
+    "id": "39e0dc6c-776e-4b53-aa06-337b73fe3bf8",
+    "title": "VSI Infotech LLP",
+    "website": "https://vsiinfotech.com/solutions/",
+    "url": "https://jobs.workable.com/company/89wJxNXpVB5e7Cp4AyGSRo/jobs-at-vsi-infotech-llp"
+   },
+   "isFeatured": false,
+   "workplace": "on_site"
+  }
+ ]
+}

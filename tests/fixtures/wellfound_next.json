@@ -1,0 +1,134 @@
+{
+ "props": {
+  "pageProps": {
+   "apolloState": {
+    "data": {
+     "StartupResult:9160805": {
+      "__typename": "StartupResult",
+      "id": "9160805",
+      "name": "Fuze",
+      "slug": "fuzehq",
+      "highlightedJobListings": [
+       {
+        "__ref": "JobListingSearchResult:2448180"
+       }
+      ]
+     },
+     "JobListingSearchResult:2448180": {
+      "__typename": "JobListingSearchResult",
+      "autoPosted": false,
+      "atsSource": null,
+      "description": "# Become a Fuzenaut\nWe are building the digital assets infrastructure platform that MENA enterprises deserve. With fuze, businesses can seamlessly integrate digital assets natively into their own customer experiences quickly and easily. \n\nOur APIs power enterprises including banks, fintechs and super apps to offer innovative products such as crypto rewards cards, and white labelled cryptocurrency brokerage in a regulatory and compliant way.\n\nAnd it's not just what we build that makes us different. It's the 'how'.  We are looking for smart, passionate people who want to do their best work - but faster. People who are not afraid of the hard problems and want to collaborate with the best to innovate. That's why we're one of the most exciting and well funded startups in the MENA region. But we",
+      "jobType": "full-time",
+      "liveStartAt": 1793169764,
+      "locationNames": [
+       "Dubai",
+       "Bengaluru",
+       "Abu Dhabi",
+       "Bengaluru"
+      ],
+      "primaryRoleTitle": "Engineering",
+      "remote": true,
+      "remoteConfig": {
+       "__typename": "JobListingRemoteConfig",
+       "kind": "REMOTE",
+       "wfhFlexible": false
+      },
+      "acceptedRemoteLocationNames": [
+       "Dubai, United Arab Emirates",
+       "Europe",
+       "India",
+       "Abu Dhabi, United Arab Emirates"
+      ],
+      "slug": "software-engineer",
+      "title": "Software Engineer",
+      "compensation": "$40k – $100k • 0.05% – 0.1%",
+      "yearsExperienceMin": 4,
+      "yearsExperienceMax": null,
+      "id": "2448180",
+      "isBookmarked": false
+     },
+     "StartupResult:6727227": {
+      "__typename": "StartupResult",
+      "id": "6727227",
+      "name": "Vested Finance",
+      "slug": "vested-finance-1",
+      "highlightedJobListings": [
+       {
+        "__ref": "JobListingSearchResult:4981464"
+       },
+       {
+        "__ref": "JobListingSearchResult:4875063"
+       }
+      ]
+     },
+     "JobListingSearchResult:4981464": {
+      "__typename": "JobListingSearchResult",
+      "autoPosted": false,
+      "atsSource": null,
+      "description": "**Location**: Remote \n**Department**: Engineering \n**Employment Type**: Full-Time \n\n**About Vested** \nAt Vested, we are reimagining the world of cross-border wealth. We believe that the opportunity to preserve and grow one's wealth should be universal, no matter where you are. Our mission is to allow international citizens to diversify their wealth beyond their local markets. We are currently the largest US investing platform for Indian investors. \n\nAt Vested, we believe in constantly challenging the status quo and creating products that people across the world have never had access to. We are looking to rapidly expand our product lines and the number of markets we serve. \n\n**The Role** \n\nWe are looking for a high-ownership Software Engineer with 2 to 4 years of experience to join our core",
+      "jobType": "full-time",
+      "liveStartAt": 1793785648,
+      "locationNames": [
+       "Bangalore Urban"
+      ],
+      "primaryRoleTitle": "Software Engineer",
+      "remote": true,
+      "remoteConfig": {
+       "__typename": "JobListingRemoteConfig",
+       "kind": "REMOTE",
+       "wfhFlexible": false
+      },
+      "acceptedRemoteLocationNames": [
+       "Ahmedabad, Gujarat",
+       "Mumbai, Maharashtra",
+       "Gandhinagar, Gujarat",
+       "Bangalore Urban, Karnataka"
+      ],
+      "slug": "software-engineer",
+      "title": "Software Engineer",
+      "compensation": "",
+      "yearsExperienceMin": 2,
+      "yearsExperienceMax": null,
+      "id": "4981464",
+      "isBookmarked": false
+     },
+     "JobListingSearchResult:4875063": {
+      "__typename": "JobListingSearchResult",
+      "autoPosted": false,
+      "atsSource": null,
+      "description": "**Company Description **\n\nVested Finance is a global investing specialist that enables Indian investors to access international markets with clarity and confidence. The company offers regulated access to U.S. stocks, ETFs, global funds, managed portfolios, and select private market opportunities. Every product is designed to make global investing simple, transparent, and rooted in long-term trust. As an SEC and FINRA-registered entity, Vested Finance operates with a strict compliance-first approach and provides educational content based on credible global data sources. The organization is focused on empowering investors to build diversified global portfolios safely and efficiently.\n\nExperience: 0–2 Years\n\n**Responsibilities**\n* Understand product requirements and translate them into test s",
+      "jobType": "full-time",
+      "liveStartAt": 1792591411,
+      "locationNames": [
+       "India",
+       "Berkeley",
+       "Ahmedabad",
+       "Mumbai",
+       "Bangalore Urban"
+      ],
+      "primaryRoleTitle": "Engineering",
+      "remote": true,
+      "remoteConfig": {
+       "__typename": "JobListingRemoteConfig",
+       "kind": "REMOTE",
+       "wfhFlexible": false
+      },
+      "acceptedRemoteLocationNames": [
+       "Ahmedabad, Gujarat",
+       "Mumbai, Maharashtra",
+       "Gandhinagar, Gujarat"
+      ],
+      "slug": "junior-qa-engineer",
+      "title": "Junior QA Engineer",
+      "compensation": "",
+      "yearsExperienceMin": 2,
+      "yearsExperienceMax": null,
+      "id": "4875063",
+      "isBookmarked": false
+     }
+    }
+   }
+  }
+ }
+}

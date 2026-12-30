@@ -1,0 +1,130 @@
+{
+ "title": "Workable",
+ "totalSize": 1206,
+ "nextPageToken": "eyJzZWFyY2hBdCI6IjIwMjYtMTEtMTFUMTk6NTk6NTkuOTk5WiIsIm9mZnNldCI6WzQ0Ljc3NDU2NywwLDE3ODE4ODkxNDE0NDUsIjFiN2IyNzcyLTIyN2YtNDRiZC05Mjc0LWQ1NjQ2NjM3NzhmYiJdfQ==",
+ "jobs": [
+  {
+   "id": "41d57723-b1b2-42b3-8f2c-0f642ad0c58b",
+   "title": "Backend Developer - External Consultant (B2B)",
+   "state": "published",
+   "description": "<p><strong>Engagement Type:</strong> Independent External Consultant - B2B Contract</p><p><strong>Mandatory Requirement:</strong> Applicants must already have an active, registered sole proprietorship (ατομική επιχείρηση) in Greece and be able to issue invoices for their professional services.</p><p><strong>Please note:</strong> This is strictly an external consulting opportunity, not a salaried employment position. Applications from candidates who do not already meet the above business registration requirement will not be considered.<br /></p><h3>About the Role</h3><p>At <strong>AI2CYBER</strong>, we are seeking a highly motivated and experienced <strong>Senior Backend Developer (Python)</strong> to collaborate with our engineering team as an <strong>independent external consultant based in Greece</strong>.<br /><br />The ideal candidate will have strong expertise in Python, API development, databases, data processing, and backend architecture.</p><p>The role focuses on developing reliable backend services, scalable APIs, data ingestion mechanisms, processing workflows, automation features, and core platform logic for advanced enterprise software products.</p><p>The selected consu",
+   "employmentType": "Contract",
+   "benefitsSection": "",
+   "requirementsSection": "<p><strong>This position in available only</strong> <strong>for Greek residents.</strong></p>",
+   "url": "https://jobs.workable.com/view/98vs9Ae4bJ9RdY9kjFvtPz/remote-backend-developer---external-consultant-(b2b)-in-athens-at-ai2cyber",
+   "language": "en",
+   "locations": [
+    "TELECOMMUTE",
+    "Athens, Greece"
+   ],
+   "location": {
+    "city": "Athens",
+    "subregion": null,
+    "countryName": "Greece"
+   },
+   "created": "2026-11-03T10:22:45.763Z",
+   "updated": "2026-11-03T10:22:45.763Z",
+   "company": {
+    "id": "39934c52-2020-4646-a116-1e5706d0dc91",
+    "title": "AI2CYBER",
+    "website": "https://ai2cyber.com/",
+    "url": "https://jobs.workable.com/company/87mSLEeKft1RrAQXooFePx/jobs-at-ai2cyber"
+   },
+   "isFeatured": false,
+   "workplace": "remote"
+  },
+  {
+   "department": "Engineering",
+   "id": "5b9e1c92-54a1-4328-a540-168feec8e5db",
+   "title": "Backend Engineer - Java (6-month contract)",
+   "state": "published",
+   "description": "<p>We are looking for experienced <strong>Java Backend Engineers</strong> to work on backend systems powering the <strong>Subscriptions and Payments ecosystem</strong>.</p><p></p><p>The engineers will contribute to <strong>Fire TV In-App Purchase (IAP)</strong> capabilities and build services responsible for subscriptions, payments, entitlements and transaction processing.</p><p></p><p>These systems operate at significant scale and need to remain <strong>highly available, fault tolerant and performant during major traffic spikes</strong>, including live sporting events and large content releases.</p><p></p><h3><strong>Responsibilities</strong></h3><ul><li>Design and build scalable backend services using <strong>Java and Spring Boot</strong>.</li><li>Develop high-performance <strong>REST APIs and microservices</strong>.</li><li>Build backend capabilities for subscriptions, payments and user entitlements.</li><li>Implement <strong>Fire TV IAP</strong> purchase and subscription workflows.</li><li>Integrate with app stores, payment providers and external platform APIs.</li><li>Build workflows covering purchases, renewals, cancellations, refunds and subscription-state changes.</li><li>D",
+   "employmentType": "Full-time",
+   "benefitsSection": "<ul><li>Best-in-class salary: We hire strong talent and compensate accordingly.</li><li>Proximity Talks: Meet and learn from designers, engineers, product leaders, and AI practitioners.</li><li>Continuous learning: Work with a world-class team and stay close to the latest in AI, engineering, and product development.</li><li>High-impact work: Build AI-first systems and products used at scale by global clients.</li></ul><p><br /><br /><strong>About Us</strong><br />Proximity is the trusted technology, design, and consulting partner for some of the biggest Sports, Media, and Entertainment companies in the world. We’re headquartered in San Francisco and have offices in Palo Alto, Dubai, Mumbai, and Bangalore.<br />Since 2019, Proximity has built high-impact, scalable products used by millions of users every day. Today, we are a global team of engineers, designers, product managers, and experts solving complex problems and building cutting-edge technology at scale.</p>",
+   "requirementsSection": "<ul><li>Strong programming experience with <strong>Java</strong>.</li><li>Strong experience with <strong>Spring Boot / Spring ecosystem</strong>.</li><li>Strong experience designing <strong>RESTful APIs and microservices</strong>.</li><li>Solid understanding of <strong>distributed systems, concurrency and asynchronous processing</strong>.</li><li>Experience with SQL databases such as PostgreSQL/MySQL.</li><li>Experience with NoSQL databases is desirable.</li><li>Experience with caching technologies such as <strong>Redis</strong>.</li><li>Experience with <strong>Kafka or similar event-streaming/messaging platforms</strong>.</li><li>Understanding of transaction management, idempotency and data consistency.</li><li>Experience with <strong>AWS or similar cloud platforms</strong>.</li><li>Familiarity with Docker, Kubernetes and CI/CD pipelines.</li><li>Strong production-debugging and performance-optimization skills.</li></ul><p></p><h3><strong>Experience</strong></h3><ul><li><strong>4-7 years</strong> of backend engineering experience.</li><li>Strong hands-on Java and microservices development.</li><li>Ability to independently design and deliver backend services.</li><li>Experience work",
+   "url": "https://jobs.workable.com/view/cjb4nftLA3SzQZ9i1C6qtn/remote-backend-engineer---java-(6-month-contract)-in-india-at-proximity-works",
+   "language": "en",
+   "locations": [
+    "TELECOMMUTE",
+    "India"
+   ],
+   "location": {
+    "city": "",
+    "subregion": null,
+    "countryName": "India"
+   },
+   "created": "2026-11-06T05:58:07.227Z",
+   "updated": "2026-11-06T05:58:07.227Z",
+   "company": {
+    "id": "d86159ca-f5b1-4398-af48-2b499c598e56",
+    "title": "Proximity Works",
+    "website": "https://www.proximity.tech/",
+    "url": "https://jobs.workable.com/company/sHJAABy6xjXaWA6Y4f1vZq/jobs-at-proximity-works"
+   },
+   "isFeatured": false,
+   "workplace": "remote"
+  },
+  {
+   "department": "NTG Freelancer",
+   "id": "5dae85d4-2e82-49ab-b58f-3af87edfb72d",
+   "title": "Senior Backend Developer - Freelance",
+   "state": "published",
+   "description": "<p>Netguru is a trusted partner in digital commerce. The company helps leading brands modernize B2B solutions, marketplaces, and retail ecosystems. Since 2008, it has empowered businesses with cutting-edge technology, AI-powered personalization, and world-class engineering and design teams. A certified B Corporation®, Netguru is trusted by major brands including IKEA, VW, OLX, Delivery Hero, Żabka, Wolt, Careem, and Vinted.<br /></p><h3><strong>How freelancing works at Netguru?</strong></h3><p>As a <a href=\"https://www.netguru.com/blog/who-are-netguru-freelancers\" target=\"_blank\" rel=\"nofollow noreferrer noopener\">Netguru freelancer</a>, you can choose what works well for you. You decide when, where, and how you work on projects and tasks. </p><p>We match you with work that fits your skills. Plus, you have access to various opportunities across different industries and companies. That means you will not only gain more experience, but also develop various skills.</p><p>But there's more. Netguru freelancers can benefit from full-time collaboration and really be a part of the team.</p><p>So, are you ready to make an impact? Join Netguru, and let's build beautiful software together.</p",
+   "employmentType": "Contract",
+   "benefitsSection": "<h3><strong>In return, we offer:</strong></h3><ul><li><strong>Flexibility.</strong></li><li><strong>Professionality: </strong>dev-friendly processes, like Continuous Integration and Code Review, work in line with Agile methodology.</li><li><strong>Diversity: </strong>projects from various industries like fintech, healthcare, insurance, or education.</li><li><strong>Growth: </strong>work with a team of experts and continuous development of your hard and soft skills.</li><li><strong>Knowledge:</strong> knowledge sharing sessions, internal knowledge base.</li></ul><h3></h3><p>Curious to learn more about working as a Netguru freelancer? All the information you need is here: <a href=\"https://www.netguru.com/join-talent-marketplace\" target=\"_blank\" rel=\"nofollow noreferrer noopener\">Netguru Talent Marketplace</a>.</p><p></p><p>Looking for a full-time job? Check out our <a href=\"https://www.netguru.com/career\" target=\"_blank\" rel=\"nofollow noreferrer noopener\">Career Page</a> and find out more about our open recruitment processes.</p><p>If you need any disability-related adaptation at any step of the recruitment process – simply let the recruiter know! We'd be happy to help.</p><p><strong",
+   "requirementsSection": "<ul><li><strong>Fluent English</strong>.</li><li>The primary requirement is a strong sense of Golang/Java/Node <strong>(no need to have all 3).</strong></li><li><strong>At least 8-10+ years of backend engineering experience.</strong></li><li><strong>Cloud Experience</strong> (AWS experience is a plus, but other cloud experience is also acceptable)</li><li><strong>On-Call Readiness</strong>:  open to participating in 24x7 on-call rotation (about once every 6 weeks for a week).</li><li><strong>Self-QA</strong>:  no dedicated QA; engineers are expected to test their own code.</li><li><strong>Experience working on critical backend services, ideally with large-scale/impactful systems.</strong></li></ul>",
+   "url": "https://jobs.workable.com/view/cyXuq3mgQJ4fApitLsEjyn/remote-senior-backend-developer---freelance-in-pozna%C5%84-at-netguru",
+   "language": "en",
+   "locations": [
+    "TELECOMMUTE",
+    "Poznań, Greater Poland Voivodeship, Poland"
+   ],
+   "location": {
+    "city": "Poznań",
+    "subregion": "Greater Poland Voivodeship",
+    "countryName": "Poland"
+   },
+   "created": "2026-11-10T07:40:42.753Z",
+   "updated": "2026-11-10T07:40:42.753Z",
+   "company": {
+    "id": "26a5327a-04a9-4153-a7a0-f67f9ffab5cf",
+    "title": "Netguru",
+    "website": "http://netguru.com/career",
+    "url": "https://jobs.workable.com/company/5LMimFaLs7CoPDQbkWcaLt/jobs-at-netguru"
+   },
+   "isFeatured": false,
+   "workplace": "remote"
+  },
+  {
+   "department": "Engineering",
+   "id": "df0fdc54-30ff-4ed2-b901-9f7e2d8acac8",
+   "title": "Full Stack Developer",
+   "state": "published",
+   "description": "<p><strong>About Borrowell:</strong></p><p>At Borrowell, we’re on a mission to help Canadians feel confident about their money. We empower individuals to take control of their financial futures by providing the tools and insights needed to understand, build, and use their credit effectively.</p><p>With over four million members, Borrowell empowers Canadians to understand their credit, build credit through Rent Advantage and Credit Builder, and make better financial product choices.</p><p>Our team is diverse, inclusive, and driven by a shared passion for making a meaningful difference in the lives of Canadians. We pride ourselves on fostering a culture of collaboration, humility, and innovation. If you’re looking to join a company that’s transforming the financial landscape and empowering Canadians to achieve their financial aspirations, we invite you to explore career opportunities at Borrowell. Together, we can help Canadians feel confident about money.</p><p><strong>About the Role:</strong></p><p>As a Full Stack Developer on Borrowell’s Engineering team, you will design, develop, optimize, test, and maintain application code for our in-house web and mobile products. You will ensu",
+   "employmentType": "Full-time",
+   "benefitsSection": "<ul><li> <strong>The Opportunity</strong> - join and have a major impact at a growing company that is helping make financial stability possible for everybody</li></ul><ul><li> <strong>Comprehensive Health Benefits</strong> - medical, dental, vision, and paramedical health benefits for you and your family, with extra yearly coverage for psychotherapists and massage therapists</li><li> <strong>Additional Health Benefits </strong>- virtual benefit offering that allows you to connect 24/7 with nurses, doctors and mental health professionals</li><li> <strong>Maternity &amp; Parental Leave Top-up </strong>- available to new parents</li><li> <strong>WFH Reimbursement -</strong> we ship you gear like a laptop, mouse, keyboard, and you can reimburse additional items to make your workplace better for you</li><li> <strong>Employee Development Benefit</strong> - annual reimbursements on payments to help your learning</li><li> <strong>Givewell Benefit </strong>- 1 paid volunteer day a year to give back to the community</li><li> <strong>Flexibility</strong> - flexible working hours and a flexible vacation policy</li></ul><p><strong>We are remote-first across Canada with an office in Toronto. Thi",
+   "requirementsSection": "<ul><li><strong>Technical Versatility:</strong> Working experience building scalable web applications on the cloud, preferably within a microservices architecture. </li><li><strong>Core Stack:</strong> Knowledge of modern JavaScript front-end frameworks (we primarily use React, React Native, and TypeScript) OR a strong foundation in backend development (our backend is .NET 10 on Azure). </li><li><strong>Database Proficiency:</strong> Demonstrated proficiency with SQL and NoSQL databases. </li><li><strong>Growth Mindset:</strong> A large chunk of your time will be spent experimenting and building new products from scratch rather than just maintaining old code. </li></ul><p><strong>Nice to Have:</strong></p><ul><li>Knowledge of Microsoft Azure. </li><li>Experience with Next.js or headless CMS platforms (e.g., Contentful). </li><li>Turborepo knowledge. </li><li>Experience in fast-paced Fintech or startup environments. </li></ul><p><strong>Our Engineering Team Values</strong></p><ol><li>We work well as a team and collaborate always!</li><li>We are humble and open to each others' ideas and opinions</li><li>We are not afraid of making mistakes and we are always learning</li><li>We are pe",
+   "url": "https://jobs.workable.com/view/txAb3zkGVdrBf4K19vXXRb/remote-full-stack-developer-in-toronto-at-borrowell",
+   "language": "en",
+   "locations": [
+    "TELECOMMUTE",
+    "Toronto, Ontario, Canada"
+   ],
+   "location": {
+    "city": "Toronto",
+    "subregion": "Ontario",
+    "countryName": "Canada"
+   },
+   "created": "2026-05-08T18:05:22.619Z",
+   "updated": "2026-05-08T18:05:22.619Z",
+   "company": {
+    "id": "2adfef22-ee3a-4eb5-a91b-7e33739c5132",
+    "title": "Borrowell",
+    "website": "https://www.borrowell.com",
+    "url": "https://jobs.workable.com/company/6i5doCddyYiQo51RgMcACs/jobs-at-borrowell"
+   },
+   "isFeatured": false,
+   "workplace": "remote"
+  }
+ ]
+}

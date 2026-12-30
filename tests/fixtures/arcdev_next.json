@@ -1,0 +1,328 @@
+{
+ "props": {
+  "pageProps": {
+   "arcJobs": [
+    {
+     "randomKey": "pxevyg3nlk",
+     "title": "Technical Lead, Scientific Computing Platform (Python) - Part-time - Worldwide",
+     "jobType": "contract",
+     "jobRole": "engineering",
+     "applied": null,
+     "timeZone": "Sarajevo",
+     "timeZoneOffset": "+01:00",
+     "clientTimeZoneRestriction": "overlap",
+     "requiredCountries": [],
+     "minAnnualSalary": null,
+     "maxAnnualSalary": null,
+     "overlapHours": null,
+     "experienceLevel": "senior",
+     "urlString": "technical-lead-scientific-computing-platform-python-part-time-worldwide",
+     "postedAt": 1793976996,
+     "maxHourlyRate": 50,
+     "minHourlyRate": 30,
+     "company": {
+      "randomKey": null
+     },
+     "categories": [
+      {
+       "name": "Python fast api",
+       "urlString": "python-fast-api"
+      },
+      {
+       "name": "Python",
+       "urlString": "python"
+      },
+      {
+       "name": "PostgreSQL",
+       "urlString": "postgresql"
+      },
+      {
+       "name": "Docker",
+       "urlString": "docker"
+      }
+     ]
+    },
+    {
+     "randomKey": "p8f1i9n6e9",
+     "title": "Engineering Manager",
+     "jobType": "contract",
+     "jobRole": "engineering",
+     "applied": null,
+     "timeZone": "Eastern Time (US & Canada)",
+     "timeZoneOffset": "-05:00",
+     "clientTimeZoneRestriction": null,
+     "requiredCountries": [
+      "RU",
+      "TK",
+      "DK",
+      "SV",
+      "PN",
+      "SI",
+      "CZ",
+      "KR",
+      "JP",
+      "VE",
+      "BS",
+      "TL",
+      "UZ",
+      "TV",
+      "MH",
+      "AU",
+      "CL",
+      "GE",
+      "EE",
+      "AT",
+      "VN",
+      "LI",
+      "NF",
+      "AR",
+      "NI",
+      "BR",
+      "TJ",
+      "PL",
+      "VU",
+      "BZ",
+      "LA",
+      "MT",
+      "MC",
+      "BY",
+      "MF",
+      "LK",
+      "SM",
+      "DE",
+      "TT",
+      "SK",
+      "LT",
+      "JM",
+      "CY",
+      "PF",
+      "BB",
+      "NU",
+      "HU",
+      "AG",
+      "FI",
+      "WF",
+      "NR",
+      "RS",
+      "EC",
+      "TM",
+      "KG",
+      "IE",
+      "BD",
+      "UA",
+      "DO",
+      "ES",
+      "NO",
+      "TH",
+      "BA",
+      "TR",
+      "CU",
+      "AL",
+      "CO",
+      "BE",
+      "AN",
+      "AS",
+      "VA",
+      "GF",
+      "AZ",
+      "GT",
+      "MM",
+      "PE",
+      "PY",
+      "SG",
+      "US",
+      "CK",
+      "NZ",
+      "KZ",
+      "GU",
+      "UY",
+      "HN",
+      "NL",
+      "IN",
+      "CN",
+      "BN",
+      "ME",
+      "BL",
+      "MY",
+      "HK",
+      "MV",
+      "NP",
+      "MQ",
+      "MP",
+      "SE",
+      "SB",
+      "CH",
+      "BT",
+      "PW",
+      "PK",
+      "TW",
+      "LU",
+      "BO",
+      "FM",
+      "CA",
+      "PR",
+      "FR",
+      "FJ",
+      "LV",
+      "PG",
+      "MX",
+      "RO",
+      "PH",
+      "NC",
+      "ID",
+      "MN",
+      "WS",
+      "AM",
+      "KI",
+      "PA",
+      "AF",
+      "MD",
+      "HT",
+      "AD",
+      "PT",
+      "TO",
+      "UM",
+      "IT",
+      "GB",
+      "BG",
+      "IS",
+      "GP",
+      "CR",
+      "HR",
+      "KH",
+      "MK",
+      "GR"
+     ],
+     "minAnnualSalary": null,
+     "maxAnnualSalary": null,
+     "overlapHours": null,
+     "experienceLevel": "senior",
+     "urlString": "engineering-manager",
+     "postedAt": 1785369126,
+     "maxHourlyRate": 65,
+     "minHourlyRate": 35,
+     "company": {
+      "randomKey": null
+     },
+     "categories": [
+      {
+       "name": "AWS",
+       "urlString": "aws"
+      },
+      {
+       "name": "PostgreSQL",
+       "urlString": "postgresql"
+      },
+      {
+       "name": "Python",
+       "urlString": "python"
+      },
+      {
+       "name": "Django",
+       "urlString": "django"
+      },
+      {
+       "name": "React",
+       "urlString": "reactjs"
+      }
+     ]
+    }
+   ],
+   "externalJobs": [
+    {
+     "randomKey": "py9sdu7tay",
+     "title": "Senior Backend Engineer - India (Golang + Distributed Systems)",
+     "jobType": "permanent",
+     "requiredCountries": [
+      "IN"
+     ],
+     "positionType": "engineering",
+     "experienceLevels": [
+      "senior"
+     ],
+     "urlString": "weave-senior-backend-engineer-india-golang-distributed-systems",
+     "postedAt": 1794090789,
+     "company": {
+      "randomKey": "j8rhkkzcwm",
+      "urlString": "weave291",
+      "name": "Weave",
+      "logo": null
+     },
+     "categories": [
+      {
+       "name": "Golang",
+       "urlString": "golang"
+      },
+      {
+       "name": "Microservices",
+       "urlString": "microservices"
+      },
+      {
+       "name": "Java",
+       "urlString": "java"
+      },
+      {
+       "name": "Python",
+       "urlString": "python"
+      },
+      {
+       "name": "Ruby",
+       "urlString": "ruby"
+      },
+      {
+       "name": "C",
+       "urlString": "c"
+      }
+     ]
+    },
+    {
+     "randomKey": "py9s0wk0ze",
+     "title": "Senior Systems Software Engineer, Containers, Kubernetes, and Confidential Computing",
+     "jobType": "permanent",
+     "requiredCountries": [
+      "US"
+     ],
+     "positionType": "engineering",
+     "experienceLevels": [
+      "senior"
+     ],
+     "urlString": "nvidia-senior-systems-software-engineer-containers-kubernetes-and-confidential-computing",
+     "postedAt": 1794090800,
+     "company": {
+      "randomKey": "alug3ri8m3",
+      "urlString": "nvidia634",
+      "name": "NVIDIA",
+      "logo": null
+     },
+     "categories": [
+      {
+       "name": "Kubernetes",
+       "urlString": "kubernetes"
+      },
+      {
+       "name": "Software Development",
+       "urlString": "software-development"
+      },
+      {
+       "name": "Cloud",
+       "urlString": "cloud"
+      },
+      {
+       "name": "AI",
+       "urlString": "ai"
+      },
+      {
+       "name": "Containers",
+       "urlString": "containers"
+      },
+      {
+       "name": "Data structure",
+       "urlString": "data-structure"
+      }
+     ]
+    }
+   ],
+   "totalExternalJobCount": 261
+  }
+ }
+}

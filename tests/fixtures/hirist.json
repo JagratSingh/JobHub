@@ -1,0 +1,213 @@
+{
+ "data": [
+  {
+   "id": 1681824,
+   "title": "TrueFan AI - Software Development Engineer II - Python Frameworks",
+   "min": 3,
+   "max": 5,
+   "jobdesignation": "Software Development Engineer II",
+   "jobDetailUrl": "https://www.hirist.tech/j/truefan-ai-software-development-engineer-ii-python-frameworks-1681824",
+   "workFromHome": 0,
+   "createdTimeMs": 1793620808368,
+   "tags": [
+    {
+     "id": 9,
+     "name": "Python",
+     "isMandatory": true
+    },
+    {
+     "id": 165215,
+     "name": "Cloud Cost Optimization",
+     "isMandatory": true
+    },
+    {
+     "id": 271904,
+     "name": "Celery",
+     "isMandatory": false
+    },
+    {
+     "id": 10453,
+     "name": "RabbitMQ",
+     "isMandatory": true
+    },
+    {
+     "id": 58,
+     "name": "AWS",
+     "isMandatory": true
+    },
+    {
+     "id": 355,
+     "name": "Redis",
+     "isMandatory": false
+    },
+    {
+     "id": 11,
+     "name": "MySQL",
+     "isMandatory": true
+    },
+    {
+     "id": 172078,
+     "name": "Prometheus",
+     "isMandatory": false
+    },
+    {
+     "id": 9728,
+     "name": "Grafana",
+     "isMandatory": false
+    }
+   ],
+   "locations": [
+    {
+     "id": 37,
+     "name": "Gurgaon/Gurugram"
+    }
+   ],
+   "companyData": {
+    "companyName": "TrueFan"
+   },
+   "minSal": 0,
+   "maxSal": 0,
+   "hideSal": 1
+  },
+  {
+   "id": 1682651,
+   "title": "GoDigit - Senior Software Engineer - Python",
+   "min": 3,
+   "max": 7,
+   "jobdesignation": "Senior Software Engineer",
+   "jobDetailUrl": "https://www.hirist.tech/j/godigit-senior-software-engineer-python-1682651",
+   "workFromHome": 0,
+   "createdTimeMs": 1793945999319,
+   "tags": [
+    {
+     "id": 49472,
+     "name": "Backend Architecture",
+     "isMandatory": true
+    },
+    {
+     "id": 9,
+     "name": "Python",
+     "isMandatory": true
+    },
+    {
+     "id": 164971,
+     "name": "FastAPI",
+     "isMandatory": true
+    },
+    {
+     "id": 1895,
+     "name": "Flask",
+     "isMandatory": true
+    },
+    {
+     "id": 465,
+     "name": "SQL",
+     "isMandatory": false
+    },
+    {
+     "id": 2349,
+     "name": "Microservices Architecture",
+     "isMandatory": true
+    },
+    {
+     "id": 2944,
+     "name": "System Design",
+     "isMandatory": false
+    }
+   ],
+   "locations": [
+    {
+     "id": 3,
+     "name": "Bangalore"
+    }
+   ],
+   "companyData": {
+    "companyName": "Go Digit General Insurance"
+   },
+   "minSal": 0,
+   "maxSal": 0,
+   "hideSal": 1
+  },
+  {
+   "id": 1682816,
+   "title": "Unisys - IT Automation Engineer - Ansible/Python",
+   "min": 3,
+   "max": 5,
+   "jobdesignation": "IT Automation Engineer",
+   "jobDetailUrl": "https://www.hirist.tech/j/unisys-it-automation-engineer-ansiblepython-1682816",
+   "workFromHome": 0,
+   "createdTimeMs": 1794039933740,
+   "tags": [
+    {
+     "id": 1223,
+     "name": "DevOps",
+     "isMandatory": true
+    },
+    {
+     "id": 2371,
+     "name": "Ansible",
+     "isMandatory": true
+    },
+    {
+     "id": 9,
+     "name": "Python",
+     "isMandatory": true
+    },
+    {
+     "id": 998,
+     "name": "PowerShell",
+     "isMandatory": true
+    },
+    {
+     "id": 617,
+     "name": "Shell Scripting",
+     "isMandatory": true
+    },
+    {
+     "id": 181,
+     "name": "Configuration Management",
+     "isMandatory": true
+    },
+    {
+     "id": 2021,
+     "name": "Puppet",
+     "isMandatory": false
+    },
+    {
+     "id": 2479,
+     "name": "CI/CD",
+     "isMandatory": false
+    },
+    {
+     "id": 23,
+     "name": "Linux",
+     "isMandatory": false
+    },
+    {
+     "id": 512,
+     "name": "Windows Server",
+     "isMandatory": false
+    }
+   ],
+   "locations": [
+    {
+     "id": 3,
+     "name": "Bangalore"
+    },
+    {
+     "id": 31,
+     "name": "Karnataka"
+    }
+   ],
+   "companyData": {
+    "companyName": "Unisys"
+   },
+   "minSal": 0,
+   "maxSal": 0,
+   "hideSal": 1
+  }
+ ],
+ "page": "0",
+ "totalJobs": 3,
+ "hasMore": false
+}

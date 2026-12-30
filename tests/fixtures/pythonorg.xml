@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Python.org Jobs Feed</title><link>https://www.python.org/jobs/</link><description>Python jobs from Python.org</description><atom:link href="https://www.python.org/jobs/feed/rss/" rel="self"/><language>en-us</language><lastBuildDate>Wed, 11 Nov 2026 18:31:51 +0000</lastBuildDate><item><title>Senior Python Developer, Eliassen Group</title><link>https://www.python.org/jobs/8206/</link><description>Denver, US
+&lt;p&gt;This is a remote Senior Python Developer role building and operating components of a SaaS risk and compliance AI platform, with work spanning data ingestion, storage, search, cloud deployment, modernization, and production support.&lt;/p&gt;
+&lt;p&gt;Responsibilities:&lt;/p&gt;
+&lt;ul class="simple"&gt;
+&lt;li&gt;Design, develop, and maintain Python services and data pipelines on Linux.&lt;/li&gt;
+&lt;li&gt;Ingest, normalize, and query large, messy datasets.&lt;/li&gt;
+&lt;li&gt;Implement and optimize data models in PostgreSQL or similar relational databases.&lt;/li&gt;
+&lt;li&gt;Build and tune search functionality with Elasticsearch or comparable tools.&lt;/li&gt;
+&lt;li&gt;Deploy and operate AWS workloads across services including Lambda, ECS, EC2, RDS, SQS, S3, Route 53, and core networking.&lt;/li&gt;</description><guid>https://www.python.org/jobs/8206/</guid></item><item><title>Backend Software Engineering, UNICEF</title><link>https://www.python.org/jobs/8195/</link><description>Remote, Remote
+&lt;p&gt;Connectivity Credits is moving from MVP and pilots to a production-grade platform that supports multiple countries, internet providers, measurement systems and funding models. We're looking for a backend engineer to add dedicated capacity for that move.&lt;/p&gt;
+&lt;p&gt;You will:&lt;/p&gt;
+&lt;ul class="simple"&gt;
+&lt;li&gt;Design, build, test and deploy backend services and APIs in Python (TypeScript also used)&lt;/li&gt;
+&lt;li&gt;Build event-driven workflows and rules, e.g. turning measured connectivity performance into credits&lt;/li&gt;
+&lt;li&gt;Integrate with measurement systems, partners and other platforms&lt;/li&gt;
+&lt;li&gt;Own software quality: automated tests, CI/CD, deployment and operations&lt;/li&gt;
+&lt;li&gt;Apply secure development practices&lt;/li&gt;</description><guid>https://www.python.org/jobs/8195/</guid></item><item><title>Junior Machine Learning Engineer, HFT Architecture</title><link>https://www.python.org/jobs/8176/</link><description>Remote, Worldwide
+&lt;p&gt;HFT Architecture builds short-horizon price prediction and the trading system around it. This role works on the pipeline that turns order-book records into validated models, next to more experienced engineers: data preparation, experiments end to end, and the checks that keep the future out of a training set.&lt;/p&gt;
+&lt;p&gt;Fully remote, from anywhere in the world. Junior.&lt;/p&gt;
+&lt;p&gt;Base salary: USD 125,000–155,000 a year.&lt;/p&gt;
+&lt;p&gt;To apply: a link to your résumé, LinkedIn or GitHub, and one sentence on any of our articles. No file, no cover letter.&lt;/p&gt;</description><guid>https://www.python.org/jobs/8176/</guid></item><item><title>Agentic Python Engineer, Evaboot</title><link>https://www.python.org/jobs/8133/</link><description>Remote, Remote/Worldwide, Remote/Worldwide, Remote
+&lt;p&gt;Evaboot turns LinkedIn Sales Navigator searches into clean, verified prospecting lists. Demo: &lt;a class="reference external" href="https://www.youtube.com/watch?v=khYgyDlo2Iw" rel="noopener noreferrer"&gt;https://www.youtube.com/watch?v=khYgyDlo2Iw&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;We are bootstrapped, $2.2M+ ARR, a team of 5, and remote since day one.&lt;/p&gt;
+&lt;p&gt;What we are doing: building self-improving loops and agentic products.&lt;/p&gt;
+&lt;p&gt;Agentic products you will work on:&lt;/p&gt;
+&lt;p&gt;SDR agent (Sales Navigator agent, emailing outreach agent)
+Self-improving loops you will build:&lt;/p&gt;
+&lt;p&gt;Coding
+Support
+SEO &amp;amp; content
+Analytics
+Company-wide systems (memory, tooling)
+You will work directly with the co-founder &amp;amp; CEO.&lt;/p&gt;</description><guid>https://www.python.org/jobs/8133/</guid></item><item><title>Senior Staff Engineer - Origination &amp; New Products, tem</title><link>https://www.python.org/jobs/8139/</link><description>Remote (UK / EU), Remote (UK / EU), Remote (UK / EU)
+&lt;p&gt;We're hiring a Senior Staff Engineer to lead a new three-person
+squad building product categories that don't exist at tem yet:
+deep integration into Rosso, pricing capability, and deal-risk
+tooling. This is a hands-on individual-contributor role, not
+people management. You design, build, and review the hardest
+parts of the system yourself, in Python, alongside the squad.&lt;/p&gt;
+&lt;p&gt;The stack is production-grade Python throughout: services built
+on AWS Lambda and API Gateway, state and events handled with
+DynamoDB and EventBridge, all wired together as event-driven
+architecture. You will write Python daily, both for new product
+integrations and for the pricing and risk logic that sits behind
+them.&lt;/p&gt;
+&lt;p&gt;Compensation: GBP 117,850 (or local equivalent) plus equity.</description><guid>https://www.python.org/jobs/8139/</guid></item></channel></rss>
