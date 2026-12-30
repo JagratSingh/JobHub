@@ -170,7 +170,7 @@
           <section class="card stack">
             <label class="check">
               <input type="checkbox" [checked]="s.apply.dry_run" (change)="setApply('dry_run', $any($event.target).checked)" />
-              <span><strong>Dry run</strong>: fill the form and show me a screenshot, but never press submit</span>
+              <span><strong>Dry run</strong>: fill the form and show me a screenshot, but attach no file and never press submit</span>
             </label>
             <label class="check">
               <input type="checkbox" [checked]="s.apply.skip_review" (change)="setApply('skip_review', $any($event.target).checked)" />
@@ -216,7 +216,7 @@
         @for (f of a.fields; track $index) {
           <tr>
             <th>{{ f.label }}{{ f.required ? ' *' : '' }}</th>
-            <td>{{ f.status === 'ok' ? f.value : f.status === 'ask' ? '(asked you)' : '(left blank)' }}</td>
+            <td>{{ f.status === 'ok' ? f.value : f.status === 'held' ? f.value + ' (not attached, dry run)' : f.status === 'ask' ? '(asked you)' : '(left blank)' }}</td>
           </tr>
         }
       </table>

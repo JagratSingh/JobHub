@@ -3,6 +3,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { jobLink, placeLabel } from './core';
+import { ApplyDialog } from './pages/apply-dialog';
 import { Queue } from './pages/queue';
 import { ReferDialog } from './pages/refer-dialog';
 import { Side } from './pages/side';
@@ -89,6 +90,24 @@ describe('apply queue and side income', () => {
     answer('/api/queue', queue([item(1, 'todo', { status: 'saved', is_old: true })], 1));
     f.detectChanges();
     expect(el(f).querySelector('.work .note')?.textContent).toContain('because you saved it');
+  });
+
+  it('a dry run says the resume is not attached, before and after', () => {
+    const f = TestBed.createComponent(ApplyDialog);
+    f.componentRef.setInput('job', job(1, { auto_apply: true }));
+    f.detectChanges();
+    const field = { type: 'text', required: true, options: [], source: 'profile', status: 'ok' };
+    const fields = [{ ...field, label: 'Full name', value: 'Jane Doe' }, { ...field, label: 'Resume/CV', type: 'file', value: 'resume.pdf', source: 'resume', status: 'held' }];
+    answer('/api/jobs/1/apply', { outcome: 'review', dry_run: true, fields });
+    f.detectChanges();
+    const rows = [...el(f).querySelectorAll('table tr')].map((r) => r.textContent);
+    expect(rows[0]).toContain('my details');
+    expect(rows[1]).toContain('resume.pdf');
+    expect(rows[1]).toContain('not attached in a dry run');
+    button(f, 'Fill the form (dry run)')!.click();
+    answer('/api/jobs/1/apply', { outcome: 'dry_run', application_id: 7, fields });
+    f.detectChanges();
+    expect(el(f).textContent).toContain('file box is empty on purpose');
   });
 
   it('a referral ask is saved as asked, with the person', () => {

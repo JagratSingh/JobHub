@@ -174,8 +174,8 @@ your resume stay out of any commit.
 - **Settings, Automation** can sync every few hours and do the long sync at night. It runs only while
   the app runs.
 - Turn on **Telegram alerts** to get strong new matches on your phone ([how](docs/reference.md#alerts-on-telegram-optional)).
-- One-click apply starts in **dry run**: it fills the form and stops before the submit button. When you
-  trust it, switch dry run off under My details, One-click apply.
+- One-click apply starts in **dry run**: it fills the form, attaches no file and stops before the submit
+  button. When you trust it, switch dry run off under My details, One-click apply.
 
 ## Privacy
 
@@ -192,9 +192,9 @@ database. There is no telemetry and no JobHub server. This is what does go out:
 | Title, company, place, pay, link and score of strong matches | Telegram | only if you switch alerts on |
 | Your draft and resume text | the model address you set | only if you switch the local model on; by default that is your own computer |
 
-**About dry run.** It fills in the employer's real page and never presses submit. A form can still upload
-an attached file the moment it is added, so your resume may reach the form's provider even in a dry
-run. Try it on a job you would really apply to.
+**About dry run.** It types your answers into the employer's real page, but attaches no file and never
+presses submit. Files stay out because many forms upload one the moment it is attached. The page can
+still see what is typed into it, so try it on a job you would really apply to.
 
 **No login.** Anyone who can open the app can read everything in it. It listens on `127.0.0.1` only,
 which other machines cannot reach. Do not put it on the internet.

@@ -378,7 +378,8 @@ export interface ApplyField {
   options: string[];
   value: string;
   source: string;
-  status: 'ok' | 'ask' | 'skip';
+  /** held: a file that is known but not attached, because this is a dry run. */
+  status: 'ok' | 'held' | 'ask' | 'skip';
 }
 
 export interface ApplyResult {

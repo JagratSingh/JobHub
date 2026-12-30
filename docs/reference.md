@@ -300,9 +300,9 @@ longer.
 
 Works on Greenhouse, Lever and Ashby forms only. Everything else opens the employer's page.
 
-- **Dry run is on by default**: the form is filled and photographed, never submitted. A form can still
-  upload an attached file the moment it is added, so your resume may reach the form's provider even
-  then. Switch dry run off under My details when you trust it.
+- **Dry run is on by default**: the form is filled and photographed, never submitted. No file is attached
+  either, because many forms upload one the moment it is added, so the file box in the picture is empty.
+  Switch dry run off under My details when you trust it.
 - One application per click. No bulk applying.
 - A required question with no saved answer stops the run and asks you. The answer is saved and reused.
 - Work authorisation and sponsorship are answered automatically only when the form asks about India.

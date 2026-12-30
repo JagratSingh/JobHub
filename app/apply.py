@@ -5,7 +5,7 @@ Rules this module never breaks:
 - a required question with no saved answer stops the run and asks me;
 - no guessing, no invented facts, no CAPTCHA solving;
 - anything unexpected leaves the job status untouched and hands the page back to me;
-- dry-run (on by default) does everything except the final click.
+- dry-run (on by default) types the answers but attaches no file and never presses submit.
 """
 import asyncio
 import difflib
@@ -522,6 +522,15 @@ async def fill(page, field: dict[str, Any]) -> None:
         await box.fill(value)
 
 
+def to_fill(plan: list[dict[str, Any]], submit: bool) -> list[dict[str, Any]]:
+    """The fields that go into the form now.
+
+    Many forms upload a file the moment it is attached, long before anyone presses submit. So a
+    file is attached only when the application is really being sent.
+    """
+    return [f for f in plan if f["status"] == "ok" and (submit or f["type"] != "file")]
+
+
 async def drive(url: str, decide, submit: bool, shot: Path) -> dict[str, Any]:
     """Open the form, read it, let `decide(fields)` map answers, fill, and optionally submit."""
     try:
@@ -559,15 +568,14 @@ async def drive(url: str, decide, submit: bool, shot: Path) -> dict[str, Any]:
                 return result
             if not submit and not shot.name.endswith("-dryrun.png"):
                 return result  # review step: nothing typed yet
-            for field in plan:
-                if field["status"] == "ok":
-                    try:
-                        await fill(page, field)
-                    except ApplyFailed:
-                        raise
-                    except Exception as exc:
-                        await page.screenshot(path=str(shot), full_page=True)
-                        raise ApplyFailed(f"Could not fill “{field['label']}”") from exc
+            for field in to_fill(plan, submit):
+                try:
+                    await fill(page, field)
+                except ApplyFailed:
+                    raise
+                except Exception as exc:
+                    await page.screenshot(path=str(shot), full_page=True)
+                    raise ApplyFailed(f"Could not fill “{field['label']}”") from exc
             await page.wait_for_timeout(500)
             result["filled"] = True
             if not submit:
@@ -605,7 +613,8 @@ class ApplyRequest(BaseModel):
     confirm: bool = False
 
 
-def _public(plan: list[dict[str, Any]] | None) -> list[dict[str, Any]]:
+def _public(plan: list[dict[str, Any]] | None, dry_run: bool = False) -> list[dict[str, Any]]:
+    """The plan as shown to me and logged. In a dry run a file is "held": known, but not attached."""
     out = []
     for f in plan or []:
         value = Path(f["value"]).name if f["type"] == "file" and f["value"] else f["value"]
@@ -614,7 +623,7 @@ def _public(plan: list[dict[str, Any]] | None) -> list[dict[str, Any]]:
             label = "Resume/CV" if _FILE_RESUME.search(norm(label)) else "Cover letter" if "cover" in norm(label) else label
         out.append({"label": label, "type": f["type"], "required": bool(f["required"]),
                     "options": f.get("options") or [], "value": value, "source": f["source"],
-                    "status": f["status"]})
+                    "status": "held" if dry_run and f["type"] == "file" and f["status"] == "ok" else f["status"]})
     return out
 
 
@@ -672,16 +681,16 @@ async def apply(job_id: int, body: ApplyRequest) -> dict[str, Any]:
         try:
             result = await drive(target[1], decide, submit=go and not dry_run, shot=shot)
         except ApplyFailed as exc:
-            log_id = _log(job_id, started, "failed", str(exc), _public(plan), shot)
-            return {"outcome": "failed", "reason": str(exc), "open_url": open_url, "fields": _public(plan),
+            log_id = _log(job_id, started, "failed", str(exc), _public(plan, dry_run), shot)
+            return {"outcome": "failed", "reason": str(exc), "open_url": open_url, "fields": _public(plan, dry_run),
                     "application_id": log_id, "screenshot": shot.is_file()}
         except Exception as exc:  # never leave me unsure: report, do not mark applied
             reason = f"Unexpected error ({type(exc).__name__})"
-            log_id = _log(job_id, started, "failed", reason, _public(plan), shot)
-            return {"outcome": "failed", "reason": reason, "open_url": open_url, "fields": _public(plan),
+            log_id = _log(job_id, started, "failed", reason, _public(plan, dry_run), shot)
+            return {"outcome": "failed", "reason": reason, "open_url": open_url, "fields": _public(plan, dry_run),
                     "application_id": log_id, "screenshot": shot.is_file()}
 
-    fields = _public(result["fields"])
+    fields = _public(result["fields"], dry_run)
     questions = [f for f in fields if f["status"] == "ask"]
     if questions:
         _log(job_id, started, "needs_answers", f"{len(questions)} required question(s) had no answer", fields, None)
@@ -689,7 +698,7 @@ async def apply(job_id: int, body: ApplyRequest) -> dict[str, Any]:
     if not go:
         return {"outcome": "review", "fields": fields, "dry_run": dry_run, "ats": target[0]}
     if dry_run:
-        log_id = _log(job_id, started, "dry_run", "Dry run: form filled, submit not pressed", fields, shot)
+        log_id = _log(job_id, started, "dry_run", "Dry run: form filled, no file attached, submit not pressed", fields, shot)
         return {"outcome": "dry_run", "fields": fields, "application_id": log_id, "screenshot": True,
                 "open_url": open_url}
     log_id = _log(job_id, started, "submitted", None, fields, shot)

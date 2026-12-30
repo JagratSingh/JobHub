@@ -1,4 +1,10 @@
 """One-click apply: mapping rules and the safety behaviour. The browser itself is faked here."""
+import asyncio
+import sys
+from contextlib import asynccontextmanager
+from pathlib import Path
+from types import ModuleType, SimpleNamespace
+
 import pytest
 
 from app import apply as ap
@@ -138,6 +144,7 @@ def test_apply_flow_asks_reviews_then_dry_runs(client, job, monkeypatch):
     values = {f["label"]: f["value"] for f in r["fields"]}
     assert values == {"Full name": "Jane Doe", "Email": "jane@example.com", "Resume/CV": "resume.pdf",
                       "Favourite database?": "PostgreSQL"}
+    assert {f["label"] for f in r["fields"] if f["status"] == "held"} == {"Resume/CV"}  # shown, not attached
     assert client.get("/api/profile").json()["question_bank"] == [{"q": "Favourite database?", "a": "PostgreSQL"}]
 
     r = client.post(f"/api/jobs/{job}/apply", json={"confirm": True}).json()
@@ -145,6 +152,94 @@ def test_apply_flow_asks_reviews_then_dry_runs(client, job, monkeypatch):
     assert client.get(f"/api/jobs/{job}").json()["status"] == "new"
     log = client.get("/api/applications").json()
     assert [a["outcome"] for a in log] == ["dry_run", "needs_answers"]
+    assert {f["label"]: f["status"] for f in log[0]["fields"]}["Resume/CV"] == "held"
+    assert "no file attached" in log[0]["reason"]
+
+
+class FakePage:
+    """The employer's page as far as drive() uses it. Notes what is typed, attached and pressed."""
+
+    url = "https://x/1"
+
+    def __init__(self, name="", did=None):
+        self.name, self.did = name, [] if did is None else did
+        self.first = self.last = self
+
+    async def goto(self, *args, **kwargs):
+        return None
+
+    async def wait_for_selector(self, *args, **kwargs):
+        return None
+
+    async def wait_for_timeout(self, ms):
+        return None
+
+    async def evaluate(self, script):
+        return [dict(f) for f in FORM]
+
+    async def screenshot(self, **kwargs):
+        self.did.append(("photo", ""))
+
+    def locator(self, selector):
+        return FakePage(selector, self.did)
+
+    def get_by_role(self, role, name):
+        return FakePage(role, self.did)
+
+    async def fill(self, value):
+        self.did.append(("type", value))
+
+    async def set_input_files(self, value):
+        self.did.append(("attach", Path(value).name))
+
+    async def click(self):
+        self.did.append(("press", self.name))
+
+    async def count(self):
+        return 1
+
+    async def is_visible(self):
+        return False
+
+    async def inner_text(self):
+        return "Thank you for applying"
+
+
+def test_a_file_is_attached_only_when_the_application_is_really_sent(env, monkeypatch):
+    """Forms upload a file the moment it is attached, so a dry run must leave it out."""
+    (env / "resume.pdf").write_bytes(b"%PDF")
+    page = FakePage()
+
+    async def new_page(**kwargs):
+        return page
+
+    async def close():
+        return None
+
+    async def launch(**kwargs):
+        return SimpleNamespace(new_page=new_page, close=close)
+
+    @asynccontextmanager
+    async def async_playwright():
+        yield SimpleNamespace(chromium=SimpleNamespace(launch=launch))
+
+    fake = ModuleType("playwright.async_api")
+    fake.async_playwright, fake.TimeoutError = async_playwright, TimeoutError
+    monkeypatch.setitem(sys.modules, "playwright", ModuleType("playwright"))
+    monkeypatch.setitem(sys.modules, "playwright.async_api", fake)
+
+    def decide(fields):
+        return [ap.answer(f, PROFILE, [{"q": "Favourite database?", "a": "PostgreSQL"}]) for f in fields]
+
+    typed = [("type", "Jane Q Doe"), ("type", "jane@example.com"), ("type", "PostgreSQL")]
+    result = asyncio.run(ap.drive("https://x/1", decide, submit=False, shot=env / "1-dryrun.png"))
+    assert page.did == [*typed, ("photo", "")]
+    assert result["filled"] and not result["submitted"]
+
+    page.did.clear()
+    result = asyncio.run(ap.drive("https://x/1", decide, submit=True, shot=env / "1.png"))
+    assert page.did == [*typed[:2], ("attach", "resume.pdf"), typed[2], ("press", "button"), ("photo", "")]
+    assert result["submitted"]
 
 
 def test_real_submit_marks_applied_only_on_confirmation(client, job, monkeypatch):
@@ -154,6 +249,7 @@ def test_real_submit_marks_applied_only_on_confirmation(client, job, monkeypatch
     monkeypatch.setattr(ap, "drive", fake_drive(calls))
     r = client.post(f"/api/jobs/{job}/apply", json={"confirm": True}).json()
     assert r["outcome"] == "submitted" and calls[-1]["submit"] is True
+    assert {f["status"] for f in r["fields"]} == {"ok"}  # the resume went along this time
     got = client.get(f"/api/jobs/{job}").json()
     assert got["status"] == "applied" and got["applied_at"]
 

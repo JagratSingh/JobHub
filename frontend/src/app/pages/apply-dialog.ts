@@ -53,14 +53,14 @@ import { Dialog } from '../ui';
             <p>
               Here is exactly what will be filled in.
               @if (r.dry_run) {
-                <strong>Dry run is on</strong>, so the form gets filled and photographed but not sent.
+                <strong>Dry run is on</strong>, so the form gets filled and photographed, but no file is attached and nothing is submitted.
               }
             </p>
             <table>
               @for (f of filled(r.fields!); track f.label) {
                 <tr>
                   <th>{{ f.label }}</th>
-                  <td>{{ f.value }}<span class="chip plain">{{ sourceName(f.source) }}</span></td>
+                  <td>{{ f.value }}<span class="chip plain">{{ f.status === 'held' ? 'not attached in a dry run' : sourceName(f.source) }}</span></td>
                 </tr>
               }
             </table>
@@ -73,7 +73,13 @@ import { Dialog } from '../ui';
             </div>
           }
           @case ('dry_run') {
-            <p>Form filled, nothing sent. Check the screenshot, then switch off dry run in My details when you trust it.</p>
+            <p>
+              Form filled, not submitted.
+              @if (held(r.fields!)) {
+                Its file box is empty on purpose: many forms upload a file the moment it is attached, so that waits for the real thing.
+              }
+              Check the screenshot, then switch off dry run in My details when you trust it.
+            </p>
             <img [src]="'/api/applications/' + r.application_id + '/screenshot'" alt="Screenshot of the filled application form" />
             <div class="row end">
               <a class="btn" [href]="openUrl()" target="_blank" rel="noopener">Open employer page</a>
@@ -142,7 +148,11 @@ export class ApplyDialog implements OnInit {
   }
 
   protected filled(fields: ApplyField[]) {
-    return fields.filter((f) => f.status === 'ok');
+    return fields.filter((f) => f.status === 'ok' || f.status === 'held');
+  }
+
+  protected held(fields: ApplyField[]) {
+    return fields.some((f) => f.status === 'held');
   }
 
   protected skipped(fields: ApplyField[]) {
