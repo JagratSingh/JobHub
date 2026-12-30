@@ -1,0 +1,414 @@
+<div class="page-head jobs-head">
+  <h1>Jobs</h1>
+  @if (!store.loading() && stats()?.total) {
+    <p class="muted" role="status">
+      <span class="mono">{{ store.total().toLocaleString() }}</span>
+      {{ filtered() || active().length ? (store.total() === 1 ? 'job matches these filters' : 'jobs match these filters') : store.total() === 1 ? 'job fits you' : 'jobs fit you' }}
+    </p>
+  }
+</div>
+
+@if (stats() && !stats()!.total && !store.loading()) {
+  <app-empty
+    emoji="🚀"
+    heading="No jobs yet"
+    [text]="stats()!.has_resume ? 'Hit Sync and JobHub will check job boards and about 10,000 company career pages for roles that fit you.' : 'Upload your resume and hit Sync to get started.'"
+  >
+    @if (stats()!.has_resume) {
+      <button class="btn accent" type="button" (click)="sync.start()" [disabled]="sync.running()">{{ sync.running() ? 'Syncing…' : 'Sync now' }}</button>
+    } @else {
+      <a class="btn primary" routerLink="/resume">Upload resume</a>
+    }
+  </app-empty>
+} @else {
+  <section class="filters card" aria-label="Filters">
+    <div class="bar-row">
+      <input class="input search" type="search" placeholder="Search title, company, skills…  ( / )" aria-label="Search jobs" [value]="f().q" (input)="set({ q: $any($event.target).value }, 220)" />
+      <select class="input" aria-label="Where" (change)="set({ region: $any($event.target).value })">
+        <option value="" [selected]="!f().region">Anywhere I can work</option>
+        <option value="india" [selected]="f().region === 'india'">India ({{ regionCounts()['india'] }})</option>
+        <option value="remote" [selected]="f().region === 'remote'">{{ showRestricted() ? 'Remote, any country' : 'Remote' }} ({{ regionCounts()['remote'] }})</option>
+        <option value="remote_open" [selected]="f().region === 'remote_open'">Remote, open to India ({{ regionCounts()['remote_open'] }})</option>
+        <option value="remote_unclear" [selected]="f().region === 'remote_unclear'">Remote, eligibility not stated ({{ regionCounts()['remote_unclear'] }})</option>
+        <option value="abroad" [selected]="f().region === 'abroad'">Abroad with relocation ({{ regionCounts()['abroad'] }})</option>
+      </select>
+      <select class="input" aria-label="Job type" (change)="set({ type: $any($event.target).value })" title="From the job board's own field, else the title or a clear line in the posting">
+        <option value="" [selected]="!f().type">Any job type</option>
+        <option value="full_time" [selected]="f().type === 'full_time'">Full-time ({{ typeCounts()['full_time'] }})</option>
+        <option value="contract" [selected]="f().type === 'contract'">Contract or freelance ({{ typeCounts()['contract'] }})</option>
+        <option value="part_time" [selected]="f().type === 'part_time'">Part-time ({{ typeCounts()['part_time'] }})</option>
+      </select>
+      <select class="input" aria-label="Sort" (change)="set({ sort: $any($event.target).value })">
+        <option value="best" [selected]="f().sort === 'best'" title="Match score, with older postings slipping down">Best to apply to</option>
+        <option value="score" [selected]="f().sort === 'score'">Highest match score</option>
+        <option value="date" [selected]="f().sort === 'date'">Newest</option>
+        <option value="salary" [selected]="f().sort === 'salary'">Highest salary</option>
+        @if (f().sort === 'fresh') {
+          <option value="fresh" selected>Best of the last 3 days</option>
+        }
+      </select>
+      <button class="btn" type="button" [class.primary]="more()" (click)="more.set(!more())" [attr.aria-expanded]="more()" aria-controls="more-filters">
+        Filters
+        @if (active().length) {
+          <span class="n mono">{{ active().length }}</span>
+        }
+      </button>
+    </div>
+
+    @if (more()) {
+      <div class="panel" id="more-filters">
+        <label class="field">City
+          <input class="input" type="text" placeholder="Any" aria-label="City" [value]="f().location" (input)="set({ location: $any($event.target).value }, 220)" />
+        </label>
+        <label class="field">Posted
+          <select class="input" aria-label="Posted within" (change)="set({ days: +$any($event.target).value })">
+            <option value="0" [selected]="!f().days">Any time</option>
+            @for (d of dayOptions; track d[0]) {
+              <option [value]="d[0]" [selected]="f().days === d[0]">{{ d[1] }}</option>
+            }
+          </select>
+        </label>
+        <label class="field">Match
+          <select class="input" aria-label="Minimum match" (change)="set({ minScore: +$any($event.target).value })">
+            <option value="0" [selected]="!f().minScore">Any</option>
+            <option value="50" [selected]="f().minScore === 50">50 or more</option>
+            <option value="75" [selected]="f().minScore === 75">75 or more</option>
+          </select>
+        </label>
+        <label class="field">Salary
+          <select class="input" aria-label="Salary" (change)="set({ minLpa: +$any($event.target).value })" title="Annual pay converted to INR. Jobs that do not state pay are left out only when this is set.">
+            <option value="0" [selected]="!f().minLpa">Any</option>
+            @for (n of [10, 20, 30, 50]; track n) {
+              <option [value]="n" [selected]="f().minLpa === n">{{ n }}+ LPA</option>
+            }
+          </select>
+        </label>
+        <label class="field">Status
+          <select class="input" aria-label="Status" (change)="set({ status: $any($event.target).value })">
+            <option value="" [selected]="!f().status">Active</option>
+            @for (o of statusOptions; track o[0]) {
+              <option [value]="o[0]" [selected]="f().status === o[0]">{{ o[1] }}</option>
+            }
+          </select>
+        </label>
+        <label class="field">Source
+          <select class="input" aria-label="Source" (change)="set({ source: $any($event.target).value })">
+            <option value="" [selected]="!f().source">All</option>
+            @for (s of sourceOptions(); track s.source) {
+              <option [value]="s.source" [selected]="f().source === s.source">{{ s.label }} ({{ s.count }})</option>
+            }
+          </select>
+        </label>
+        <div class="switches">
+          <label class="check"><input type="checkbox" [checked]="f().onlyNew" (change)="set({ onlyNew: $any($event.target).checked })" /> New since the last sync</label>
+          <label class="check"><input type="checkbox" [checked]="f().top" (change)="set({ top: $any($event.target).checked })" /> Top-paying companies</label>
+          <label class="check"><input type="checkbox" [checked]="showSenior()" (change)="set({ senior: $any($event.target).checked })" /> Include senior roles</label>
+          <label class="check"><input type="checkbox" [checked]="showOver()" (change)="set({ over: $any($event.target).checked })" /> Include roles above my experience</label>
+          <label class="check"><input type="checkbox" [checked]="showIntern()" (change)="set({ intern: $any($event.target).checked })" /> Include internships</label>
+          <label class="check"><input type="checkbox" [checked]="showRestricted()" (change)="set({ restricted: $any($event.target).checked })" /> Include remote jobs for other countries</label>
+          <label class="check"><input type="checkbox" [checked]="f().closed" (change)="set({ closed: $any($event.target).checked })" /> Include jobs that are probably closed</label>
+          @if (store.settings()?.max_age_days; as limit) {
+            <label class="check"><input type="checkbox" [checked]="f().old" (change)="set({ old: $any($event.target).checked || null })" /> Include postings older than {{ limit }} days</label>
+          }
+        </div>
+      </div>
+    }
+
+    @if (active().length || filtered() || presets().length) {
+      <div class="chosen">
+        @for (a of active(); track a.key) {
+          <button type="button" class="chip" (click)="set(a.off)" [attr.aria-label]="'Remove filter: ' + a.label">{{ a.label }} <span aria-hidden="true">×</span></button>
+        }
+        @if (filtered() || active().length) {
+          <button class="btn ghost small" type="button" (click)="clear()">Clear all</button>
+          @if (naming()) {
+            <form (submit)="savePreset(name.value); $event.preventDefault()">
+              <input #name class="input preset-name" type="text" placeholder="Name these filters" aria-label="Preset name" maxlength="60" />
+              <button class="btn small" type="submit">Save</button>
+              <button class="btn ghost small" type="button" (click)="naming.set(false)">Cancel</button>
+            </form>
+          } @else {
+            <button class="btn ghost small" type="button" (click)="naming.set(true)">Save as a preset</button>
+          }
+        }
+        @if (presets().length) {
+          <span class="presets">
+            <small class="muted">Presets</small>
+            @for (p of presets(); track p.name) {
+              <span class="preset">
+                <button type="button" class="chip sky" (click)="applyPreset(p)" [title]="'Apply ' + p.name">{{ p.name }}</button>
+                <button type="button" class="x" (click)="deletePreset(p)" [attr.aria-label]="'Delete preset ' + p.name">×</button>
+              </span>
+            }
+          </span>
+        }
+      </div>
+    }
+  </section>
+
+  <div class="split" [class.viewing]="detail()">
+    <section class="list" aria-label="Jobs">
+      @if (store.refreshing()) {
+        <div class="bar" role="progressbar" aria-label="Updating"></div>
+      }
+      @if (help()) {
+        <div class="card help" role="dialog" aria-label="Keyboard shortcuts">
+          <strong>Keyboard</strong>
+          <span><kbd>j</kbd> / <kbd>k</kbd> next, previous</span>
+          <span><kbd>s</kbd> save · <kbd>a</kbd> applied · <kbd>h</kbd> hide</span>
+          <span><kbd>o</kbd> open employer page · <kbd>/</kbd> search · <kbd>?</kbd> this list</span>
+        </div>
+      }
+
+      @if (store.loading()) {
+        @for (n of [0, 1, 2, 3, 4, 5]; track n) {
+          <div class="skeleton row-skeleton"></div>
+        }
+      } @else if (!store.items().length) {
+        <app-empty emoji="🔍" heading="Nothing matches those filters" text="Loosen a filter or two. Good roles are still out there.">
+          <button class="btn primary" type="button" (click)="clear()">Clear filters</button>
+        </app-empty>
+      } @else {
+        @for (job of store.items(); track job.id; let i = $index) {
+          <button type="button" class="job rise" [id]="'job-' + job.id" [style.--i]="i % 30" [class.active]="detail()?.id === job.id" [class.closed]="job.closed" (click)="open(job)">
+            <app-avatar [name]="job.company || job.title" />
+            <span class="body">
+              <span class="title">{{ job.title }}</span>
+              <span class="sub">{{ job.company || 'Unknown company' }}<span class="dot">·</span>{{ job.location || (job.remote ? 'Remote' : 'Location not listed') }}</span>
+              <span class="tags">
+                <app-source [source]="job.source" [label]="job.source_label" />
+                @if (job.is_fresh && job.status === 'new') {
+                  <span class="chip accent" title="Posted in the last 48 hours: applying early helps">Fresh</span>
+                } @else if (job.is_new) {
+                  <span class="chip accent">New</span>
+                }
+                @if (years(job.exp_min, job.exp_max); as y) {
+                  <span class="chip" [class.sun]="job.fit === 'stretch'" [class.rose]="job.fit === 'over'" [class.plain]="job.fit === 'good' || job.fit === 'unknown'"
+                        [title]="(fitTips[job.fit] || '') + (job.exp_source === 'title' ? ' · Estimated from the job title' : '')">{{ y }}</span>
+                }
+                @if (job.top_payer) {
+                  <span class="chip mint" title="On your top-payer list">💎 Top payer</span>
+                }
+                @if (job.job_type === 'contract') {
+                  <span class="chip" title="Contract or freelance work">Contract</span>
+                } @else if (job.job_type === 'part_time') {
+                  <span class="chip">Part-time</span>
+                }
+                @if (job.region === 'remote_restricted') {
+                  <span class="chip plain">Remote, other countries</span>
+                } @else if (job.region === 'remote_unclear') {
+                  <span class="chip plain" title="The posting does not say which countries can apply. Check before you spend time on it.">Remote, eligibility not stated</span>
+                }
+                @if (job.below_pay) {
+                  <span class="chip rose" title="Even the top of its stated range is under your current CTC">Below your pay</span>
+                }
+                @if (job.no_text) {
+                  <span class="chip plain" title="The job site gave no description. The score is a guess from the title and the years it asks for.">Not read yet</span>
+                }
+                @if (job.salary_inr) {
+                  <span class="pay" title="Converted at today's rate. Rates by Exchange Rate API.">{{ job.salary_inr }}</span>
+                } @else if (job.salary) {
+                  <span class="pay">{{ job.salary }}</span>
+                }
+                @if (job.status !== 'new') {
+                  <span class="chip" [class]="job.status === 'applied' ? 'sky' : job.status === 'interview' ? 'sun' : job.status === 'offer' ? 'mint' : job.status === 'rejected' ? 'rose' : ''">{{ job.status }}</span>
+                }
+                @if (job.follow_up) {
+                  <span class="chip rose" title="Applied a week ago or more and nothing since">Follow up?</span>
+                }
+                @if (job.removed) {
+                  <span class="chip plain">Posting removed</span>
+                } @else if (job.closed) {
+                  <span class="chip plain">Probably closed</span>
+                }
+                <span class="age" [title]="job.posted_at ? 'Posted by the employer' : 'No posting date from this source. This is when JobHub first found it.'">{{ job.posted_at ? ago(job.posted_at) : 'found ' + ago(job.first_seen) }}</span>
+              </span>
+            </span>
+            <app-score [score]="job.score" />
+          </button>
+        }
+        @if (store.page() < store.pages()) {
+          <button class="btn more" type="button" (click)="store.loadMore()" [disabled]="store.loadingMore()">{{ store.loadingMore() ? 'Loading…' : 'Show more jobs' }}</button>
+        }
+      }
+    </section>
+
+    <aside class="detail card" aria-label="Job details">
+      @if (detail(); as job) {
+        <button class="btn ghost small back" type="button" (click)="back()">← Back to list</button>
+        <header>
+          <app-avatar [name]="job.company || job.title" [size]="56" />
+          <div class="head">
+            <h2>{{ job.title }}</h2>
+            <p>{{ job.company || 'Unknown company' }}</p>
+            <p class="muted">{{ job.location || 'Location not listed' }}@if (job.remote) { · Remote }</p>
+          </div>
+          <app-score [score]="job.score" [size]="68" />
+        </header>
+
+        @if (job.applied_here?.length) {
+          <p class="warn">
+            @for (a of job.applied_here; track a.id) {
+              You applied to <strong>{{ a.title }}</strong> here on {{ shortDate(a.applied_at) }} ({{ a.status }}).
+            }
+          </p>
+        }
+
+        <div class="row meta">
+          <app-source [source]="job.source" [label]="job.source_label" />
+          @if (years(job.exp_min, job.exp_max); as y) {
+            <span class="chip" [class.sun]="job.fit === 'stretch'" [class.rose]="job.fit === 'over'" [class.mint]="job.fit === 'good'"
+                  [title]="job.exp_source === 'title' ? 'Estimated from the job title' : job.exp_source === 'source' ? 'From the job board' : 'From the job description'">Asks {{ y }}</span>
+          }
+          @if (job.top_payer) {
+            <span class="chip mint">💎 Top payer</span>
+          }
+          @if (job.salary) {
+            <span class="chip mint">{{ job.salary }}</span>
+          }
+          @if (job.salary_inr) {
+            <span class="chip sky" title="Converted at today's rate. Rates by Exchange Rate API.">{{ job.salary_inr }}</span>
+          }
+          @if (job.below_pay) {
+            <span class="chip rose" title="Even the top of its stated range is under your current CTC">Below your current pay</span>
+          }
+          @if (job.job_type === 'contract') {
+            <span class="chip" title="Contract or freelance work">Contract</span>
+          } @else if (job.job_type === 'part_time') {
+            <span class="chip">Part-time</span>
+          } @else if (job.job_type === 'full_time') {
+            <span class="chip plain">Full-time</span>
+          }
+          @if (job.region === 'remote_restricted') {
+            <span class="chip plain">Remote, other countries</span>
+          } @else if (job.region === 'remote_unclear') {
+            <span class="chip plain" title="The posting does not say which countries can apply. Check before you spend time on it.">Remote, eligibility not stated</span>
+          } @else if (job.region === 'abroad') {
+            <span class="chip plain">Abroad, relocation</span>
+          }
+          @if (job.posted_at) {
+            <span class="chip" [class.plain]="!job.is_old" [class.sun]="job.is_old" [title]="job.is_old ? 'Old postings rarely get a reply. Check it is still open first.' : ''">Posted {{ ago(job.posted_at) }}</span>
+          }
+          <span class="chip plain" title="When JobHub first found this job">Found {{ ago(job.first_seen) }}</span>
+          @if (job.removed) {
+            <span class="chip plain">Removed from the employer's board</span>
+          } @else if (job.closed) {
+            <span class="chip plain">Not seen for 10+ days, probably closed</span>
+          }
+        </div>
+
+        <div class="row actions">
+          @if (job.url) {
+            <a class="btn accent" [href]="job.url_direct || job.url" target="_blank" rel="noopener noreferrer" (click)="openedEmployer(job)">Apply ↗</a>
+          }
+          @if (job.auto_apply) {
+            <button class="btn" type="button" (click)="applying.set(job)" title="Fill the application form for me">⚡ One-click apply</button>
+          }
+          @if (job.url) {
+            <button class="btn ghost" type="button" (click)="checkOpen(job)" [disabled]="checking()" title="Check the posting is still up before you spend time on it">{{ checking() ? 'Checking…' : 'Is it still open?' }}</button>
+          }
+          <button class="btn" type="button" [class.primary]="job.status === 'saved'" (click)="setStatus(job, 'saved')">{{ job.status === 'saved' ? '★ Saved' : '☆ Save' }}</button>
+          <button class="btn" type="button" [class.primary]="job.status === 'applied'" (click)="setStatus(job, 'applied')">{{ job.status === 'applied' ? '✓ Applied' : 'Mark applied' }}</button>
+          <button class="btn ghost danger" type="button" (click)="setStatus(job, 'hidden')">{{ job.status === 'hidden' ? 'Unhide' : 'Hide' }}</button>
+        </div>
+
+        @if (detailLoading() && job.description === undefined) {
+          <div class="skeleton" style="height: 3rem"></div>
+          <div class="skeleton" style="height: 14rem"></div>
+        } @else {
+          @if (job.breakdown; as b) {
+            <details class="why">
+              <summary>Why this score</summary>
+              <ul>
+                <li><span>Skills you have</span><span class="mono">{{ b.matched }} of {{ b.skills_found }} found · {{ b.parts.skills }} / 55</span></li>
+                <li><span>Title fit</span><span class="mono">{{ b.parts.title }} / 30</span></li>
+                <li><span>Experience ({{ b.fit }}{{ b.exp_source ? ', from ' + (b.exp_source === 'source' ? 'the board' : b.exp_source === 'text' ? 'the description' : 'the title') : '' }})</span><span class="mono">{{ b.parts.experience }} / 15</span></li>
+                @for (m of b.multipliers; track m) {
+                  <li class="muted"><span>Then: {{ m }}</span><span></span></li>
+                }
+              </ul>
+            </details>
+          }
+
+          @if (job.matched?.length || job.missing?.length) {
+            <div class="skills">
+              @if (job.matched?.length) {
+                <div>
+                  <h3>You have <span class="mono">{{ job.matched!.length }}</span></h3>
+                  <div class="row">
+                    @for (s of job.matched; track s) {
+                      <span class="chip mint">{{ s }}</span>
+                    }
+                  </div>
+                </div>
+              }
+              @if (job.missing?.length) {
+                <div>
+                  <h3>Worth learning or adding <span class="mono">{{ job.missing!.length }}</span></h3>
+                  <div class="row">
+                    @for (s of job.missing; track s) {
+                      <span class="chip rose">{{ s }}</span>
+                    }
+                  </div>
+                </div>
+              }
+            </div>
+          }
+
+          <label class="field">
+            My notes
+            <textarea #notes class="input" rows="2" placeholder="Anything to remember: recruiter name, salary talk…" [value]="job.notes" (blur)="saveNotes(job, notes.value)"></textarea>
+          </label>
+          @if (job.status === 'applied' || job.status === 'interview') {
+            <label class="field follow">
+              Follow up on
+              <input class="input mono" type="date" [value]="job.follow_up_on ?? ''" (change)="setFollowUp(job, $any($event.target).value)" />
+            </label>
+          }
+
+          @if (job.events?.length) {
+            <div class="history">
+              <h3>History</h3>
+              <ol>
+                @for (e of job.events; track $index) {
+                  <li>
+                    <span class="mono when">{{ shortDate(e.at) }}</span>
+                    <span>{{ statusWords[e.new] || e.new }}@if (e.via === 'auto-apply') { (one-click apply) }@if (e.via === 'backfill') { (from saved dates) }</span>
+                    @if (e.resume_label) {
+                      <span class="muted">with {{ e.resume_label }}</span>
+                    }
+                  </li>
+                }
+              </ol>
+            </div>
+          }
+
+          <app-pursue [job]="job" (changed)="refreshed($event)" />
+
+          <div class="row extras">
+            @if (job.company) {
+              <button class="btn ghost small danger" type="button" (click)="mute(job)">Never show {{ job.company }}</button>
+            }
+          </div>
+
+          <h3>About the role</h3>
+          @if (job.description) {
+            <p class="description">{{ job.description }}</p>
+          } @else {
+            <p class="muted">{{ job.source_label }} gave no description, so the score is a guess from the title and the years. Open the job page to read it.</p>
+          }
+        }
+      } @else {
+        <div class="empty">
+          <div class="emoji" aria-hidden="true">👈</div>
+          <h2>Pick a job</h2>
+          <p>Its match breakdown, description and apply link show up here. <button type="button" class="linkish" (click)="help.set(true)">Keyboard shortcuts</button></p>
+        </div>
+      }
+    </aside>
+  </div>
+}
+
+@if (applying(); as job) {
+  <app-apply-dialog [job]="job" (closed)="applying.set(null)" (applied)="afterAutoApply(job)" />
+}

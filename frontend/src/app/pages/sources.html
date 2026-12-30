@@ -1,0 +1,417 @@
+<div class="page-head">
+  <div>
+    <h1>Settings</h1>
+    <p class="muted">Which jobs to look for, where to look, and what runs by itself.</p>
+  </div>
+</div>
+
+@if (!draft() && !error()) {
+  <div class="stack">
+    <div class="skeleton" style="height: 10rem; border-radius: 16px"></div>
+    <div class="skeleton" style="height: 16rem; border-radius: 16px"></div>
+  </div>
+}
+@if (error() && !draft()) {
+  <p class="bad card">{{ error() }}</p>
+}
+
+@if (draft(); as s) {
+  <app-tabs [tabs]="tabs" [active]="tab()" (activeChange)="show($event)" label="Settings" />
+  <div class="stack">
+    @switch (tab()) {
+      @case ('jobs') {
+        <section class="card stack">
+          <div>
+            <h2>Locations</h2>
+            <p class="muted hint">A job is kept if its location matches any of these. “Remote” keeps remote roles anywhere; add “Anywhere” to keep everything.</p>
+            <app-chips [items]="s.locations" (itemsChange)="set('locations', $event)" tone="mint" placeholder="Add a location" />
+          </div>
+        </section>
+
+        <section class="card stack">
+          <div>
+            <h2>What to show</h2>
+            <p class="muted hint">The usual view on Jobs and Today. Any of these can be changed for one search under Filters.</p>
+          </div>
+          <div class="toggles">
+            <label class="check"><input type="checkbox" [checked]="s.title_filter" (change)="set('title_filter', $any($event.target).checked)" /> Only keep titles matching my keywords</label>
+            <label class="check"><input type="checkbox" [checked]="s.show_senior" (change)="set('show_senior', $any($event.target).checked)" /> Show senior roles</label>
+            <label class="check"><input type="checkbox" [checked]="s.show_intern" (change)="set('show_intern', $any($event.target).checked)" /> Show internships</label>
+            <label class="check"><input type="checkbox" [checked]="s.hide_closed" (change)="set('hide_closed', $any($event.target).checked)" /> Hide closed jobs (removed from the board, or not seen for 10+ days)</label>
+            <label class="check"><input type="checkbox" [checked]="s.max_age_days > 0" (change)="set('max_age_days', $any($event.target).checked ? 30 : 0)" /> <span>Hide jobs posted more than
+              <input class="input days" type="number" min="1" max="365" aria-label="Days" [value]="s.max_age_days || 30" [disabled]="!s.max_age_days" (change)="set('max_age_days', days($any($event.target)))" /> days ago</span></label>
+            <label class="check"><input type="checkbox" [checked]="s.show_restricted_remote" (change)="set('show_restricted_remote', $any($event.target).checked)" /> Show remote jobs limited to other countries</label>
+            <label class="check"><input type="checkbox" [checked]="s.experience.show_over" (change)="set('experience', { max_over: s.experience.max_over, show_over: $any($event.target).checked })" /> Show roles above my experience</label>
+          </div>
+          <p class="muted hint">Roles and title keywords live on the Resume screen.</p>
+        </section>
+
+        <section class="card stack">
+          <div>
+            <h2>Companies I consider top payers</h2>
+            <p class="muted hint">Their jobs get a 💎 chip and their own filter. This list is a starting point from general market knowledge, not pay data: edit it freely. A quick sync always checks these companies' boards.</p>
+          </div>
+          <app-chips [items]="s.top_payers" (itemsChange)="set('top_payers', $event)" tone="mint" placeholder="Add a company" />
+        </section>
+
+        <section class="card stack">
+          <div>
+            <h2>Muted companies</h2>
+            <p class="muted hint">Never shown, never stored. Useful for staffing agencies and repeat posters. Saved and applied jobs stay.</p>
+          </div>
+          <app-chips [items]="s.muted_companies" (itemsChange)="set('muted_companies', $event)" tone="rose" placeholder="Add a company" />
+        </section>
+      }
+      @case ('sources') {
+        @for (group of groups; track group.label) {
+          <section class="card stack">
+            <div>
+              <h2>{{ group.label }}</h2>
+              <p class="muted hint">{{ group.note }}</p>
+            </div>
+            @if (group.master === 'relocation') {
+              <label class="check"><input type="checkbox" [checked]="s.relocation" (change)="set('relocation', $any($event.target).checked)" /> Look for jobs abroad with relocation</label>
+            }
+            <div class="toggles" [class.sub]="group.master" [class.off]="group.master === 'relocation' && !s.relocation">
+              @for (item of group.items; track item.key) {
+                <label class="check" [title]="item.note || ''">
+                  <input type="checkbox" [checked]="s.sources[item.key]" (change)="toggleSource(item.key, $any($event.target).checked)" />
+                  <app-source [source]="item.key" [label]="item.label" />
+                  @if (trouble()[item.key]; as t) {
+                    <small class="trouble" [title]="t.text">{{ t.label }}</small>
+                  } @else if (item.note) {
+                    <small class="muted">{{ item.note }}</small>
+                  }
+                </label>
+              }
+            </div>
+          </section>
+        }
+
+        <section class="card stack">
+          <div>
+            <h2>LinkedIn, Indeed, Naukri, Google Jobs</h2>
+            <p class="muted hint">Read from the public, logged-out search pages. No account is used. Keep the volume modest so your IP is not rate-limited.</p>
+          </div>
+          <label class="check"><input type="checkbox" [checked]="s.sources['jobspy']" (change)="toggleSource('jobspy', $any($event.target).checked)" /> Search these sites when syncing</label>
+          <div class="sub" [class.off]="!s.sources['jobspy']">
+            <div class="toggles">
+              @for (site of sites; track site.key) {
+                <label class="check">
+                  <input type="checkbox" [checked]="s.jobspy.sites.includes(site.key)" (change)="toggleSite(site.key, $any($event.target).checked)" />
+                  <app-source [source]="site.key" [label]="site.label" />
+                  @if (trouble()[site.key]; as t) {
+                    <small class="trouble" [title]="t.text">{{ t.label }}</small>
+                  }
+                </label>
+              }
+            </div>
+            <div class="fields">
+              <label class="field">Results per site and role
+                <input class="input mono" type="number" min="1" max="1000" [value]="s.jobspy.results_wanted" (change)="setJobspy('results_wanted', $any($event.target).value, 50)" />
+              </label>
+              <label class="field">Posted within (hours)
+                <input class="input mono" type="number" min="1" [value]="s.jobspy.hours_old" (change)="setJobspy('hours_old', $any($event.target).value, 168)" />
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <section class="card stack">
+          <div>
+            <h2>Contract and freelance work</h2>
+            <p class="muted hint">
+              Every board's contract and part-time jobs get a tag either way; pick "Contract or freelance" under job type on Jobs to see only those.
+              This adds two extra Himalayas searches per role for contractor jobs open to India or to anyone, and four for part-time ones.
+              The <a routerLink="/side">Side income</a> screen lists the ones you can do from home.
+            </p>
+          </div>
+          <label class="check"><input type="checkbox" [checked]="s.contract_search" (change)="set('contract_search', $any($event.target).checked)" /> Also search Himalayas for contract, freelance and part-time roles</label>
+        </section>
+
+        <section class="card stack">
+          <div>
+            <h2>Adzuna <span class="chip plain">optional</span></h2>
+            <p class="muted hint">
+              Adzuna is no longer free: a new key gets 25 test calls, then it is paid. It stays off unless you switch it on, and uses at most 3 calls per sync.
+              {{ s.adzuna_ready ? 'A key is set.' : 'No key is set.' }}
+            </p>
+          </div>
+          <label class="check"><input type="checkbox" [checked]="s.sources['adzuna']" (change)="toggleSource('adzuna', $any($event.target).checked)" /> Use Adzuna when syncing</label>
+          <div class="fields sub" [class.off]="!s.sources['adzuna']">
+            <label class="field">App ID
+              <input class="input" type="text" autocomplete="off" placeholder="From .env if left blank" [value]="s.adzuna.app_id" (change)="setAdzuna('app_id', $any($event.target).value)" />
+            </label>
+            <label class="field">App key
+              <input class="input" type="password" autocomplete="off" placeholder="From .env if left blank" [value]="s.adzuna.app_key" (change)="setAdzuna('app_key', $any($event.target).value)" />
+            </label>
+          </div>
+        </section>
+      }
+      @case ('automation') {
+        <section class="card stack">
+          <div>
+            <h2>Check for new jobs by itself</h2>
+            <p class="muted hint">Runs while this app is running. Applying within a day or two of a posting gets the most replies.</p>
+          </div>
+          <div class="fields">
+            <label class="field">How often
+              <select class="input" (change)="setAutoSync($any($event.target).value)">
+                @for (h of syncHours(); track h) {
+                  <option [value]="h" [selected]="s.auto_sync_hours === h">{{ h === 0 ? 'Only when I press Sync' : h === 24 ? 'Once a day' : h === 1 ? 'Every hour' : 'Every ' + h + ' hours' }}</option>
+                }
+              </select>
+            </label>
+          </div>
+          <label class="check"><input type="checkbox" [checked]="s.auto_full_nightly" (change)="set('auto_full_nightly', $any($event.target).checked)" /> Keep daytime syncs quick, and do the full one at night</label>
+          <p class="muted small">A quick sync takes minutes: job boards plus top payers and your own companies. A full one checks about 10,000 career pages. If the computer sleeps at night, a full sync still happens every 3 days.</p>
+          @if (s.fx?.source) {
+            <p class="muted small">Exchange rates: {{ s.fx!.source }}, updated {{ ago(s.fx!.fetched) }}. Rates by Exchange Rate API (exchangerate-api.com).</p>
+          }
+        </section>
+
+        <section class="card stack">
+          <div>
+            <h2>Alerts on Telegram <span class="chip plain">optional</span></h2>
+            <p class="muted hint">
+              After each sync, one message lists the strongest new jobs, so the best ones reach you while they are fresh. It stays off until you switch it on, and only jobs found after that are sent.
+            </p>
+          </div>
+          <label class="check"><input type="checkbox" [checked]="s.alerts.enabled" (change)="setAlert('enabled', $any($event.target).checked)" /> Send me strong new matches on Telegram</label>
+          <div class="sub" [class.off]="!s.alerts.enabled">
+            <details class="steps">
+              <summary>How to set it up (about 2 minutes)</summary>
+              <ol>
+                <li>In Telegram, open <span class="mono">@BotFather</span>, send <span class="mono">/newbot</span> and follow its two questions.</li>
+                <li>Copy the token it gives you and paste it below.</li>
+                <li>Open your new bot and send it any message, such as "hi".</li>
+                <li>Press Find my chat, then Send test message, then Save settings.</li>
+              </ol>
+            </details>
+            <div class="fields">
+              <label class="field">Bot token
+                <input class="input mono" type="password" autocomplete="off" spellcheck="false"
+                  [placeholder]="s.alerts.token_set ? 'Saved (type to replace)' : s.alerts.token_env ? 'From .env if left blank' : '123456789:AA…'"
+                  [value]="s.alerts.telegram_token" (change)="setToken($any($event.target).value)" />
+              </label>
+              <label class="field">Chat id
+                <span class="row tight">
+                  <input class="input mono" type="text" autocomplete="off" spellcheck="false" placeholder="Press Find my chat" [value]="s.alerts.telegram_chat_id" (change)="setAlert('telegram_chat_id', $any($event.target).value.trim())" />
+                  <button class="btn small" type="button" (click)="findChat()" [disabled]="alertBusy() !== ''">{{ alertBusy() === 'find' ? 'Looking…' : 'Find my chat' }}</button>
+                </span>
+              </label>
+            </div>
+            @if (chats().length) {
+              <div class="chat-pick" role="group" aria-label="Pick the chat for alerts">
+                <span class="muted small">More than one chat messaged the bot. Which one is yours?</span>
+                @for (c of chats(); track c.id) {
+                  <button class="btn small" type="button" (click)="pickChat(c)">{{ c.name }} <span class="muted">({{ c.type }})</span></button>
+                }
+              </div>
+            }
+            <div class="fields">
+              <label class="field">Lowest match score to send
+                <input class="input mono" type="number" min="0" max="100" step="5" [value]="s.alerts.min_score" (change)="setAlertNumber('min_score', $any($event.target).value, 0, 100)" />
+              </label>
+              <label class="field">Most jobs in one message
+                <input class="input mono" type="number" min="1" max="30" step="1" [value]="s.alerts.max_per_sync" (change)="setAlertNumber('max_per_sync', $any($event.target).value, 1, 30)" />
+              </label>
+            </div>
+            <div class="row">
+              <button class="btn" type="button" (click)="testAlert()" [disabled]="alertBusy() !== ''">{{ alertBusy() === 'test' ? 'Sending…' : 'Send test message' }}</button>
+              @if (s.alerts.token_set) {
+                <button class="btn ghost small danger" type="button" (click)="clearToken()">Remove saved token</button>
+              }
+            </div>
+            @if (s.alerts.enabled && !s.auto_sync_hours && !s.auto_full_nightly) {
+              <p class="small callout">Alerts go out after a sync, and right now that is only when you press Sync. Pick how often above to get them by themselves.</p>
+            }
+            @if (s.alerts.last; as last) {
+              <p class="small" role="status">
+                @if (last.error) {
+                  <span class="bad">Last alert failed {{ ago(last.at) }}: {{ last.error }}</span>
+                } @else {
+                  <span class="muted">Last alert {{ ago(last.at) }}: {{ last.sent }} {{ last.sent === 1 ? 'job' : 'jobs' }} sent.</span>
+                }
+              </p>
+            }
+            <p class="muted small">Privacy: each alert sends the job's title, company, place, pay, type and link, with its match score, to Telegram. Your resume, notes and tracker stay in the app.</p>
+          </div>
+        </section>
+
+        <section class="card stack">
+          <div>
+            <h2>Local AI model <span class="chip plain">optional</span></h2>
+            <p class="muted hint">
+              Cover letters and answers are drafted without any model. With Ollama on this computer, a "Rewrite with local model" button smooths them further, and flags numbers, skills or names it may have made up. Everything stays on your machine unless you point the address at another computer.
+              To set it up, install Ollama from ollama.com, then run <span class="mono">ollama pull {{ s.llm.model || 'llama3.2:3b' }}</span>.
+            </p>
+          </div>
+          <label class="check"><input type="checkbox" [checked]="s.llm.enabled" (change)="setLlm('enabled', $any($event.target).checked)" /> Use a local model to rewrite drafts</label>
+          <div class="fields sub" [class.off]="!s.llm.enabled">
+            <label class="field">Address
+              <input class="input mono" type="text" autocomplete="off" spellcheck="false" placeholder="This computer (Ollama)" [value]="s.llm.url" (change)="setLlm('url', $any($event.target).value.trim())" />
+            </label>
+            <label class="field">Model
+              <input class="input mono" type="text" autocomplete="off" spellcheck="false" placeholder="llama3.2:3b" [value]="s.llm.model" (change)="setLlm('model', $any($event.target).value.trim())" />
+            </label>
+          </div>
+        </section>
+      }
+      @case ('companies') {
+        <section class="card stack">
+          <div>
+            <h2>Companies the app checks</h2>
+            <p class="muted hint">The list grows by itself: whenever a job on a board links to an employer's own career site, that employer is added and checked directly from then on.</p>
+          </div>
+          <div class="origins">
+            @for (o of origins; track o.key) {
+              <button type="button" class="origin" [class.on]="origin() === o.key && !search()" (click)="search.set(''); origin.set(o.key)">
+                <app-count [value]="companies()?.by_origin?.[o.key] ?? 0" />
+                <strong>{{ o.label }}</strong>
+                @if (o.note) {
+                  <small>{{ o.note }}</small>
+                }
+              </button>
+            }
+          </div>
+          <form class="row" (submit)="addCompany(link); $event.preventDefault()">
+            <input #link class="input grow" type="text" placeholder="Optional: paste a careers page link (Greenhouse, Lever, Ashby, Workday, SmartRecruiters)" aria-label="Careers page link" />
+            <button class="btn" type="submit" [disabled]="adding()">Add company</button>
+          </form>
+          <input class="input" type="search" placeholder="Search all companies…" aria-label="Search companies" [value]="search()" (input)="search.set($any($event.target).value)" />
+          @if (companies(); as list) {
+            @if (!list.items.length) {
+              <p class="muted none">
+                @if (search()) {
+                  No company matches “{{ search() }}”.
+                } @else if (origin() === 'discovered') {
+                  Nothing discovered yet. After a sync, employers found in job links show up here.
+                } @else if (origin() === 'directory') {
+                  The directory of about 10,000 companies downloads on the first sync.
+                } @else {
+                  None yet.
+                }
+              </p>
+            } @else {
+              <ul class="companies">
+                @for (c of list.items; track c.id) {
+                  <li [class.off]="!c.enabled">
+                    <span class="name">{{ c.name }}</span>
+                    <app-source [source]="c.ats" [label]="c.ats_label" />
+                    <span class="muted small">
+                      @if (!c.enabled) {
+                        switched off
+                      } @else if (c.last_ok) {
+                        {{ c.job_count.toLocaleString() }} jobs · checked {{ ago(c.last_ok) }}
+                      } @else {
+                        not checked yet
+                      }
+                    </span>
+                    @if (c.enabled) {
+                      <button class="btn ghost small danger" type="button" (click)="remove(c)" [attr.aria-label]="'Remove ' + c.name">Remove</button>
+                    }
+                  </li>
+                }
+              </ul>
+              @if (list.total > list.items.length) {
+                <p class="muted small">Showing {{ list.items.length }} of {{ list.total.toLocaleString() }}. Search to find a specific one.</p>
+              }
+            }
+          }
+        </section>
+      }
+      @case ('history') {
+        <section class="card stack">
+          <div>
+            <h2>Last sync</h2>
+            <p class="muted hint">
+              @if (sync.running()) {
+                Running now.
+              } @else if (sync.status()?.last; as last) {
+                Finished {{ ago(last.finished) }}: {{ last.new.toLocaleString() }} new jobs, {{ last.discovered }} new companies{{ last.stopped ? ' (stopped early)' : '' }}.
+              } @else {
+                No sync yet. Hit the Sync button up top.
+              }
+            </p>
+          </div>
+          @if (results().length) {
+            <table>
+              <thead>
+                <tr><th>Source</th><th class="num">Seen</th><th class="num">Kept</th><th class="num">New</th><th>Result</th></tr>
+              </thead>
+              <tbody>
+                @for (r of results(); track r.source) {
+                  <tr>
+                    <td><app-source [source]="r.source" [label]="r.label" /></td>
+                    <td class="num mono">{{ r.fetched.toLocaleString() }}</td>
+                    <td class="num mono">{{ r.kept.toLocaleString() }}</td>
+                    <td class="num mono">{{ r.new.toLocaleString() }}</td>
+                    <td>
+                      @if (r.skipped) {
+                        <span class="muted">Skipped · {{ r.error }}</span>
+                      } @else if (r.blocked) {
+                        <span class="muted">{{ r.error }}</span>
+                      } @else if (r.error) {
+                        <span class="bad">{{ r.error }}</span>
+                        @if (!sync.running()) {
+                          <button class="btn ghost small" type="button" (click)="sync.start('full', r.source)">Try again</button>
+                        }
+                      } @else {
+                        <span class="ok">OK</span>
+                      }
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          }
+          <div class="row">
+            <button class="btn ghost small" type="button" (click)="loadHistory()">{{ showHistory() ? 'Hide history' : 'Show the last 10 syncs per source' }}</button>
+            @if (!sync.running()) {
+              <button class="btn ghost small" type="button" (click)="sync.start('quick')">Quick sync now</button>
+            }
+          </div>
+          @if (showHistory() && history(); as h) {
+            <div class="history">
+              @for (src of h.sources; track src.source) {
+                <details>
+                  <summary><app-source [source]="src.source" [label]="src.label" /> <span class="muted small">last: {{ src.runs[0]?.new ?? 0 }} new of {{ src.runs[0]?.kept ?? 0 }} kept · {{ ago(src.runs[0]?.finished) }}</span></summary>
+                  <table>
+                    <thead><tr><th>When</th><th class="num">Seen</th><th class="num">Kept</th><th class="num">New</th><th class="num">Took</th><th>Result</th></tr></thead>
+                    <tbody>
+                      @for (run of src.runs; track run.started) {
+                        <tr>
+                          <td class="small">{{ ago(run.started) }}</td>
+                          <td class="num mono">{{ run.fetched.toLocaleString() }}</td>
+                          <td class="num mono">{{ run.kept.toLocaleString() }}</td>
+                          <td class="num mono">{{ run.new.toLocaleString() }}</td>
+                          <td class="num mono">{{ duration(run.seconds) }}</td>
+                          <td>@if (run.error) { <span class="bad small">{{ run.error }}</span> } @else { <span class="ok">OK</span> }</td>
+                        </tr>
+                      }
+                    </tbody>
+                  </table>
+                </details>
+              }
+            </div>
+          }
+        </section>
+      }
+    }
+
+    @if (dirty() || saving() || error()) {
+    <div class="savebar">
+      <button class="btn primary" type="button" (click)="save()" [disabled]="!dirty() || saving()">{{ saving() ? 'Saving…' : 'Save settings' }}</button>
+      <span role="status">
+        @if (error()) {
+          <span class="bad">{{ error() }}</span>
+        } @else {
+          <span class="muted">Unsaved changes</span>
+        }
+      </span>
+      <button class="btn ghost small" type="button" (click)="revert()">Undo changes</button>
+    </div>
+    }
+  </div>
+}

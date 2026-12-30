@@ -1,0 +1,181 @@
+@if (failed()) {
+  <app-empty emoji="🔌" heading="JobHub is not answering" text="Check that Docker Desktop is running, then try again.">
+    <button class="btn primary" type="button" (click)="load()">Try again</button>
+  </app-empty>
+} @else if (!data()) {
+  <div class="skeleton" style="height: 24rem; border-radius: 16px"></div>
+} @else {
+  @let d = data()!;
+  @if (!d.has_resume) {
+    <app-empty emoji="📄" heading="Start with your resume" text="The queue picks jobs by how well they fit it.">
+      <a class="btn primary" routerLink="/resume">Upload resume</a>
+    </app-empty>
+  } @else if (!d.items.length) {
+    <app-empty emoji="🚀" heading="No strong matches to apply to" text="A sync may bring new ones.">
+      <button class="btn accent" type="button" (click)="sync.start('quick')" [disabled]="sync.running()">{{ sync.running() ? 'Syncing…' : 'Quick sync' }}</button>
+    </app-empty>
+  } @else {
+    <header class="top">
+      <div>
+        <h1>Today's {{ d.items.length }} best jobs</h1>
+        <p class="muted">
+          {{ d.done }} done, {{ d.left }} to go{{ d.waiting ? ', ' + d.waiting + ' waiting on a referral' : '' }}. Nothing is sent until you press the button. Old and closed postings are left out.
+        </p>
+      </div>
+      @if (d.can_add) {
+        <button class="btn small" type="button" (click)="more()">Add 5 more</button>
+      }
+    </header>
+    <div class="bar" role="progressbar" aria-label="Done today" [attr.aria-valuenow]="progress()" aria-valuemin="0" aria-valuemax="100"><i [style.width.%]="progress()"></i></div>
+
+    <div class="cols">
+      <ol class="list card" aria-label="Today's jobs">
+        @for (item of d.items; track item.job.id) {
+          <li>
+            <button type="button" [class.on]="current()?.job?.id === item.job.id" [class.done]="item.step === 'done'" [attr.aria-current]="current()?.job?.id === item.job.id ? 'true' : null" (click)="pick(item)">
+              <app-avatar [name]="item.job.company || item.job.title" [size]="32" />
+              <span class="text"><strong>{{ item.job.title }}</strong><small>{{ item.job.company || 'Unknown company' }}</small></span>
+              @if (item.step === 'done') {
+                <span class="chip mint">Applied</span>
+              } @else if (item.step === 'waiting') {
+                <span class="chip sky">Asked</span>
+              } @else if (item.job.auto_apply) {
+                <span class="chip sun">One-click</span>
+              }
+            </button>
+          </li>
+        }
+      </ol>
+
+      @if (current(); as item) {
+        @let job = item.job;
+        <article class="card work">
+          <div class="face">
+            <app-avatar [name]="job.company || job.title" [size]="46" />
+            <div class="text">
+              <h2>{{ job.title }}</h2>
+              <p>{{ job.company || 'Unknown company' }}</p>
+              <p class="muted small"><span [title]="job.location">{{ place(job.location) || (job.remote ? 'Remote' : 'Location not listed') }}</span> · {{ job.posted_at ? 'posted ' + ago(job.posted_at) : 'found ' + ago(job.first_seen) }}</p>
+            </div>
+            <app-score [score]="job.score" [size]="54" />
+          </div>
+          <div class="row tight">
+            <app-source [source]="job.source" [label]="job.source_label" />
+            @if (years(job.exp_min, job.exp_max); as y) {
+              <span class="chip plain">{{ y }}</span>
+            }
+            @if (job.salary_inr || job.salary) {
+              <span class="chip mint">{{ job.salary_inr || job.salary }}</span>
+            }
+            @if (job.job_type === 'contract') {
+              <span class="chip accent">Contract</span>
+            }
+            <a class="btn ghost small" routerLink="/jobs" [queryParams]="{ job: job.id }">Full details</a>
+          </div>
+          @if (doubt(); as why) {
+            <p class="note">{{ why }}</p>
+          }
+          @if (full(); as f) {
+            @if (f.matched?.length || f.missing?.length) {
+              <p class="small">
+                @if (f.matched?.length) {
+                  <strong>You have:</strong> {{ f.matched!.slice(0, 8).join(', ') }}.
+                }
+                @if (f.missing?.length) {
+                  <span class="muted"><strong>They also list:</strong> {{ f.missing!.slice(0, 6).join(', ') }}.</span>
+                }
+              </p>
+            }
+            @if (f.applied_here?.length) {
+              <p class="note">You already applied to {{ f.applied_here![0].title }} here.</p>
+            }
+          }
+
+          @if (item.step === 'done') {
+            <p class="note good">Applied. A referral still helps: someone inside can point the recruiter to your application.</p>
+            <div class="row">
+              <button class="btn" type="button" (click)="asking.set(job)">Ask for a referral</button>
+              @if (d.left) {
+                <button class="btn primary" type="button" (click)="next()">Next job</button>
+              }
+            </div>
+          } @else {
+            <section class="step">
+              <h3><b>1</b> Ask for a referral <small>optional, a referral makes a reply much more likely</small></h3>
+              @if (item.step === 'waiting') {
+                <p>You asked {{ item.referrals[0].name || 'someone' }}. Apply on {{ date(item.apply_on!) }} if they have not answered by then, or now if you would rather not wait.</p>
+              } @else if (item.referrals.length) {
+                <p>
+                  @for (r of item.referrals; track r.id) {
+                    <span class="chip" [class.mint]="r.status === 'referred'" [class.plain]="r.status !== 'referred'">{{ r.name || 'Someone' }}: {{ r.status === 'referred' ? 'referred you' : r.status === 'asked' ? 'no answer yet' : r.status.replace('_', ' ') }}</span>
+                  }
+                </p>
+              }
+              <button class="btn small" type="button" (click)="asking.set(job)">{{ item.referrals.length ? 'Ask someone else' : 'Find someone to ask' }}</button>
+            </section>
+
+            <section class="step">
+              <h3><b>2</b> Cover letter <small>only if the form wants one</small></h3>
+              @for (id of [job.id]; track id) {
+                <details (toggle)="openLetter($any($event.target).open)">
+                  <summary>{{ item.letter ? 'Open the saved letter' : 'Draft one' }}</summary>
+                  @if (letter() !== null) {
+                    <textarea class="input" rows="11" aria-label="Cover letter" [value]="letter()" (input)="letter.set($any($event.target).value)"></textarea>
+                    @if (unfinished()) {
+                      <p class="muted small">Fill in the [bracketed] line. It is what makes the letter yours.</p>
+                    }
+                    <div class="row tight">
+                      <button class="btn small" type="button" (click)="copyLetter()">Copy</button>
+                      <button class="btn small" type="button" (click)="saveLetter(job)">Save for this job</button>
+                    </div>
+                  } @else {
+                    <div class="skeleton" style="height: 8rem"></div>
+                  }
+                </details>
+              }
+            </section>
+
+            <section class="step">
+              <h3><b>3</b> Apply <small>{{ !job.auto_apply ? 'on the employer’s page' : sendsAtOnce() ? 'JobHub fills the form and sends it at once' : 'JobHub fills the form, you check it and send it' }}</small></h3>
+              <div class="row">
+                @if (job.auto_apply) {
+                  <button class="btn accent" type="button" (click)="applying.set(job)">{{ sendsAtOnce() ? 'Fill and send' : 'Fill the form' }}</button>
+                  <a class="btn" [href]="link(job)" target="_blank" rel="noopener" (click)="opened(job)">Open the posting ↗</a>
+                } @else {
+                  <a class="btn accent" [href]="link(job)" target="_blank" rel="noopener" (click)="opened(job)">Open the posting ↗</a>
+                }
+                <button class="btn" type="button" (click)="setStatus(job, 'applied')">I applied</button>
+              </div>
+              @if (job.auto_apply && sendsAtOnce()) {
+                <p class="muted small">You switched on “Skip the review step” in <a routerLink="/details">My details</a>. If every answer is known, the application goes out without a last look.</p>
+              }
+              @if (job.auto_apply && d.dry_run) {
+                <p class="muted small">Dry run is on: the form is filled and photographed, not sent. Switch it off in <a routerLink="/details">My details</a> when you trust it.</p>
+              }
+            </section>
+
+            <div class="row away">
+              <button class="btn ghost small" type="button" (click)="skip(job)">Not today</button>
+              <button class="btn ghost small" type="button" (click)="setStatus(job, 'hidden')">Not for me</button>
+            </div>
+          }
+        </article>
+      } @else {
+        <div>
+          <app-empty emoji="🎉" [heading]="d.waiting ? 'Nothing left but the waiting ones' : 'Done for today'" [text]="d.waiting ? 'Give your contacts their two days, or pick a job on the left and apply now.' : 'A new list comes tomorrow.'">
+            @if (d.can_add) {
+              <button class="btn primary" type="button" (click)="more()">Add 5 more</button>
+            }
+          </app-empty>
+        </div>
+      }
+    </div>
+  }
+}
+
+@if (applying(); as job) {
+  <app-apply-dialog [job]="job" (applied)="next()" (closed)="applying.set(null)" />
+}
+@if (asking(); as job) {
+  <app-refer-dialog [job]="job" (asked)="next()" (closed)="asking.set(null)" />
+}

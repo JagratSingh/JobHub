@@ -1,0 +1,482 @@
+// JobHub look and feel. Every colour in the app comes from these tokens.
+
+@mixin light {
+  color-scheme: light;
+  --bg: #fff8f1;
+  --surface: #ffffff;
+  --surface-2: #fbf3ea;
+  --primary: #6c5ce7;
+  --accent: #ff7a59;
+  --mint: #2ec4a6;
+  --sun: #ffc94d;
+  --rose: #f25f7a;
+  --sky: #4da8f0;
+  --text: #2b2340;
+  --muted: #7a7190;
+  --line: #efe4d8;
+  --on-primary: #ffffff;
+  --shadow-rgb: 108 92 231;
+  --chip-ink: 0.46; // lightness of tinted text
+  --blob-opacity: 0.34;
+}
+
+@mixin dark {
+  color-scheme: dark;
+  --bg: #16131f;
+  --surface: #221d30;
+  --surface-2: #2a243b;
+  --primary: #8b7cf6;
+  --accent: #ff8f73;
+  --mint: #3ddbb9;
+  --sun: #ffd36e;
+  --rose: #f5788f;
+  --sky: #6bb8f5;
+  --text: #f2eefa;
+  --muted: #a59dba;
+  --line: #342d47;
+  --on-primary: #16131f;
+  --shadow-rgb: 0 0 0;
+  --chip-ink: 0.82;
+  --blob-opacity: 0.22;
+}
+
+:root {
+  @include light;
+  --radius: 16px;
+  --shadow: 0 8px 24px rgb(var(--shadow-rgb) / 0.12);
+  --shadow-lift: 0 14px 34px rgb(var(--shadow-rgb) / 0.22);
+  --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    @include dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  @include dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.55 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: var(--primary);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.mono {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+// ---------- surfaces ----------
+
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.25rem 1.4rem;
+}
+
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 1.25rem;
+
+  p {
+    margin-top: 0.2rem;
+  }
+}
+
+.stack {
+  display: grid;
+  gap: 1rem;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+// ---------- buttons ----------
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font: 600 0.92rem var(--font);
+  color: var(--text);
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  padding: 0.5rem 1.05rem;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 160ms var(--ease), box-shadow 160ms var(--ease), background 160ms, border-color 160ms;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-1px);
+    border-color: var(--primary);
+    box-shadow: 0 6px 16px rgb(var(--shadow-rgb) / 0.14);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0) scale(0.98);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &.primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--on-primary);
+    box-shadow: 0 6px 18px color-mix(in srgb, var(--primary) 35%, transparent);
+  }
+
+  &.accent {
+    background: linear-gradient(120deg, var(--accent), color-mix(in srgb, var(--accent) 55%, var(--primary)));
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 38%, transparent);
+  }
+
+  &.ghost {
+    background: transparent;
+    border-color: transparent;
+    color: var(--muted);
+
+    &:hover:not(:disabled) {
+      color: var(--text);
+      background: var(--surface-2);
+      box-shadow: none;
+    }
+  }
+
+  &.danger:hover:not(:disabled) {
+    border-color: var(--rose);
+    color: var(--rose);
+  }
+
+  &.small {
+    padding: 0.3rem 0.75rem;
+    font-size: 0.82rem;
+  }
+
+  &.icon {
+    padding: 0.45rem;
+    width: 2.3rem;
+    height: 2.3rem;
+    font-size: 1.05rem;
+  }
+}
+
+// ---------- form controls ----------
+
+.input,
+select.input,
+textarea.input {
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  padding: 0.48rem 0.95rem;
+  min-width: 0;
+  transition: border-color 160ms, box-shadow 160ms;
+
+  &::placeholder {
+    color: var(--muted);
+    opacity: 0.8;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 18%, transparent);
+  }
+}
+
+textarea.input {
+  border-radius: 14px;
+  resize: vertical;
+  min-height: 5rem;
+  width: 100%;
+  line-height: 1.5;
+}
+
+select.input {
+  padding-right: 2rem;
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+    linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 17px) 55%, calc(100% - 12px) 55%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+
+.field {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+
+  .input {
+    font-weight: 400;
+    font-size: 0.95rem;
+  }
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  cursor: pointer;
+  user-select: none;
+
+  input {
+    appearance: none;
+    flex: none;
+    width: 2.3rem;
+    height: 1.3rem;
+    margin: 0;
+    border-radius: 999px;
+    background: var(--line);
+    position: relative;
+    cursor: pointer;
+    transition: background 180ms;
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: calc(1.3rem - 4px);
+      height: calc(1.3rem - 4px);
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
+      transition: transform 180ms var(--ease);
+    }
+
+    &:checked {
+      background: var(--primary);
+    }
+
+    &:checked::after {
+      transform: translateX(1rem);
+    }
+  }
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--primary);
+  outline-offset: 2px;
+}
+
+// ---------- chips and badges ----------
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.18rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  background: color-mix(in srgb, var(--tint, var(--primary)) 15%, var(--surface));
+  color: color-mix(in srgb, var(--tint, var(--primary)) 72%, var(--text));
+  // The tint's hue at a lightness that reads on this theme: black or navy brands vanish in the dark, yellow in the light.
+  color: oklch(from var(--tint, var(--primary)) var(--chip-ink) min(c, 0.15) h);
+  white-space: nowrap;
+
+  &.mint {
+    --tint: var(--mint);
+  }
+  &.rose {
+    --tint: var(--rose);
+  }
+  &.sun {
+    --tint: var(--sun);
+  }
+  &.sky {
+    --tint: var(--sky);
+  }
+  &.accent {
+    --tint: var(--accent);
+  }
+  &.plain {
+    background: var(--surface-2);
+    color: var(--muted);
+  }
+}
+
+// ---------- motion ----------
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.94);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.02);
+  }
+}
+
+.rise {
+  animation: rise 260ms var(--ease) both;
+  animation-delay: calc(min(var(--i, 0), 12) * 28ms);
+}
+
+.skeleton {
+  border-radius: 12px;
+  background: linear-gradient(90deg, var(--surface-2) 25%, color-mix(in srgb, var(--primary) 10%, var(--surface-2)) 37%, var(--surface-2) 63%);
+  background-size: 200% 100%;
+  animation: shimmer 1.3s linear infinite;
+  min-height: 1rem;
+}
+
+// ---------- dialogs ----------
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: color-mix(in srgb, var(--bg) 55%, transparent);
+  backdrop-filter: blur(6px);
+  animation: rise 160ms ease both;
+}
+
+.dialog {
+  width: min(100%, 38rem);
+  max-height: calc(100vh - 2rem);
+  overflow: auto;
+  background: var(--surface);
+  border-radius: 20px;
+  box-shadow: var(--shadow-lift);
+  padding: 1.5rem 1.6rem;
+  display: grid;
+  gap: 1rem;
+  animation: pop 240ms var(--ease) both;
+}
+
+.empty {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  display: grid;
+  gap: 0.6rem;
+  justify-items: center;
+
+  .emoji {
+    font-size: 3.2rem;
+    line-height: 1;
+  }
+
+  h2 {
+    font-size: 1.2rem;
+  }
+
+  p {
+    color: var(--muted);
+    max-width: 30rem;
+  }
+
+  .btn {
+    margin-top: 0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+// ---------- print (prep sheet) ----------
+
+@media print {
+  .blobs,
+  header.bar,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  .card {
+    box-shadow: none;
+  }
+}

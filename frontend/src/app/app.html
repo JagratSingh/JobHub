@@ -1,0 +1,42 @@
+<div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header class="bar">
+  <a class="brand" routerLink="/today"><span aria-hidden="true">🎯</span> JobHub</a>
+  <nav aria-label="Main">
+    @for (item of nav; track item.path) {
+      <a [routerLink]="item.path" routerLinkActive="active">{{ item.label }}</a>
+    }
+  </nav>
+  <button
+    class="sync"
+    type="button"
+    [class.running]="sync.running()"
+    [style.--p]="sync.fraction()"
+    (click)="toggleSync()"
+    [attr.aria-label]="sync.running() ? 'Stop sync. ' + sync.detail() : 'Sync jobs now'"
+    [title]="sync.running() ? sync.detail() + ' Click to stop.' : 'Fetch new jobs from every source'"
+  >
+    <span class="label" aria-live="polite">{{ sync.text() }}</span>
+    @if (sync.running()) {
+      <span class="stop" aria-hidden="true">Stop</span>
+    }
+  </button>
+  @if (!sync.running()) {
+    <button class="btn ghost small quick" type="button" (click)="sync.start('quick')" title="Job boards, feeds, LinkedIn and friends, plus seed, top-payer and my own companies. Minutes, not an hour.">Quick</button>
+  }
+  <button
+    class="btn ghost icon"
+    type="button"
+    (click)="theme.toggle()"
+    [attr.aria-label]="theme.mode() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'"
+    [title]="theme.mode() === 'dark' ? 'Light theme' : 'Dark theme'"
+  >
+    {{ theme.mode() === 'dark' ? '☀️' : '🌙' }}
+  </button>
+</header>
+
+<main>
+  <router-outlet />
+</main>
+
+<app-toasts />

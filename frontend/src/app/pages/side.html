@@ -1,0 +1,133 @@
+@if (failed()) {
+  <app-empty emoji="🔌" heading="JobHub is not answering" text="Check that Docker Desktop is running, then try again.">
+    <button class="btn primary" type="button" (click)="load()">Try again</button>
+  </app-empty>
+} @else if (!data()) {
+  <div class="skeleton" style="height: 24rem; border-radius: 16px"></div>
+} @else {
+  @let d = data()!;
+  <header class="top">
+    <div>
+      <h1>Side income</h1>
+      <p class="muted">Contract and part-time work you can do from home, next to your job.</p>
+    </div>
+    <label class="hours">Pay shown for <input class="input" type="number" min="1" max="60" [value]="d.hours" (change)="setHours($any($event.target).value)" aria-label="Hours a week you can give" /> hours a week</label>
+  </header>
+
+  <section class="card paste">
+    <h2>Found a job on Upwork or elsewhere?</h2>
+    <p class="muted">Paste the posting to see how well it fits, what it pays in rupees, and get a proposal to edit. Nothing is sent.</p>
+    <textarea class="input" rows="4" aria-label="Job posting" placeholder="Paste the title and the whole description" [value]="pasted()" (input)="pasted.set($any($event.target).value)"></textarea>
+    <div class="row">
+      <button class="btn primary" type="button" (click)="draft(null)" [disabled]="busy() || pasted().trim().length < 40">{{ busy() && !forJob() ? 'Writing…' : 'Draft a proposal' }}</button>
+      <a class="btn ghost small" href="https://www.upwork.com/nx/find-work/best-matches" target="_blank" rel="noopener">Open Upwork ↗</a>
+    </div>
+  </section>
+
+  <div class="head">
+    <h2>{{ clients().length }} open {{ clients().length === 1 ? 'role' : 'roles' }}</h2>
+    @if (heavy()) {
+      <label class="check"><input type="checkbox" [checked]="onlyFits()" (change)="onlyFits.set($any($event.target).checked)" /> Hide the {{ heavy() }} asking for full-time hours</label>
+    }
+  </div>
+  @if (!shown().length) {
+    <app-empty emoji="🌱" heading="No side work right now" text="Contract and part-time roles are rare. Each sync looks for new ones.">
+      <a class="btn" routerLink="/jobs">All jobs</a>
+    </app-empty>
+  } @else {
+    <ng-container [ngTemplateOutlet]="list" [ngTemplateOutletContext]="{ $implicit: clients() }" />
+    @if (gigs().length) {
+      <details class="gigs">
+        <summary>{{ gigs().length }} AI-training gigs and talent pools</summary>
+        <p class="muted">Paid by the task, after a test, and only when there are tasks. No client and no promised hours, so no monthly figure.</p>
+        <ng-container [ngTemplateOutlet]="list" [ngTemplateOutletContext]="{ $implicit: gigs() }" />
+      </details>
+    }
+  }
+}
+
+<ng-template #list let-items>
+    <ul class="jobs">
+      @for (item of asItems(items); track item.job.id) {
+        @let job = item.job;
+        <li class="card">
+          <app-avatar [name]="job.company || job.title" [size]="40" />
+          <div class="text">
+            <a class="title" routerLink="/jobs" [queryParams]="{ job: job.id }">{{ job.title }}</a>
+            <span>{{ job.company || 'Unknown company' }} <small class="muted">· <span [title]="job.location">{{ place(job.location) || 'Remote' }}</span> · {{ job.posted_at ? 'posted ' + ago(job.posted_at) : 'found ' + ago(job.first_seen) }}</small></span>
+            <div class="row tight">
+              <span class="chip accent">{{ job.job_type === 'part_time' ? 'Part-time' : 'Contract' }}</span>
+              @if (item.hours) {
+                <span class="chip" [class.rose]="item.full_time" [class.plain]="!item.full_time">{{ hoursText(item.hours) }}</span>
+              } @else if (item.full_time) {
+                <span class="chip rose">Full-time hours</span>
+              }
+              @if (item.locked) {
+                <span class="chip rose" title="Read the pay terms: part of it is locked for months or paid in crypto">Part of the pay is locked</span>
+              }
+              @if (job.region === 'remote_unclear') {
+                <span class="chip plain" title="The posting does not say which countries it accepts">Check it accepts India</span>
+              }
+              <app-source [source]="job.source" [label]="job.source_label" />
+            </div>
+          </div>
+          <div class="pay">
+            @if (item.monthly) {
+              <strong>{{ item.monthly.label }}</strong>
+              <small class="muted">a month at {{ item.at }} h a week</small>
+            } @else if (item.quoted) {
+              <small class="muted">{{ item.quoted }}</small>
+            } @else {
+              <small class="muted">Pay not stated</small>
+            }
+          </div>
+          <app-score [score]="job.score" />
+          <div class="acts">
+            <a class="btn small accent" [href]="link(job)" target="_blank" rel="noopener" (click)="opened(job)">Open ↗</a>
+            <button class="btn small" type="button" (click)="draft(item)" [disabled]="busy()">Draft proposal</button>
+            @if (job.status === 'new') {
+              <button class="btn ghost small" type="button" (click)="setStatus(job, 'saved')">Save</button>
+            } @else {
+              <span class="chip mint">Saved</span>
+            }
+            <button class="btn ghost small" type="button" (click)="setStatus(job, 'hidden')">Not for me</button>
+          </div>
+        </li>
+      }
+    </ul>
+</ng-template>
+
+@if (result(); as p) {
+  <app-dialog heading="Your proposal" [wide]="true" (closed)="result.set(null)">
+    <p class="muted">{{ p.title || 'Pasted posting' }}</p>
+    <div class="facts">
+      @if (p.of) {
+        <span>You have <strong>{{ p.covers }} of {{ p.of }}</strong> skills it lists{{ p.missing.length ? '. Not on your resume: ' + p.missing.slice(0, 6).join(', ') : '' }}.</span>
+      }
+      @if (p.rate; as r) {
+        @if (r.kind === 'hourly') {
+          <span><strong>{{ r.shown }} an hour</strong>{{ r.monthly ? ' is ' + r.monthly.label + ' a month at ' + (data()?.hours ?? 25) + ' h a week, before fees and tax' : '' }}.</span>
+        } @else {
+          <span><strong>{{ r.shown }}</strong> in total, about {{ r.inr }} before fees and tax.</span>
+        }
+      }
+      @if (p.full_time) {
+        <span class="bad">It asks for {{ hoursText(p.hours!) }}. That is a second full-time job.</span>
+      }
+      @if (!p.has_resume) {
+        <span class="bad">Upload your resume first: the draft uses its lines as proof.</span>
+      }
+    </div>
+    <textarea class="input" rows="15" aria-label="Proposal" [value]="text()" (input)="text.set($any($event.target).value)"></textarea>
+    @if (unfinished()) {
+      <p class="warn">Fill in the [bracketed] parts. Clients skip proposals that could be for any job.</p>
+    }
+    <div class="row end">
+      @if (!forJob()) {
+        <input class="input client" type="text" placeholder="Client name, if you know it" aria-label="Client name" [value]="client()" (input)="client.set($any($event.target).value)" />
+        <button class="btn ghost" type="button" (click)="track()">I sent it, track it</button>
+      }
+      <button class="btn primary" type="button" (click)="copy()">Copy proposal</button>
+    </div>
+  </app-dialog>
+}

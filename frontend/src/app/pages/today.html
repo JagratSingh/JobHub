@@ -1,0 +1,239 @@
+@if (failed()) {
+  <app-empty emoji="🔌" heading="JobHub is not answering" text="Check that Docker Desktop is running, then try again.">
+    <button class="btn primary" type="button" (click)="retry()">Try again</button>
+  </app-empty>
+} @else if (!data()) {
+  <div class="stack">
+    <div class="skeleton" style="height: 6rem; border-radius: 16px"></div>
+    <div class="skeleton" style="height: 20rem; border-radius: 16px"></div>
+  </div>
+} @else {
+  @let t = data()!;
+  <header class="top">
+    <h1>{{ hello }}{{ t.name ? ', ' + t.name : '' }} <span aria-hidden="true">👋</span></h1>
+    <p class="muted">
+      @if (due()) {
+        {{ due() }} {{ due() === 1 ? 'thing needs' : 'things need' }} you.
+      } @else if (t.matches.length) {
+        Nothing is due. A good moment for one strong application.
+      }
+      @if (t.visible) {
+        <a routerLink="/jobs">{{ t.visible.toLocaleString() }} open {{ t.visible === 1 ? 'role fits' : 'roles fit' }} you</a>@if (t.new_since_sync) {, {{ t.new_since_sync.toLocaleString() }} new since the last sync}.
+      }
+    </p>
+  </header>
+
+  @if (t.has_resume && t.sync.stale && !sync.running()) {
+    <section class="card stale" aria-label="Jobs are out of date">
+      <p>
+        <strong>{{ t.sync.finished ? 'Your jobs were last refreshed ' + ago(t.sync.finished) + '.' : 'No jobs fetched yet.' }}</strong>
+        <span class="muted">Fresh postings get the most replies.</span>
+      </p>
+      <div class="row">
+        <button class="btn accent" type="button" (click)="sync.start('quick')">Quick sync now</button>
+        @if (!t.sync.auto_hours && !t.sync.nightly) {
+          <button class="btn" type="button" (click)="autoSync()" title="Every 6 hours, plus a full check at night, while this app is running. Change it under Settings, Automation.">Keep it fresh by itself</button>
+        }
+      </div>
+    </section>
+  }
+
+  <div class="cols">
+    <div class="main">
+      @if (due()) {
+        <section class="card" aria-label="Needs you">
+          <h2>Needs you <span class="chip plain mono">{{ due() }}</span></h2>
+          <ul class="needs">
+            @for (iv of t.interviews; track iv.id) {
+              <li>
+                <span class="chip sun">Interview</span>
+                <span class="what"><strong>{{ iv.started ? 'Now: ' : '' }}{{ iv.round }}</strong> at {{ iv.company || iv.title }}<small>{{ when(iv.at) }}{{ iv.with_whom ? ' · with ' + iv.with_whom : '' }}</small></span>
+                <span class="acts">
+                  <a class="btn small primary" [routerLink]="['/prep', iv.job_id]">Prep sheet</a>
+                  <a class="btn ghost small" [href]="'/api/interviews/' + iv.id + '/calendar.ics'" download>Add to calendar</a>
+                </span>
+              </li>
+            }
+            @for (iv of t.past_interviews; track iv.id) {
+              <li>
+                <span class="chip mint">How did it go?</span>
+                <span class="what"><strong>{{ iv.round }}</strong> at {{ iv.company || iv.title }}<small>{{ when(iv.at) }}{{ iv.with_whom ? ' · with ' + iv.with_whom : '' }}</small></span>
+                <span class="acts">
+                  <button class="btn small primary" type="button" (click)="write('thank_you', roundJob(iv), iv)">Thank-you note</button>
+                  <select class="input slim" aria-label="How it went" (change)="outcome(iv, $any($event.target).value)">
+                    <option value="">Outcome…</option>
+                    <option value="waiting">Waiting to hear</option>
+                    <option value="passed">Passed</option>
+                    <option value="failed">Did not pass</option>
+                    <option value="cancelled">Cancelled</option>
+                  </select>
+                </span>
+              </li>
+            }
+            @for (job of t.follow_ups; track job.id) {
+              <li>
+                <span class="chip rose">Follow up</span>
+                <span class="what"><strong>{{ job.company || 'Unknown company' }}</strong><small>{{ job.title }} · applied {{ ago(job.applied_at) }}</small></span>
+                <span class="acts">
+                  <button class="btn small primary" type="button" (click)="write('follow_up', job)">Draft message</button>
+                  <button class="btn ghost small" type="button" (click)="open(job.id)">Open</button>
+                </span>
+              </li>
+            }
+            @if (t.follow_ups_total > t.follow_ups.length) {
+              <li class="rest"><a routerLink="/tracker">{{ t.follow_ups_total - t.follow_ups.length }} more to follow up</a></li>
+            }
+            @for (r of t.asks; track r.id) {
+              <li>
+                <span class="chip sky">{{ r.due ? 'Nudge' : 'Ask' }}</span>
+                <span class="what"><strong>{{ r.name || 'Someone' }}</strong> at {{ r.company }}<small>{{ r.due ? 'Asked ' + ago(r.asked_at) + ', no answer yet' : 'Referral for ' + r.title }}</small></span>
+                <span class="acts">
+                  <button class="btn small primary" type="button" (click)="copyAsk(r)">Copy message</button>
+                  @if (r.due) {
+                    <button class="btn small" type="button" (click)="ask(r, 'nudged')">Nudged</button>
+                    <button class="btn ghost small" type="button" (click)="ask(r, 'no_reply')">No reply</button>
+                  } @else {
+                    <button class="btn small" type="button" (click)="ask(r, 'asked')">Asked</button>
+                    <button class="btn ghost small" type="button" (click)="open(r.job_id)">Open</button>
+                  }
+                </span>
+              </li>
+            }
+          </ul>
+        </section>
+      }
+
+      <section aria-label="Best matches to apply to">
+        <div class="head">
+          <h2>Best matches to apply to</h2>
+          <span class="acts">
+            <a class="btn ghost small" routerLink="/jobs">All jobs</a>
+            @if (t.matches.length) {
+              <a class="btn small primary" routerLink="/queue">Start today's queue</a>
+            }
+          </span>
+        </div>
+        @if (!t.matches.length) {
+          <app-empty emoji="🚀" [heading]="t.has_resume ? 'No strong matches right now' : 'Start with your resume'" [text]="t.has_resume ? 'A sync looks at job boards and about 10,000 company career pages.' : 'Upload it once and JobHub finds and scores roles for you.'">
+            @if (t.has_resume) {
+              <button class="btn accent" type="button" (click)="sync.start('quick')" [disabled]="sync.running()">{{ sync.running() ? 'Syncing…' : 'Quick sync' }}</button>
+            } @else {
+              <a class="btn primary" routerLink="/resume">Upload resume</a>
+            }
+          </app-empty>
+        } @else {
+          <div class="matches">
+            @for (job of t.matches; track job.id; let i = $index) {
+              <article class="card match rise" [style.--i]="i">
+                <button type="button" class="face" (click)="open(job.id)" [attr.aria-label]="'Open ' + job.title + ' at ' + job.company">
+                  <app-avatar [name]="job.company || job.title" [size]="38" />
+                  <span class="text">
+                    <strong>{{ job.title }}</strong>
+                    <span>{{ job.company || 'Unknown company' }}</span>
+                    <small>{{ job.location || (job.remote ? 'Remote' : 'Location not listed') }}</small>
+                  </span>
+                  <app-score [score]="job.score" />
+                </button>
+                <div class="chips">
+                  <span class="chip" [class.accent]="job.is_fresh" [class.plain]="!job.is_fresh">{{ job.posted_at ? 'Posted ' + ago(job.posted_at) : 'Found ' + ago(job.first_seen) }}</span>
+                  @if (years(job.exp_min, job.exp_max); as y) {
+                    <span class="chip plain">{{ y }}</span>
+                  }
+                  @if (job.salary_inr || job.salary) {
+                    <span class="chip mint pay">{{ job.salary_inr || job.salary }}</span>
+                  }
+                  @if (job.top_payer) {
+                    <span class="chip mint">💎 Top payer</span>
+                  }
+                </div>
+                <div class="acts">
+                  @if (job.url) {
+                    <a class="btn small accent" [href]="job.url_direct || job.url" target="_blank" rel="noopener noreferrer" (click)="applyOpened(job)">Apply ↗</a>
+                  }
+                  <button class="btn small" type="button" (click)="setStatus(job, 'saved')">☆ Save</button>
+                  <button class="btn ghost small" type="button" (click)="setStatus(job, 'hidden')">Not for me</button>
+                </div>
+              </article>
+            }
+          </div>
+        }
+      </section>
+    </div>
+
+    <aside class="side">
+      <section class="card week" aria-label="This week">
+        <div class="ring" role="img" [attr.aria-label]="t.week.applied + ' of ' + t.week.goal + ' applications this week'">
+          <svg viewBox="0 0 80 80" width="80" height="80" aria-hidden="true">
+            <circle cx="40" cy="40" r="33" class="track" />
+            <circle cx="40" cy="40" r="33" class="value" [style.stroke-dasharray]="progress() * 207.35 + ' 207.35'" />
+          </svg>
+          <span class="mono">{{ t.week.applied }}</span>
+        </div>
+        <div>
+          <h2>This week</h2>
+          <p>{{ t.week.applied }} of {{ t.week.goal }} applications</p>
+          <p class="muted small">{{ weekLine() }}</p>
+          <p class="goal small">
+            Goal
+            <button type="button" (click)="goal(-1)" aria-label="Lower the weekly goal">−</button>
+            <span class="mono">{{ t.week.goal }}</span>
+            <button type="button" (click)="goal(1)" aria-label="Raise the weekly goal">+</button>
+            @if (t.week.streak > 1) {
+              <span class="streak">🔥 {{ t.week.streak }} day streak</span>
+            }
+          </p>
+        </div>
+      </section>
+
+      @if (t.setup.length) {
+        <section class="card" aria-label="Finish setting up">
+          <h2>Finish setting up</h2>
+          <ul class="setup">
+            @for (s of t.setup; track s.key) {
+              <li [class.fix]="s.level === 'fix'">
+                <div>
+                  <strong>{{ s.title }}</strong>
+                  <small>{{ s.detail }}</small>
+                </div>
+                <span class="acts">
+                  @if (s.key === 'auto_sync') {
+                    <button class="btn small" type="button" (click)="autoSync()">Turn on</button>
+                  } @else {
+                    <a class="btn small" [class.primary]="s.level === 'fix'" [routerLink]="s.link" [queryParams]="s.query">{{ s.level === 'fix' ? 'Fix' : s.key === 'alerts' ? 'Set up' : 'Answer' }}</a>
+                  }
+                  @if (s.level === 'tip') {
+                    <button class="btn ghost small" type="button" (click)="dismiss(s)">No thanks</button>
+                  }
+                </span>
+              </li>
+            }
+          </ul>
+        </section>
+      }
+
+      @if (t.saved.length) {
+        <section class="card" aria-label="Saved, not applied yet">
+          <h2>Saved, not applied yet <span class="chip plain mono">{{ t.saved_total }}</span></h2>
+          <ul class="saved">
+            @for (job of t.saved.slice(0, 5); track job.id) {
+              <li>
+                <button type="button" (click)="open(job.id)">
+                  <strong>{{ job.title }}</strong>
+                  <small>{{ job.company }}{{ job.closed ? ' · posting may be gone' : '' }}</small>
+                </button>
+                <app-score [score]="job.score" [size]="34" />
+              </li>
+            }
+          </ul>
+          @if (t.saved_total > 5) {
+            <a class="small" routerLink="/tracker">See all on the Tracker</a>
+          }
+        </section>
+      }
+    </aside>
+  </div>
+}
+
+@if (writing(); as w) {
+  <app-message-dialog [job]="w.job" [kind]="w.kind" [round]="w.round" (closed)="writing.set(null)" />
+}
