@@ -1,0 +1,34 @@
+# For working on the app: backend with auto-reload, frontend with ng serve.
+#   docker compose -f docker-compose.dev.yml up
+# Open http://localhost:4200 (API calls are proxied to the backend on 8000).
+services:
+  api:
+    build: .
+    image: jobhub:latest
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload --reload-dir app
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./app:/app/app
+      - ./tests:/app/tests
+      - ./scripts:/app/scripts
+      - ./data:/app/data
+    env_file:
+      - path: .env
+        required: false
+    shm_size: 1gb
+
+  web:
+    image: node:22-alpine
+    working_dir: /frontend
+    command: sh -c "npm ci && npx ng serve --host 0.0.0.0 --port 4200 --poll 1000 --proxy-config proxy.conf.json"
+    ports:
+      - "127.0.0.1:4200:4200"
+    volumes:
+      - ./frontend:/frontend
+      - web_node_modules:/frontend/node_modules   # Linux binaries stay out of the Windows folder
+    depends_on:
+      - api
+
+volumes:
+  web_node_modules:

@@ -1,0 +1,21 @@
+services:
+  jobhub:
+    build: .
+    image: jobhub:latest
+    container_name: jobhub
+    ports:
+      - "127.0.0.1:8000:8000"     # only reachable from my own machine
+    volumes:
+      - ./data:/app/data          # resume, backups, screenshots, directory CSV (visible on the host)
+      - jobhub-db:/dbdata         # the SQLite database: a Docker volume, because SQLite on a
+                                  # Windows bind mount fails under load ("disk I/O error")
+    environment:
+      JOBHUB_DB_DIR: /dbdata
+    env_file:
+      - path: .env                # optional: ADZUNA_APP_ID, ADZUNA_APP_KEY, TZ=Asia/Kolkata
+        required: false
+    shm_size: 1gb                 # headless Chromium for one-click apply
+    restart: unless-stopped       # comes back after a reboot, so auto-sync keeps running
+
+volumes:
+  jobhub-db:

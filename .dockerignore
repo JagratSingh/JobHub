@@ -1,0 +1,14 @@
+.git
+.venv
+.env
+data/
+screenshots/
+docs/
+**/node_modules
+**/__pycache__
+**/*.pyc
+.pytest_cache
+frontend/dist
+frontend/.angular
+app/static
+*.md
