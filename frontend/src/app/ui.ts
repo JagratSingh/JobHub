@@ -49,6 +49,7 @@ const ICONS = {
   briefcase: 'M3 8h18v12H3zM9 8V4h6v4M3 13h18',
   note: 'M4 4h16v16H4zM8 9h8M8 13h8M8 17h4',
   back: 'M20 12H4M10 6l-6 6 6 6',
+  close: 'M6 6l12 12M18 6L6 18',
 } as const;
 export type IconName = keyof typeof ICONS;
 
@@ -281,6 +282,7 @@ export class Tabs {
 /** Toasts slide in from the bottom right. */
 @Component({
   selector: 'app-toasts',
+  imports: [Icon],
   template: `
     <div class="toasts" role="status" aria-live="polite">
       @for (t of toasts.list(); track t.id) {
@@ -289,15 +291,18 @@ export class Tabs {
           @if (t.action; as a) {
             <button type="button" class="act" (click)="a.run(); toasts.dismiss(t.id)">{{ a.label }}</button>
           }
+          <button type="button" class="close" (click)="toasts.dismiss(t.id)" aria-label="Dismiss" title="Dismiss"><app-icon name="close" /></button>
         </div>
       }
     </div>
   `,
   styles: `
-    .toasts { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 80; display: grid; gap: 0.6rem; justify-items: end; max-width: min(24rem, calc(100vw - 2.5rem)); }
+    .toasts { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 80; display: grid; gap: 0.6rem; justify-items: end; max-width: min(28rem, calc(100vw - 2.5rem)); }
     .toast { display: flex; align-items: center; color: var(--on-primary); background: var(--primary); border-left: 4px solid var(--mint); animation: slide 260ms var(--ease) both; }
     .toast button { font: 500 0.88rem/1.45 var(--font); text-align: left; color: inherit; background: none; border: 0; cursor: pointer; padding: 0.75rem 1.1rem; }
     .toast .act { flex: none; text-decoration: underline; text-underline-offset: 0.2em; padding-left: 0.2rem; }
+    .toast .close { flex: none; align-self: stretch; padding: 0 0.85rem; font-size: 1rem; border-left: 1px solid color-mix(in srgb, currentColor 25%, transparent); }
+    .toast .close:hover { background: color-mix(in srgb, currentColor 18%, transparent); }
     .toast button:focus-visible { outline-color: var(--on-primary); outline-offset: -4px; }
     .toast.info { border-left-color: var(--sky); }
     .toast.bad { border-left-color: var(--rose); }

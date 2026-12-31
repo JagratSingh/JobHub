@@ -3,7 +3,8 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { App } from './app';
-import { ScoreRing } from './ui';
+import { Toasts } from './core';
+import { ScoreRing, ToastHost } from './ui';
 
 describe('App', () => {
   beforeEach(async () => {
@@ -48,5 +49,24 @@ describe('ScoreRing', () => {
       await fixture.whenStable();
       expect(stroke()).toBe(colour);
     }
+  });
+});
+
+describe('ToastHost', () => {
+  it('closes only the message whose cross is pressed, without running its action', async () => {
+    const fixture = TestBed.createComponent(ToastHost);
+    const toasts = TestBed.inject(Toasts);
+    const el = fixture.nativeElement as HTMLElement;
+    const ran: string[] = [];
+    for (const name of ['One', 'Two']) toasts.show(`Applied to ${name}?`, 'info', 120000, { label: 'Yes, mark applied', run: () => ran.push(name) });
+    await fixture.whenStable();
+    el.querySelector<HTMLButtonElement>('.toast .close')!.click();
+    await fixture.whenStable();
+    expect(Array.from(el.querySelectorAll('.toast .text')).map((t) => t.textContent)).toEqual(['Applied to Two?']);
+    expect(ran).toEqual([]);
+    el.querySelector<HTMLButtonElement>('.toast .act')!.click();
+    await fixture.whenStable();
+    expect(el.querySelectorAll('.toast').length).toBe(0);
+    expect(ran).toEqual(['Two']);
   });
 });
