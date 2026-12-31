@@ -1,12 +1,12 @@
 import { Component, inject } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { Api } from './api';
-import { Sync, Theme } from './core';
+import { Sync, Theme, ago } from './core';
 import { JobsStore } from './store';
-import { ToastHost } from './ui';
+import { Icon, ToastHost } from './ui';
 
 @Component({
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, ToastHost],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, Icon, ToastHost],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',
@@ -14,6 +14,15 @@ import { ToastHost } from './ui';
 export class App {
   protected readonly theme = inject(Theme);
   protected readonly sync = inject(Sync);
+  /** The strip on top repeats numbers the app already holds; it never asks the server for anything. */
+  protected readonly stats = inject(JobsStore).stats;
+  // Plain methods, not signals: a tab left open overnight must not show yesterday's date.
+  protected synced(): string {
+    return ago(this.sync.status()?.last?.finished);
+  }
+  protected today(): string {
+    return new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+  }
   protected readonly nav = [
     { path: '/today', label: 'Today' },
     { path: '/queue', label: 'Apply' },
@@ -32,7 +41,7 @@ export class App {
     router.events.subscribe((e) => {
       if (e instanceof NavigationEnd) setTimeout(() => document.querySelector('nav a.active')?.scrollIntoView?.({ inline: 'center', block: 'nearest' }));
     });
-    const cached = inject(JobsStore).stats();
+    const cached = this.stats();
     const route = (hasResume: boolean) => {
       const path = location.pathname;
       if (!hasResume && ['/', '/today', '/queue', '/jobs'].includes(path)) router.navigateByUrl('/resume');

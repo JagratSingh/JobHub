@@ -55,7 +55,7 @@ const PLACEHOLDER = /\[[^\]\n]{3,}\]/;
       @if (draftsError()) {
         <p class="bad">{{ draftsError() }}</p>
       } @else if (!drafts()) {
-        <div class="skeleton" style="height: 6rem; border-radius: 12px"></div>
+        <div class="skeleton" style="height: 6rem"></div>
       } @else {
         @let d = drafts()!;
         @if (!d.has_resume) {
@@ -335,37 +335,38 @@ const PLACEHOLDER = /\[[^\]\n]{3,}\]/;
     }
   `,
   styles: `
-    :host { display: grid; gap: 0.6rem; }
-    .ps { border: 1px solid var(--line); border-radius: 14px; padding: 0.55rem 0.85rem; background: var(--surface); }
+    :host { display: grid; }
+    :host > .row { margin-bottom: 0.9rem; }
+    .ps + .ps { border-top: 0; }
+    .ps { border: 1px solid var(--line); padding: 0.75rem 0.95rem; background: var(--surface); }
     .ps[open] { padding-bottom: 0.9rem; }
     .ps > summary { cursor: pointer; display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.6rem; list-style: none; }
     .ps > summary::-webkit-details-marker { display: none; }
-    .ps > summary::before { content: '▸'; color: var(--muted); transition: transform 160ms var(--ease); }
-    .ps[open] > summary::before { transform: rotate(90deg); }
+    .ps > summary::before { content: '+'; width: 0.8rem; font-family: var(--mono); color: var(--muted); }
+    .ps[open] > summary::before { content: '−'; }
     .ps > summary small { color: var(--muted); font-size: 0.8rem; }
     .ps[open] > summary { margin-bottom: 0.7rem; }
-    .ps-title { font-weight: 700; }
+    .ps-title { font-weight: 600; }
     .ps-block { display: grid; gap: 0.4rem; margin-top: 0.8rem; }
     h4 { font-size: 0.85rem; margin: 0; }
     .row.tight { gap: 0.4rem; flex-wrap: wrap; align-items: center; }
-    .ps-quote { margin: 0; padding: 0.5rem 0.7rem; border-radius: 10px; background: var(--surface-2); }
+    .ps-quote { margin: 0; padding: 0.6rem 0.8rem; background: var(--surface-2); border: 1px solid var(--line); }
     .ps-stories { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.35rem; font-size: 0.9rem; }
     .ps-answer { display: grid; gap: 0.3rem; margin-top: 0.4rem; }
     .ps-q { font-weight: 600; font-size: 0.88rem; }
     .ps-list { list-style: none; margin: 0 0 0.6rem; padding: 0; display: grid; gap: 0.6rem; }
-    .ps-item { display: grid; gap: 0.45rem; padding: 0.65rem 0.75rem; border-radius: 12px; background: var(--surface-2); }
+    .ps-item { display: grid; gap: 0.45rem; padding: 0.8rem; background: var(--surface-2); border: 1px solid var(--line); }
     .ps-head a { color: inherit; }
     .ps-msg summary { cursor: pointer; font-size: 0.85rem; color: var(--muted); }
     .ps-msg textarea { margin-top: 0.4rem; }
-    .ps-form { display: grid; gap: 0.5rem; padding: 0.7rem; border-radius: 12px; background: var(--surface-2); }
+    .ps-form { display: grid; gap: 0.5rem; padding: 0.8rem; background: var(--surface-2); border: 1px solid var(--line); }
     .ps { container-type: inline-size; }
     .ps-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(12.5rem, 1.2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 0.4rem; }
     @container (max-width: 44rem) { .ps-grid { grid-template-columns: minmax(0, 1fr) minmax(12.5rem, 1fr); } }
     @container (max-width: 27rem) { .ps-grid { grid-template-columns: minmax(0, 1fr); } }
     .input.slim { width: auto; min-width: 9rem; }
     .inline { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.85rem; color: var(--muted); }
-    .small { font-size: 0.82rem; }
-    .warn { margin: 0; padding: 0.4rem 0.65rem; border-radius: 10px; background: color-mix(in srgb, var(--sun) 18%, var(--surface)); }
+    .small:not(.btn) { font-size: 0.82rem; }
     .bad { color: var(--rose); }
     textarea.input { resize: vertical; }
     textarea.grow { field-sizing: content; min-height: 4.6rem; max-height: 24rem; }

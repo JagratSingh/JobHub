@@ -48,7 +48,7 @@ const BLANK: Captured = { url: '', title: '', company: '', location: '', remote:
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
     .wide { grid-column: 1 / -1; }
     .end { justify-content: flex-end; }
-    .small { font-size: 0.85rem; }
+    .small:not(.btn) { font-size: 0.85rem; }
     .bad { color: var(--rose); }
   `,
 })

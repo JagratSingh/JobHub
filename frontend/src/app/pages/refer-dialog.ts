@@ -61,7 +61,7 @@ const RELATIONS: { key: Relation; label: string }[] = [
     section { display: grid; gap: 0.6rem; }
     h3 { font-size: 1rem; }
     .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
-    .small { font-size: 0.85rem; }
+    .small:not(.btn) { font-size: 0.85rem; }
     .bad { color: var(--rose); }
     .end { justify-content: flex-end; border-top: 1px solid var(--line); padding-top: 1rem; }
     @media (max-width: 560px) { .two { grid-template-columns: 1fr; } }

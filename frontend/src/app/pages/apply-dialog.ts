@@ -1,7 +1,7 @@
 import { Component, OnInit, inject, input, output, signal } from '@angular/core';
 import { Api, ApplyField, ApplyResult, Job, errorText } from '../api';
 import { Toasts, celebrate } from '../core';
-import { Dialog } from '../ui';
+import { Dialog, Icon } from '../ui';
 
 /**
  * One-click apply. One job per click, and nothing is sent until I press the button on the
@@ -9,7 +9,7 @@ import { Dialog } from '../ui';
  */
 @Component({
   selector: 'app-apply-dialog',
-  imports: [Dialog],
+  imports: [Dialog, Icon],
   template: `
     <app-dialog [heading]="heading()" [wide]="result()?.outcome === 'dry_run'" (closed)="closed.emit()">
       <p class="muted">{{ job().title }} at {{ job().company }}</p>
@@ -88,7 +88,7 @@ import { Dialog } from '../ui';
           }
           @case ('submitted') {
             <div class="empty">
-              <div class="emoji" aria-hidden="true">🎉</div>
+              <div class="mark" aria-hidden="true"><app-icon name="check" /></div>
               <h2>Application sent</h2>
               <p>The employer's confirmation page came up, and a screenshot of it is saved under My details.</p>
               <p class="muted">Someone at {{ job().company }} can still move it up the pile: use “Ask for a referral” on this job.</p>
@@ -97,7 +97,7 @@ import { Dialog } from '../ui';
           }
           @default {
             <div class="empty">
-              <div class="emoji" aria-hidden="true">🤝</div>
+              <div class="mark" aria-hidden="true"><app-icon name="alert" /></div>
               <h2>{{ r.outcome === 'unsupported' ? 'This one is by hand' : 'Could not auto-apply' }}</h2>
               <p>{{ r.reason }}</p>
               <p><strong>Nothing was sent</strong> and the job's status has not changed.</p>
@@ -111,11 +111,11 @@ import { Dialog } from '../ui';
   styles: `
     table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
     th, td { text-align: left; padding: 0.5rem 0.4rem; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
-    th { width: 42%; font-weight: 600; color: var(--muted); }
-    td .chip { margin-left: 0.5rem; font-size: 0.7rem; }
-    img { width: 100%; border-radius: 12px; border: 1px solid var(--line); max-height: 55vh; object-fit: contain; object-position: top; background: #fff; }
+    th { width: 42%; font-weight: 500; color: var(--muted); }
+    td .chip { margin-left: 0.5rem; }
+    img { width: 100%; border: 1px solid var(--line); max-height: 55vh; object-fit: contain; object-position: top; background: #fff; }
     .end { justify-content: flex-end; }
-    .small { font-size: 0.85rem; }
+    .small:not(.btn) { font-size: 0.85rem; }
     .empty { padding: 1rem 0; }
   `,
 })

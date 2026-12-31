@@ -3,7 +3,7 @@ import { Router, RouterLink } from '@angular/router';
 import { AlertSettings, Api, Company, CompanyList, Settings, SyncHistory, errorText } from '../api';
 import { Sync, Toasts, ago } from '../core';
 import { JobsStore } from '../store';
-import { Chips, CountUp, SourceBadge, Tabs } from '../ui';
+import { Chips, CountUp, Icon, SourceBadge, Tabs } from '../ui';
 
 interface Group {
   label: string;
@@ -103,7 +103,7 @@ const TABS = [
 /** The Settings screen: one draft and one save bar across its tabs. */
 @Component({
   selector: 'app-sources',
-  imports: [RouterLink, Chips, CountUp, SourceBadge, Tabs],
+  imports: [RouterLink, Chips, CountUp, Icon, SourceBadge, Tabs],
   templateUrl: './sources.html',
   styleUrl: './sources.scss',
 })

@@ -164,7 +164,7 @@ job says which.
 | Job asks for | Fit | Default list |
 |---|---|---|
 | up to 2 years, including "2+" and "2-5" | good | shown |
-| 3 years | stretch | shown, yellow chip |
+| 3 years | stretch | shown, amber mark |
 | 4 or more | over | hidden ("Show roles above my experience" brings them back) |
 
 ```

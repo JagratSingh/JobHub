@@ -1,17 +1,17 @@
 @if (failed()) {
-  <app-empty emoji="🔌" heading="JobHub is not answering" text="Check that Docker Desktop is running, then try again.">
+  <app-empty icon="plug" heading="JobHub is not answering" text="Check that Docker Desktop is running, then try again.">
     <button class="btn primary" type="button" (click)="load()">Try again</button>
   </app-empty>
 } @else if (!data()) {
-  <div class="skeleton" style="height: 24rem; border-radius: 16px"></div>
+  <div class="skeleton" style="height: 24rem"></div>
 } @else {
   @let d = data()!;
   @if (!d.has_resume) {
-    <app-empty emoji="📄" heading="Start with your resume" text="The queue picks jobs by how well they fit it.">
+    <app-empty icon="file" heading="Start with your resume" text="The queue picks jobs by how well they fit it.">
       <a class="btn primary" routerLink="/resume">Upload resume</a>
     </app-empty>
   } @else if (!d.items.length) {
-    <app-empty emoji="🚀" heading="No strong matches to apply to" text="A sync may bring new ones.">
+    <app-empty icon="inbox" heading="No strong matches to apply to" text="A sync may bring new ones.">
       <button class="btn accent" type="button" (click)="sync.start('quick')" [disabled]="sync.running()">{{ sync.running() ? 'Syncing…' : 'Quick sync' }}</button>
     </app-empty>
   } @else {
@@ -162,7 +162,7 @@
         </article>
       } @else {
         <div>
-          <app-empty emoji="🎉" [heading]="d.waiting ? 'Nothing left but the waiting ones' : 'Done for today'" [text]="d.waiting ? 'Give your contacts their two days, or pick a job on the left and apply now.' : 'A new list comes tomorrow.'">
+          <app-empty icon="check" [heading]="d.waiting ? 'Nothing left but the waiting ones' : 'Done for today'" [text]="d.waiting ? 'Give your contacts their two days, or pick a job on the left and apply now.' : 'A new list comes tomorrow.'">
             @if (d.can_add) {
               <button class="btn primary" type="button" (click)="more()">Add 5 more</button>
             }

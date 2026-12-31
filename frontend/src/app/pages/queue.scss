@@ -3,21 +3,24 @@
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 0.6rem 1rem;
+  gap: 0.8rem 1rem;
+
+  p {
+    margin-top: 0.7rem;
+    max-width: 46rem;
+  }
 }
 
 .bar {
-  height: 8px;
-  margin: 0.9rem 0 1.2rem;
-  border-radius: 999px;
-  background: var(--surface-2);
+  height: 4px;
+  margin: 1.3rem 0 1.5rem;
+  background: var(--line);
   overflow: hidden;
 
   i {
     display: block;
     height: 100%;
-    border-radius: inherit;
-    background: var(--mint);
+    background: var(--primary);
     transition: width 280ms var(--ease);
   }
 }
@@ -25,29 +28,31 @@
 .cols {
   display: grid;
   grid-template-columns: 22rem minmax(0, 1fr);
-  gap: 1.2rem;
+  gap: 1.5rem;
   align-items: start;
 }
 
 .list {
   list-style: none;
   margin: 0;
-  padding: 0.5rem;
+  padding: 0;
   display: grid;
-  gap: 0.15rem;
+
+  li + li {
+    border-top: 1px solid var(--line);
+  }
 
   button {
     display: flex;
     align-items: center;
     gap: 0.7rem;
     width: 100%;
-    padding: 0.55rem 0.6rem;
+    padding: 0.8rem 0.9rem;
     font: inherit;
     color: inherit;
     text-align: left;
     background: none;
     border: 0;
-    border-radius: 12px;
     cursor: pointer;
 
     &:hover {
@@ -55,7 +60,8 @@
     }
 
     &.on {
-      background: color-mix(in srgb, var(--primary) 13%, var(--surface));
+      background: var(--surface-3);
+      box-shadow: inset 3px 0 0 var(--primary);
     }
 
     &.done .text {
@@ -84,10 +90,8 @@
     color: var(--muted);
   }
 
-  .chip {
-    font-size: 0.7rem;
-    padding: 0.08rem 0.5rem;
-  }
+  --chip-pad: 0.1rem 0.4rem;
+  --chip-size: 0.64rem;
 }
 
 .work {
@@ -106,11 +110,15 @@
   }
 
   h2 {
-    font-size: 1.3rem;
+    font-size: 1.7rem;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    margin-bottom: 0.3rem;
   }
 }
 
-.small {
+.small:not(.btn) {
   font-size: 0.87rem;
 }
 
@@ -134,14 +142,13 @@
     place-items: center;
     width: 1.6rem;
     height: 1.6rem;
-    border-radius: 50%;
-    font-size: 0.85rem;
+    font: 500 0.75rem var(--mono);
     color: var(--on-primary);
     background: var(--primary);
   }
 
   h3 small {
-    font-weight: 500;
+    font-weight: 400;
     color: var(--muted);
   }
 
@@ -155,8 +162,8 @@
 
   summary {
     cursor: pointer;
-    font-weight: 600;
-    color: var(--primary);
+    font-weight: 500;
+    color: var(--text);
   }
 
   .chip + .chip {
@@ -166,18 +173,23 @@
 
 .note {
   padding: 0.6rem 0.9rem;
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--sun) 18%, var(--surface));
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--sun);
 
   &.good {
-    background: color-mix(in srgb, var(--mint) 16%, var(--surface));
+    border-left-color: var(--mint);
   }
 }
 
+// On the left: messages pop up bottom right and would cover these two.
 .away {
-  justify-content: flex-end;
   padding-top: 0.6rem;
   border-top: 1px solid var(--line);
+
+  .btn:first-child {
+    margin-left: -0.6rem;
+  }
 }
 
 @media (max-width: 900px) {

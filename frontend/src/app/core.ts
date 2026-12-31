@@ -54,7 +54,7 @@ export class Toasts {
 // ---------- celebrations ----------
 
 const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-const PARTY = ['#6C5CE7', '#FF7A59', '#2EC4A6', '#FFC94D', '#F25F7A', '#4DA8F0'];
+const PARTY = ['#0a0a0a', '#6b6b6b', '#a0a0a0', '#d4d4d4', '#ffffff'];
 
 export function celebrate(size: 'small' | 'big' = 'small') {
   if (reducedMotion()) return;
@@ -240,18 +240,6 @@ export function greeting(): string {
   const h = new Date().getHours();
   return h < 5 ? 'Burning the midnight oil' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
 }
-
-export const SOURCE_TINTS: Record<string, string> = {
-  linkedin: '#0A66C2', indeed: '#2557A7', naukri: '#4DA8F0', google: '#EA4335', glassdoor: '#0CAA41',
-  greenhouse: '#24A47F', lever: '#7A7190', ashby: '#6C5CE7', workday: '#F58220', smartrecruiters: '#12B886',
-  remotive: '#F25F7A', remoteok: '#FF4742', arbeitnow: '#3B82F6', jobicy: '#8B5CF6', adzuna: '#279B37',
-  mercor: '#5B5BD6', instahyre: '#E8590C', manual: '#FFB020',
-  hirist: '#D6336C', himalayas: '#2B8A3E', workingnomads: '#1C7ED6', amazon: '#FF9900', freehire: '#0CA678',
-  wellfound: '#111111', rocketship: '#7048E8', weworkremotely: '#E03131', jobspresso: '#845EF7', nodesk: '#495057',
-  rwfa: '#0B7285', hasjob: '#F08C00', landingjobs: '#3BC9DB', hnhiring: '#FF6600', japandev: '#C92A2A',
-  workable: '#1D7C74', arcdev: '#4C6EF5', pythonorg: '#306998',
-  improving: '#00A2E8',
-};
 
 /** Names for every source, so a filter on a source with no visible jobs still shows its name. */
 export const SOURCE_LABELS: Record<string, string> = {

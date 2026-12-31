@@ -11,7 +11,7 @@ import { shortDate } from '../core';
     @if (error()) {
       <p class="card bad">{{ error() }}</p>
     } @else if (!prep()) {
-      <div class="skeleton" style="height: 20rem; border-radius: 16px"></div>
+      <div class="skeleton" style="height: 20rem"></div>
     } @else {
       @let p = prep()!;
       <div class="page-head no-print" style="max-width: 60rem">
@@ -180,22 +180,23 @@ import { shortDate } from '../core';
     }
   `,
   styles: `
-    .prep { display: grid; gap: 1.3rem; max-width: 60rem; }
-    .prep header h2 { font-size: 1.4rem; }
+    .prep { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.3rem; max-width: 60rem; }
+    .prep header h2 { font-size: 1.7rem; font-weight: 500; letter-spacing: -0.025em; }
     .next { margin: 0.6rem 0 0; }
-    .tip { margin: 0.3rem 0 0; padding: 0.5rem 0.75rem; border-radius: 10px; background: color-mix(in srgb, var(--sun) 18%, var(--surface)); }
-    h3 { font-size: 1.02rem; margin: 0 0 0.45rem; }
+    .tip { margin: 0.3rem 0 0; padding: 0.5rem 0.75rem; background: var(--surface-2); border: 1px solid var(--line); border-left: 3px solid var(--sun); }
+    section { border-top: 1px solid var(--line); padding-top: 1.2rem; }
+    h3 { font-size: 1.05rem; font-weight: 600; margin: 0 0 0.5rem; }
     h4 { font-size: 0.9rem; margin: 0 0 0.25rem; }
     section p { margin: 0.25rem 0; display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
     ul, ol { margin: 0.2rem 0 0; padding-left: 1.25rem; display: grid; gap: 0.3rem; }
-    .qs { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 0.9rem 1.5rem; }
+    .qs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); gap: 0.9rem 1.5rem; }
     .lbl { font-weight: 600; margin-right: 0.3rem; }
     .facts { list-style: none; padding: 0; }
     .note { white-space: pre-wrap; display: block; color: var(--muted); margin: 0.2rem 0 0; }
-    .small { font-size: 0.84rem; }
+    .small:not(.btn) { font-size: 0.84rem; }
     .bad { color: var(--rose); }
     @media print {
-      .prep { box-shadow: none; padding: 0; max-width: none; }
+      .prep { padding: 0; max-width: none; }
       .chip { border: 1px solid currentColor; }
     }
   `,

@@ -3,7 +3,7 @@ import { Component, DestroyRef, HostListener, computed, effect, inject, input, s
 import { Router } from '@angular/router';
 import { Api, Application, ProfileCheck, ProfileData, Settings, errorText } from '../api';
 import { Toasts, ago } from '../core';
-import { Dialog, Tabs } from '../ui';
+import { Dialog, Icon, Tabs } from '../ui';
 
 interface Field {
   key: string;
@@ -86,7 +86,7 @@ const OUTCOMES: Record<string, { label: string; tone: string }> = {
 
 @Component({
   selector: 'app-details',
-  imports: [Dialog, NgTemplateOutlet, Tabs],
+  imports: [Dialog, Icon, NgTemplateOutlet, Tabs],
   templateUrl: './details.html',
   styleUrl: './details.scss',
 })

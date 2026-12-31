@@ -35,7 +35,6 @@ const PLACEHOLDER = /\[[^\]\n]{3,}\]/;
   `,
   styles: `
     .end { justify-content: flex-end; border-top: 1px solid var(--line); padding-top: 1rem; }
-    .warn { font-size: 0.86rem; padding: 0.5rem 0.8rem; border-radius: 12px; background: color-mix(in srgb, var(--sun) 20%, var(--surface)); }
     .bad { color: var(--rose); }
   `,
 })

@@ -3,11 +3,11 @@ import { RouterLink } from '@angular/router';
 import { Api, Resume, SkillGap, errorText } from '../api';
 import { Sync, Toasts, ago } from '../core';
 import { JobsStore } from '../store';
-import { Chips } from '../ui';
+import { Chips, Icon } from '../ui';
 
 @Component({
   selector: 'app-resume',
-  imports: [Chips, RouterLink],
+  imports: [Chips, Icon, RouterLink],
   template: `
     <div class="page-head">
       <div>
@@ -18,15 +18,15 @@ import { Chips } from '../ui';
 
     @if (loading()) {
       <div class="stack">
-        <div class="skeleton" style="height: 9rem; border-radius: 16px"></div>
-        <div class="skeleton" style="height: 14rem; border-radius: 16px"></div>
+        <div class="skeleton" style="height: 9rem"></div>
+        <div class="skeleton" style="height: 14rem"></div>
       </div>
     } @else {
       <div class="stack">
         <label class="drop card" [class.over]="over()" [class.busy]="uploading()"
                (dragover)="$event.preventDefault(); over.set(true)" (dragleave)="over.set(false)" (drop)="dropped($event)">
           <input type="file" accept=".pdf,.docx,.txt" (change)="picked($event)" [disabled]="uploading()" />
-          <span class="emoji" aria-hidden="true">{{ uploading() ? '⏳' : resume()?.uploaded ? '📄' : '📤' }}</span>
+          <app-icon class="mark" [name]="uploading() ? 'clock' : resume()?.uploaded ? 'file' : 'upload'" />
           @if (uploading()) {
             <strong>Reading your resume…</strong>
           } @else if (resume()?.uploaded) {
@@ -145,13 +145,13 @@ import { Chips } from '../ui';
     }
   `,
   styles: `
-    .drop { display: grid; justify-items: center; gap: 0.3rem; text-align: center; padding: 2.2rem 1.5rem; border: 2px dashed color-mix(in srgb, var(--primary) 40%, var(--line)); cursor: pointer; position: relative; transition: border-color 160ms, transform 160ms var(--ease), background 160ms; }
-    .drop:hover, .drop.over { border-color: var(--primary); transform: translateY(-2px); background: color-mix(in srgb, var(--primary) 6%, var(--surface)); }
+    .drop { display: grid; justify-items: center; gap: 0.3rem; text-align: center; padding: 2.4rem 1.5rem; border: 1px dashed var(--muted); background: var(--surface-2); cursor: pointer; position: relative; transition: border-color 150ms, background 150ms; }
+    .drop:hover, .drop.over { border-color: var(--primary); background: var(--surface-3); }
     .drop.busy { cursor: progress; }
     .drop input { position: absolute; inset: 0; opacity: 0; cursor: inherit; }
-    .drop .emoji { font-size: 2.6rem; line-height: 1.1; }
+    .drop .mark { font-size: 2rem; margin-bottom: 0.4rem; }
     .drop strong { font-size: 1.05rem; }
-    .bad { color: var(--rose); font-weight: 600; }
+    .bad { color: var(--rose); font-weight: 500; }
     .two { display: grid; grid-template-columns: 1fr 12rem 16rem; gap: 1rem; align-items: end; }
     h2 { display: flex; align-items: center; gap: 0.5rem; }
     .hint { font-size: 0.86rem; margin: 0.1rem 0 0.6rem; }
@@ -159,10 +159,10 @@ import { Chips } from '../ui';
     .grow { flex: 1; }
     .gap { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
     .gap li { display: grid; grid-template-columns: 11rem 1fr 4rem; align-items: center; gap: 0.6rem; }
-    .gap .bar { height: 0.5rem; border-radius: 0.5rem; background: color-mix(in srgb, var(--rose) 55%, transparent); }
+    .gap .bar { height: 4px; background: var(--primary); }
     .gap .mono { text-align: right; font-size: 0.85rem; }
     .versions { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
-    .versions li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.8rem; padding: 0.55rem 0.75rem; border-radius: 12px; background: var(--surface-2); }
+    .versions li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.8rem; padding: 0.55rem 0.75rem; background: var(--surface-2); border: 1px solid var(--line); }
     .versions .muted { flex: 1; font-size: 0.86rem; }
     label.btn { cursor: pointer; }
     label.btn.disabled { opacity: 0.6; cursor: progress; }

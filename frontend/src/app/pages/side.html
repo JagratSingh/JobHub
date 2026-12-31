@@ -1,9 +1,9 @@
 @if (failed()) {
-  <app-empty emoji="🔌" heading="JobHub is not answering" text="Check that Docker Desktop is running, then try again.">
+  <app-empty icon="plug" heading="JobHub is not answering" text="Check that Docker Desktop is running, then try again.">
     <button class="btn primary" type="button" (click)="load()">Try again</button>
   </app-empty>
 } @else if (!data()) {
-  <div class="skeleton" style="height: 24rem; border-radius: 16px"></div>
+  <div class="skeleton" style="height: 24rem"></div>
 } @else {
   @let d = data()!;
   <header class="top">
@@ -31,7 +31,7 @@
     }
   </div>
   @if (!shown().length) {
-    <app-empty emoji="🌱" heading="No side work right now" text="Contract and part-time roles are rare. Each sync looks for new ones.">
+    <app-empty icon="briefcase" heading="No side work right now" text="Contract and part-time roles are rare. Each sync looks for new ones.">
       <a class="btn" routerLink="/jobs">All jobs</a>
     </app-empty>
   } @else {

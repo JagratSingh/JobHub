@@ -1,46 +1,51 @@
-// Soft, slow gradient blobs behind everything so the page never feels flat.
-.blobs {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
+// Black strip on top: when jobs were last fetched and how many there are.
+.strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  min-height: 2rem;
+  padding: 0.3rem var(--edge);
+  font: 400 0.69rem/1.5 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #fff;
+  background: var(--strip);
 
-  i {
-    position: absolute;
-    width: 46vmax;
-    height: 46vmax;
-    border-radius: 50%;
-    filter: blur(90px);
-    opacity: var(--blob-opacity);
-    animation: drift 38s ease-in-out infinite alternate;
+  .live {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    &::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    &.on::before {
+      animation: blink 1s ease-in-out infinite alternate;
+    }
   }
 
-  i:nth-child(1) {
-    background: var(--primary);
-    top: -18vmax;
-    left: -12vmax;
-  }
+  .facts {
+    display: flex;
+    gap: 2.2rem;
+    color: #a8a8a8;
 
-  i:nth-child(2) {
-    background: var(--accent);
-    top: 8vmax;
-    right: -20vmax;
-    animation-duration: 46s;
-    animation-direction: alternate-reverse;
-  }
-
-  i:nth-child(3) {
-    background: var(--mint);
-    bottom: -24vmax;
-    left: 22vmax;
-    animation-duration: 54s;
+    b {
+      margin-right: 0.4rem;
+      color: #fff;
+    }
   }
 }
 
-@keyframes drift {
+@keyframes blink {
   to {
-    transform: translate(7vmax, 5vmax) scale(1.12);
+    opacity: 0.25;
   }
 }
 
@@ -50,75 +55,84 @@
   z-index: 40;
   display: flex;
   align-items: center;
-  gap: 0.75rem 1.25rem;
-  padding: 0.6rem 1.5rem;
-  background: color-mix(in srgb, var(--bg) 78%, transparent);
-  backdrop-filter: blur(14px) saturate(1.4);
-  border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  gap: 0.75rem;
+  min-height: 4rem;
+  padding: 0.6rem var(--edge);
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
-  font-weight: 800;
-  font-size: 1.2rem;
-  letter-spacing: -0.02em;
+  gap: 0.5rem;
+  margin-right: 1.6rem;
+  font-weight: 400;
+  font-size: 1.35rem;
+  letter-spacing: -0.03em;
   color: var(--text);
   text-decoration: none;
+
+  app-icon {
+    font-size: 1.7rem;
+  }
 }
 
 nav {
   display: flex;
-  gap: 0.2rem;
+  gap: 1.55rem;
   flex: 1;
   overflow-x: auto;
   scrollbar-width: none;
 
   a {
-    padding: 0.42rem 0.95rem;
-    border-radius: 999px;
-    color: var(--muted);
+    padding: 0.3rem 0;
+    font-size: 0.88rem;
+    color: var(--text-2);
     text-decoration: none;
-    font-weight: 600;
     white-space: nowrap;
-    transition: background 160ms, color 160ms;
+    border-bottom: 1px solid transparent;
+    transition: color 150ms, border-color 150ms;
 
     &:hover {
       color: var(--text);
-      background: color-mix(in srgb, var(--primary) 9%, transparent);
+      border-bottom-color: var(--line-2);
     }
 
     &.active {
-      color: var(--on-primary);
-      background: var(--primary);
-      box-shadow: 0 4px 14px color-mix(in srgb, var(--primary) 35%, transparent);
+      color: var(--text);
+      border-bottom-color: var(--text);
+    }
+
+    &:focus-visible {
+      outline-offset: -2px;
     }
   }
 }
 
-// Sync: a gradient pill with a moving shimmer and live text while it runs.
+// Sync: a black button that fills up and shows live text while it runs.
 .sync {
   position: relative;
   overflow: hidden;
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.7rem;
   flex: none;
   max-width: 26rem;
-  font: 700 0.92rem var(--font);
-  color: #fff;
-  border: 0;
-  border-radius: 999px;
-  padding: 0.55rem 1.3rem;
+  font: 500 0.75rem/1.35 var(--font);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--on-primary);
+  background: var(--primary);
+  border: 1px solid var(--primary);
+  padding: 0.66rem 1.2rem;
   cursor: pointer;
-  background: linear-gradient(120deg, var(--accent), color-mix(in srgb, var(--accent) 45%, var(--primary)));
-  box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 40%, transparent);
-  transition: transform 160ms var(--ease), box-shadow 160ms;
+  transition: background 150ms, color 150ms;
 
-  &:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 10px 24px color-mix(in srgb, var(--accent) 48%, transparent);
+  &:hover:not(.running) {
+    color: var(--text);
+    background: var(--surface);
   }
 
   .label {
@@ -131,48 +145,50 @@ nav {
 
   .stop {
     position: relative;
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    background: rgb(255 255 255 / 0.25);
-    border-radius: 999px;
-    padding: 0.1rem 0.5rem;
+    font: 400 0.69rem/1.3 var(--mono);
+    border: 1px solid currentColor;
+    padding: 0.05rem 0.4rem;
   }
 
-  &.running {
-    background: linear-gradient(120deg, var(--primary), var(--accent));
-
-    &::before {
-      // overall progress
-      content: '';
-      position: absolute;
-      inset: 0;
-      width: calc(var(--p, 0) * 100%);
-      background: rgb(255 255 255 / 0.16);
-      transition: width 600ms ease;
-    }
-
-    &::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.38) 50%, transparent 70%);
-      background-size: 200% 100%;
-      animation: shimmer 1.4s linear infinite;
-    }
+  &.running::before {
+    // overall progress
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: calc(var(--p, 0) * 100%);
+    background: color-mix(in srgb, currentColor 26%, transparent);
+    transition: width 600ms ease;
   }
 }
 
 main {
-  max-width: 82rem;
+  max-width: 79rem;
   margin: 0 auto;
-  padding: 1.75rem 1.5rem 5rem;
+  padding: 2.6rem 1.5rem 5rem;
+}
+
+@media (max-width: 1080px) {
+  .strip .facts {
+    display: none;
+  }
+
+  .brand {
+    margin-right: 0.6rem;
+  }
+
+  nav {
+    gap: 1.2rem;
+  }
 }
 
 @media (max-width: 760px) {
+  .strip,
+  .bar {
+    padding-inline: 0.9rem;
+  }
+
   .bar {
     flex-wrap: wrap;
-    padding: 0.6rem 0.9rem;
   }
 
   nav {
@@ -189,10 +205,6 @@ main {
   }
 
   main {
-    padding: 1.25rem 0.9rem 4rem;
+    padding: 1.6rem 0.9rem 4rem;
   }
-}
-
-.quick {
-  margin-left: -0.3rem;
 }

@@ -7,8 +7,8 @@
 
 @if (!draft() && !error()) {
   <div class="stack">
-    <div class="skeleton" style="height: 10rem; border-radius: 16px"></div>
-    <div class="skeleton" style="height: 16rem; border-radius: 16px"></div>
+    <div class="skeleton" style="height: 10rem"></div>
+    <div class="skeleton" style="height: 16rem"></div>
   </div>
 }
 @if (error() && !draft()) {
@@ -49,7 +49,7 @@
         <section class="card stack">
           <div>
             <h2>Companies I consider top payers</h2>
-            <p class="muted hint">Their jobs get a 💎 chip and their own filter. This list is a starting point from general market knowledge, not pay data: edit it freely. A quick sync always checks these companies' boards.</p>
+            <p class="muted hint">Their jobs get a <app-icon name="gem" /> Top payer chip and their own filter. This list is a starting point from general market knowledge, not pay data: edit it freely. A quick sync always checks these companies' boards.</p>
           </div>
           <app-chips [items]="s.top_payers" (itemsChange)="set('top_payers', $event)" tone="mint" placeholder="Add a company" />
         </section>

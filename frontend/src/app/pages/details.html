@@ -47,7 +47,7 @@
     <div><button class="btn primary" type="button" (click)="load()">Try again</button></div>
   </div>
 } @else if (!data()) {
-  <div class="skeleton" style="height: 24rem; border-radius: 16px"></div>
+  <div class="skeleton" style="height: 24rem"></div>
 } @else {
   <app-tabs [tabs]="tabs()" [active]="tab()" (activeChange)="showTab($event)" label="My details" />
 
@@ -185,7 +185,7 @@
             <p class="muted small">Exactly what was filled in, for whom, and how it ended.</p>
           </div>
           @if (!log().length) {
-            <p class="none muted">No one-click applications yet. Look for ⚡ on a job.</p>
+            <p class="none muted">No one-click applications yet. Look for <app-icon name="bolt" /> One-click apply on a job.</p>
           } @else {
             <ul class="log">
               @for (a of log(); track a.id) {

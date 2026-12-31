@@ -1,53 +1,56 @@
-// JobHub look and feel. Every colour in the app comes from these tokens.
+// JobHub look and feel: black ink on white paper, hairline borders, square corners, Geist for text and
+// Geist Mono for labels and numbers. Every colour in the app comes from these tokens. The five tones
+// (mint, sun, rose, sky, accent) only mark a state; they never fill a surface.
 
 @mixin light {
   color-scheme: light;
-  --bg: #fff8f1;
+  --bg: #ffffff;
   --surface: #ffffff;
-  --surface-2: #fbf3ea;
-  --primary: #6c5ce7;
-  --accent: #ff7a59;
-  --mint: #2ec4a6;
-  --sun: #ffc94d;
-  --rose: #f25f7a;
-  --sky: #4da8f0;
-  --text: #2b2340;
-  --muted: #7a7190;
-  --line: #efe4d8;
+  --surface-2: #fafafa;
+  --surface-3: #f4f4f4;
+  --primary: #0a0a0a;
   --on-primary: #ffffff;
-  --shadow-rgb: 108 92 231;
-  --chip-ink: 0.46; // lightness of tinted text
-  --blob-opacity: 0.34;
+  --text: #0a0a0a;
+  --text-2: #3d3d3d;
+  --muted: #6b6b6b;
+  --line: #e6e6e6;
+  --line-2: #d4d4d4;
+  --strip: #0a0a0a;
+  --accent: #c2410c;
+  --mint: #0a7d55;
+  --sun: #b7791f;
+  --rose: #b91c1c;
+  --sky: #1d5fbf;
 }
 
 @mixin dark {
   color-scheme: dark;
-  --bg: #16131f;
-  --surface: #221d30;
-  --surface-2: #2a243b;
-  --primary: #8b7cf6;
-  --accent: #ff8f73;
-  --mint: #3ddbb9;
-  --sun: #ffd36e;
-  --rose: #f5788f;
-  --sky: #6bb8f5;
-  --text: #f2eefa;
-  --muted: #a59dba;
-  --line: #342d47;
-  --on-primary: #16131f;
-  --shadow-rgb: 0 0 0;
-  --chip-ink: 0.82;
-  --blob-opacity: 0.22;
+  --bg: #0a0a0a;
+  --surface: #0a0a0a;
+  --surface-2: #141414;
+  --surface-3: #1c1c1c;
+  --primary: #f5f5f5;
+  --on-primary: #0a0a0a;
+  --text: #f5f5f5;
+  --text-2: #cfcfcf;
+  --muted: #a0a0a0;
+  --line: #2a2a2a;
+  --line-2: #3d3d3d;
+  --strip: #1c1c1c;
+  --accent: #fb8a4c;
+  --mint: #3ecf8e;
+  --sun: #f0b84a;
+  --rose: #f87171;
+  --sky: #7ab7ff;
 }
 
 :root {
   @include light;
-  --radius: 16px;
-  --shadow: 0 8px 24px rgb(var(--shadow-rgb) / 0.12);
-  --shadow-lift: 0 14px 34px rgb(var(--shadow-rgb) / 0.22);
-  --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  --font: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'Geist Mono', ui-monospace, Consolas, monospace;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  // Page edge: content is 76rem wide at most. The header and the strip share it.
+  --edge: max(1.5rem, calc((100% - 76rem) / 2));
 }
 
 @media (prefers-color-scheme: dark) {
@@ -81,20 +84,37 @@ p {
 }
 
 h1 {
-  font-size: 1.7rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
+  font-size: clamp(2.1rem, 1.5rem + 2vw, 3.25rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
 }
 
 h2 {
-  font-size: 1.05rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+strong,
+b {
+  font-weight: 600;
 }
 
 a {
-  color: var(--primary);
+  color: var(--text);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: var(--muted);
+
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+::selection {
+  background: var(--primary);
+  color: var(--on-primary);
 }
 
 .muted {
@@ -106,13 +126,20 @@ a {
   font-variant-numeric: tabular-nums;
 }
 
+// Small mono label above a block of facts.
+.micro {
+  font: 400 0.69rem/1.5 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
 // ---------- surfaces ----------
 
 .card {
   background: var(--surface);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: 1.25rem 1.4rem;
+  border: 1px solid var(--line);
+  padding: 1.25rem 1.3rem;
 }
 
 .page-head {
@@ -120,16 +147,18 @@ a {
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 0.75rem 1.5rem;
-  margin-bottom: 1.25rem;
+  gap: 1rem 1.5rem;
+  margin-bottom: 1.75rem;
 
   p {
-    margin-top: 0.2rem;
+    margin-top: 0.7rem;
+    max-width: 46rem;
   }
 }
 
 .stack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
 }
 
@@ -146,71 +175,80 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.4rem;
-  font: 600 0.92rem var(--font);
+  gap: 0.5rem;
+  font: 500 0.75rem/1.35 var(--font);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   color: var(--text);
   background: var(--surface);
-  border: 1.5px solid var(--line);
-  border-radius: 999px;
-  padding: 0.5rem 1.05rem;
+  border: 1px solid var(--line-2);
+  padding: 0.66rem 1.05rem;
   cursor: pointer;
   text-decoration: none;
   white-space: nowrap;
-  transition: transform 160ms var(--ease), box-shadow 160ms var(--ease), background 160ms, border-color 160ms;
+  transition: background 150ms, color 150ms, border-color 150ms;
 
   &:hover:not(:disabled) {
-    transform: translateY(-1px);
     border-color: var(--primary);
-    box-shadow: 0 6px 16px rgb(var(--shadow-rgb) / 0.14);
   }
 
   &:active:not(:disabled) {
-    transform: translateY(0) scale(0.98);
+    background: var(--surface-3);
   }
 
   &:disabled {
-    opacity: 0.5;
+    opacity: 0.45;
     cursor: not-allowed;
   }
 
-  &.primary {
+  &.primary,
+  &.accent {
     background: var(--primary);
     border-color: var(--primary);
     color: var(--on-primary);
-    box-shadow: 0 6px 18px color-mix(in srgb, var(--primary) 35%, transparent);
+
+    &:hover:not(:disabled) {
+      background: var(--surface);
+      color: var(--text);
+    }
   }
 
-  &.accent {
-    background: linear-gradient(120deg, var(--accent), color-mix(in srgb, var(--accent) 55%, var(--primary)));
-    border-color: transparent;
-    color: #fff;
-    box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 38%, transparent);
-  }
-
+  // Quiet actions read as text, so a row has one clear first choice.
   &.ghost {
+    font-weight: 400;
+    font-size: 0.88rem;
+    letter-spacing: 0;
+    text-transform: none;
     background: transparent;
     border-color: transparent;
     color: var(--muted);
+    padding-inline: 0.7rem;
 
     &:hover:not(:disabled) {
       color: var(--text);
-      background: var(--surface-2);
-      box-shadow: none;
+      background: var(--surface-3);
+      border-color: transparent;
     }
   }
 
   &.danger:hover:not(:disabled) {
-    border-color: var(--rose);
     color: var(--rose);
   }
 
   &.small {
-    padding: 0.3rem 0.75rem;
-    font-size: 0.82rem;
+    padding: 0.42rem 0.75rem;
+    font-size: 0.69rem;
+    letter-spacing: 0.08em;
+
+    &.ghost {
+      font-size: 0.82rem;
+      letter-spacing: 0;
+      padding: 0.32rem 0.6rem;
+    }
   }
 
   &.icon {
-    padding: 0.45rem;
+    padding: 0;
     width: 2.3rem;
     height: 2.3rem;
     font-size: 1.05rem;
@@ -225,30 +263,33 @@ textarea.input {
   font: inherit;
   color: var(--text);
   background: var(--surface);
-  border: 1.5px solid var(--line);
-  border-radius: 999px;
-  padding: 0.48rem 0.95rem;
+  border: 1px solid var(--line-2);
+  border-radius: 0;
+  padding: 0.5rem 0.8rem;
   min-width: 0;
-  transition: border-color 160ms, box-shadow 160ms;
+  transition: border-color 150ms;
 
   &::placeholder {
     color: var(--muted);
-    opacity: 0.8;
+    opacity: 1;
+  }
+
+  &:hover:not(:disabled) {
+    border-color: var(--muted);
   }
 
   &:focus {
-    outline: none;
+    outline: 1px solid var(--primary);
+    outline-offset: 0;
     border-color: var(--primary);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 18%, transparent);
   }
 }
 
 textarea.input {
-  border-radius: 14px;
   resize: vertical;
   min-height: 5rem;
   width: 100%;
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 select.input {
@@ -264,10 +305,10 @@ select.input {
 
 .field {
   display: grid;
-  gap: 0.3rem;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--muted);
+  gap: 0.35rem;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--text-2);
 
   .input {
     font-weight: 400;
@@ -278,65 +319,76 @@ select.input {
 .check {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.6rem;
   cursor: pointer;
   user-select: none;
 
-  input {
+  input[type='checkbox'] {
     appearance: none;
     flex: none;
-    width: 2.3rem;
-    height: 1.3rem;
+    display: grid;
+    place-items: center;
+    width: 1.1rem;
+    height: 1.1rem;
     margin: 0;
-    border-radius: 999px;
-    background: var(--line);
-    position: relative;
+    border: 1px solid var(--muted);
+    border-radius: 0;
+    background: var(--surface);
     cursor: pointer;
-    transition: background 180ms;
+    transition: background 120ms, border-color 120ms;
 
     &::after {
       content: '';
-      position: absolute;
-      top: 2px;
-      left: 2px;
-      width: calc(1.3rem - 4px);
-      height: calc(1.3rem - 4px);
-      border-radius: 50%;
-      background: #fff;
-      box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
-      transition: transform 180ms var(--ease);
+      width: 0.36rem;
+      height: 0.62rem;
+      margin-top: -0.15rem;
+      border: solid var(--on-primary);
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+      opacity: 0;
+    }
+
+    &:hover {
+      border-color: var(--primary);
     }
 
     &:checked {
       background: var(--primary);
+      border-color: var(--primary);
     }
 
     &:checked::after {
-      transform: translateX(1rem);
+      opacity: 1;
     }
   }
 }
 
 :focus-visible {
-  outline: 2.5px solid var(--primary);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
 
 // ---------- chips and badges ----------
 
+// A tag: mono capitals in a grey box. A tone adds a small square in its colour.
 .chip {
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
-  padding: 0.18rem 0.7rem;
-  border-radius: 999px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  background: color-mix(in srgb, var(--tint, var(--primary)) 15%, var(--surface));
-  color: color-mix(in srgb, var(--tint, var(--primary)) 72%, var(--text));
-  // The tint's hue at a lightness that reads on this theme: black or navy brands vanish in the dark, yellow in the light.
-  color: oklch(from var(--tint, var(--primary)) var(--chip-ink) min(c, 0.15) h);
+  gap: 0.4rem;
+  // Dense lists set these two on their container; they reach chips inside child components too.
+  padding: var(--chip-pad, 0.2rem 0.5rem);
+  font: 400 var(--chip-size, 0.69rem) / 1.45 var(--mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  background: var(--surface-3);
+  border: 1px solid var(--line);
   white-space: nowrap;
+
+  // A long one would run off a narrow phone.
+  @media (max-width: 420px) {
+    white-space: normal;
+  }
 
   &.mint {
     --tint: var(--mint);
@@ -353,10 +405,54 @@ select.input {
   &.accent {
     --tint: var(--accent);
   }
+
+  &.mint,
+  &.rose,
+  &.sun,
+  &.sky,
+  &.accent {
+    color: var(--text);
+
+    &::before {
+      content: '';
+      flex: none;
+      width: 6px;
+      height: 6px;
+      background: var(--tint);
+    }
+
+    // An icon in the tone does the same job as the square.
+    &:has(app-icon)::before {
+      content: none;
+    }
+
+    app-icon {
+      color: var(--tint);
+      font-size: 0.8rem;
+    }
+  }
+
   &.plain {
-    background: var(--surface-2);
     color: var(--muted);
   }
+}
+
+button.chip {
+  cursor: pointer;
+  transition: border-color 150ms, color 150ms;
+
+  &:hover {
+    color: var(--text);
+    border-color: var(--primary);
+  }
+}
+
+// A line that needs reading before going on.
+.warn {
+  padding: 0.6rem 0.85rem;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--sun);
 }
 
 // ---------- motion ----------
@@ -364,7 +460,7 @@ select.input {
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(6px);
   }
 }
 
@@ -375,24 +471,21 @@ select.input {
 }
 
 @keyframes pop {
-  0% {
-    transform: scale(0.94);
+  from {
+    transform: translateY(8px);
     opacity: 0;
-  }
-  70% {
-    transform: scale(1.02);
   }
 }
 
 .rise {
-  animation: rise 260ms var(--ease) both;
-  animation-delay: calc(min(var(--i, 0), 12) * 28ms);
+  animation: rise 220ms var(--ease) both;
+  animation-delay: calc(min(var(--i, 0), 12) * 20ms);
 }
 
 .skeleton {
-  border-radius: 12px;
-  background: linear-gradient(90deg, var(--surface-2) 25%, color-mix(in srgb, var(--primary) 10%, var(--surface-2)) 37%, var(--surface-2) 63%);
+  background: linear-gradient(90deg, var(--surface-2) 25%, var(--surface-3) 37%, var(--surface-2) 63%);
   background-size: 200% 100%;
+  border: 1px solid var(--line);
   animation: shimmer 1.3s linear infinite;
   min-height: 1rem;
 }
@@ -406,9 +499,8 @@ select.input {
   display: grid;
   place-items: center;
   padding: 1rem;
-  background: color-mix(in srgb, var(--bg) 55%, transparent);
-  backdrop-filter: blur(6px);
-  animation: rise 160ms ease both;
+  background: rgb(10 10 10 / 0.55);
+  animation: rise 140ms ease both;
 }
 
 .dialog {
@@ -416,28 +508,39 @@ select.input {
   max-height: calc(100vh - 2rem);
   overflow: auto;
   background: var(--surface);
-  border-radius: 20px;
-  box-shadow: var(--shadow-lift);
+  border: 1px solid var(--primary);
   padding: 1.5rem 1.6rem;
   display: grid;
   gap: 1rem;
-  animation: pop 240ms var(--ease) both;
+  animation: pop 200ms var(--ease) both;
+
+  &:focus-visible {
+    outline: none;
+  }
 }
 
 .empty {
   text-align: center;
-  padding: 3rem 1.5rem;
+  padding: 3.5rem 1.5rem;
   display: grid;
-  gap: 0.6rem;
+  gap: 0.7rem;
   justify-items: center;
 
-  .emoji {
-    font-size: 3.2rem;
-    line-height: 1;
+  .mark {
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    margin-bottom: 0.4rem;
+    border: 1px solid var(--line);
+    background: var(--surface-3);
+    font-size: 1.35rem;
   }
 
   h2 {
-    font-size: 1.2rem;
+    font-size: 1.3rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
   }
 
   p {
@@ -465,7 +568,7 @@ select.input {
 // ---------- print (prep sheet) ----------
 
 @media print {
-  .blobs,
+  .strip,
   header.bar,
   .no-print {
     display: none !important;
@@ -477,6 +580,6 @@ select.input {
   }
 
   .card {
-    box-shadow: none;
+    border: 0;
   }
 }

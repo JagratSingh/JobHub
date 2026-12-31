@@ -4,12 +4,16 @@
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 0.6rem 1.2rem;
+  gap: 0.8rem 1.2rem;
+}
+
+.top p {
+  margin-top: 0.7rem;
 }
 
 .head {
   align-items: center;
-  margin: 1.5rem 0 0.8rem;
+  margin: 2.2rem 0 0.9rem;
 }
 
 .hours {
@@ -27,7 +31,8 @@
 .paste {
   display: grid;
   gap: 0.7rem;
-  margin-top: 1.2rem;
+  margin-top: 1.75rem;
+  background: var(--surface-2);
 }
 
 .jobs {
@@ -35,29 +40,31 @@
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 0.8rem;
+  padding-bottom: 1px;
 
   li {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto auto;
     align-items: start;
     gap: 0.7rem 1rem;
-    padding: 1rem 1.1rem;
+    margin-bottom: -1px;
+    padding: 1.15rem 1.2rem;
   }
 
   .text {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.3rem;
     min-width: 0;
   }
 
   .title {
-    font-weight: 700;
+    font-weight: 600;
     color: var(--text);
     text-decoration: none;
 
     &:hover {
-      color: var(--primary);
+      text-decoration: underline;
     }
   }
 
@@ -67,7 +74,7 @@
     text-align: right;
 
     strong {
-      font-size: 1.05rem;
+      font: 500 1rem/1.5 var(--mono);
     }
   }
 
@@ -77,11 +84,6 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 0.4rem;
-  }
-
-  .chip {
-    font-size: 0.74rem;
-    padding: 0.1rem 0.6rem;
   }
 }
 
@@ -93,13 +95,6 @@
 
 .bad {
   color: var(--rose);
-}
-
-.warn {
-  font-size: 0.86rem;
-  padding: 0.5rem 0.8rem;
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--sun) 20%, var(--surface));
 }
 
 .end {
@@ -132,7 +127,7 @@
 
   summary {
     cursor: pointer;
-    font-weight: 700;
+    font-weight: 600;
   }
 
   p {

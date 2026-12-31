@@ -1,7 +1,17 @@
-<div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="strip">
+  <span class="live" [class.on]="sync.running()">{{ sync.running() ? 'Syncing now' : synced() ? 'Last sync ' + synced() : 'No sync yet' }}</span>
+  @if (stats(); as s) {
+    <span class="facts">
+      <span><b>{{ s.total.toLocaleString() }}</b> jobs stored</span>
+      <span><b>{{ s.visible.toLocaleString() }}</b> fit you</span>
+      <span><b>{{ s.companies.toLocaleString() }}</b> companies on the list</span>
+    </span>
+  }
+  <span class="date">{{ today() }}</span>
+</div>
 
 <header class="bar">
-  <a class="brand" routerLink="/today"><span aria-hidden="true">🎯</span> JobHub</a>
+  <a class="brand" routerLink="/today"><app-icon name="target" /><span>Job<b>Hub</b></span></a>
   <nav aria-label="Main">
     @for (item of nav; track item.path) {
       <a [routerLink]="item.path" routerLinkActive="active">{{ item.label }}</a>
@@ -22,16 +32,16 @@
     }
   </button>
   @if (!sync.running()) {
-    <button class="btn ghost small quick" type="button" (click)="sync.start('quick')" title="Job boards, feeds, LinkedIn and friends, plus seed, top-payer and my own companies. Minutes, not an hour.">Quick</button>
+    <button class="btn quick" type="button" (click)="sync.start('quick')" title="Job boards, feeds, LinkedIn and friends, plus seed, top-payer and my own companies. Minutes, not an hour.">Quick</button>
   }
   <button
-    class="btn ghost icon"
+    class="btn icon"
     type="button"
     (click)="theme.toggle()"
     [attr.aria-label]="theme.mode() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'"
     [title]="theme.mode() === 'dark' ? 'Light theme' : 'Dark theme'"
   >
-    {{ theme.mode() === 'dark' ? '☀️' : '🌙' }}
+    <app-icon [name]="theme.mode() === 'dark' ? 'sun' : 'moon'" />
   </button>
 </header>
 

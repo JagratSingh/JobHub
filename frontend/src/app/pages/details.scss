@@ -1,4 +1,4 @@
-.small {
+.small:not(.btn) {
   font-size: 0.86rem;
 }
 
@@ -8,7 +8,7 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
   gap: 0.9rem 1.2rem;
   margin-top: 0.9rem;
 }
@@ -25,15 +25,13 @@
 }
 
 .meter {
-  height: 10px;
-  border-radius: 999px;
-  background: var(--surface-2);
+  height: 4px;
+  background: var(--line);
   overflow: hidden;
 
   span {
     display: block;
     height: 100%;
-    border-radius: 999px;
     background: var(--primary);
     transition: width 400ms var(--ease);
   }
@@ -46,18 +44,6 @@
   gap: 0.4rem;
 }
 
-button.chip {
-  font: 600 0.8rem var(--font);
-  border: 0;
-  cursor: pointer;
-  transition: transform 140ms var(--ease);
-
-  &:hover {
-    transform: translateY(-1px);
-    color: var(--text);
-  }
-}
-
 // ---------- one box ----------
 
 .box {
@@ -66,9 +52,9 @@ button.chip {
   gap: 0.3rem;
 
   label {
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--muted);
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--text-2);
   }
 
   .input {
@@ -87,30 +73,33 @@ button.chip {
   }
 
   .fix {
-    color: color-mix(in srgb, var(--rose) 80%, var(--text));
-    font-weight: 600;
+    color: var(--rose);
+    font-weight: 500;
   }
 
   .tip {
-    color: color-mix(in srgb, var(--sun) 45%, var(--text));
+    color: color-mix(in srgb, var(--sun) 70%, var(--text));
   }
 
   .ok {
-    color: color-mix(in srgb, var(--mint) 60%, var(--text));
+    color: var(--mint);
   }
 }
 
 .offer {
-  font: 600 0.8rem var(--font);
-  color: var(--primary);
+  font: 500 0.8rem var(--font);
+  color: var(--text);
   text-align: left;
   background: none;
   border: 0;
   padding: 0;
   cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--line-2);
+  text-underline-offset: 0.2em;
 
   &:hover {
-    text-decoration: underline;
+    text-decoration-color: currentColor;
   }
 }
 
@@ -140,18 +129,20 @@ button.chip {
 
 .seg {
   display: inline-flex;
-  padding: 3px;
-  border-radius: 999px;
-  background: var(--surface-2);
+  border: 1px solid var(--line-2);
 
   label {
-    padding: 0.28rem 0.95rem;
-    border-radius: 999px;
-    font-size: 0.86rem;
-    font-weight: 600;
+    padding: 0.4rem 0.85rem;
+    font: 400 0.72rem/1.4 var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     color: var(--muted);
     cursor: pointer;
     transition: background 160ms, color 160ms;
+  }
+
+  label + label {
+    border-left: 1px solid var(--line-2);
   }
 
   label.on {
@@ -160,7 +151,7 @@ button.chip {
   }
 
   label:has(:focus-visible) {
-    outline: 2.5px solid var(--primary);
+    outline: 2px solid var(--primary);
     outline-offset: 2px;
   }
 
@@ -194,10 +185,8 @@ button.chip {
   align-items: center;
   gap: 0.6rem 1rem;
   padding: 0.7rem 1rem;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--surface) 90%, transparent);
-  backdrop-filter: blur(10px);
-  box-shadow: var(--shadow-lift);
+  background: var(--surface);
+  border: 1px solid var(--primary);
   animation: rise 220ms var(--ease) both;
 }
 
@@ -206,9 +195,9 @@ button.chip {
 .starters {
   display: grid;
   gap: 0.5rem;
-  padding: 0.85rem 1rem;
-  border-radius: 14px;
+  padding: 0.9rem 1rem;
   background: var(--surface-2);
+  border: 1px solid var(--line);
 
   .row {
     gap: 0.4rem;
@@ -217,6 +206,9 @@ button.chip {
   .chip {
     white-space: normal;
     text-align: left;
+    font: 400 0.82rem/1.4 var(--font);
+    letter-spacing: 0;
+    text-transform: none;
   }
 }
 
@@ -236,7 +228,7 @@ button.chip {
   padding: 1rem;
   text-align: center;
   background: var(--surface-2);
-  border-radius: 14px;
+  border: 1px solid var(--line);
 }
 
 // ---------- log ----------
@@ -283,12 +275,11 @@ td {
 th {
   width: 45%;
   color: var(--muted);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 img {
   width: 100%;
-  border-radius: 12px;
   border: 1px solid var(--line);
   background: #fff;
 }

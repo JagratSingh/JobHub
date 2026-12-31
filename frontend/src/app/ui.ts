@@ -1,7 +1,7 @@
 import { Component, ElementRef, OnDestroy, computed, effect, inject, input, model, output, signal } from '@angular/core';
-import { SOURCE_TINTS, Toasts } from './core';
+import { Toasts } from './core';
 
-/** Match score as a circular progress ring: mint 75+, sun 50 to 74, coral below 50. */
+/** Match score as a circular progress ring: mint 75+, sun 50 to 74, orange below 50. */
 @Component({
   selector: 'app-score',
   template: `
@@ -13,10 +13,10 @@ import { SOURCE_TINTS, Toasts } from './core';
   `,
   styles: `
     :host { display: inline-flex; flex: none; }
-    circle { fill: none; stroke-width: 4; }
-    .track { stroke: var(--surface-2); }
-    .value { stroke-linecap: round; transform: rotate(-90deg); transform-origin: 20px 20px; transition: stroke-dasharray 280ms var(--ease); }
-    text { font: 700 12px var(--mono); fill: var(--text); }
+    circle { fill: none; stroke-width: 2.5; }
+    .track { stroke: var(--line); }
+    .value { transform: rotate(-90deg); transform-origin: 20px 20px; transition: stroke-dasharray 280ms var(--ease); }
+    text { font: 500 11.5px var(--mono); fill: var(--text); }
   `,
 })
 export class ScoreRing {
@@ -30,13 +30,49 @@ export class ScoreRing {
   });
 }
 
-/** Coloured circle with the company's initials. Colour comes from a hash of the name. */
+const ICONS = {
+  target: 'M18 12a6 6 0 1 1-12 0 6 6 0 0 1 12 0M12 3v5M12 16v5M3 12h5M16 12h5',
+  sun: 'M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2',
+  moon: 'M20 14.5A8.5 8.5 0 1 1 9.5 4 7 7 0 0 0 20 14.5z',
+  gem: 'M6 4h12l4 6-10 11L2 10zM2 10h20M9 10l3 11 3-11',
+  bolt: 'M13 2L4 14h7l-1 8 9-12h-7z',
+  flame: 'M12 22a7 7 0 0 0 7-7c0-5-4-6-4-12-4 2-6 6-5 9-2 0-2-2-2-3-2 2-3 4-3 6a7 7 0 0 0 7 7z',
+  plug: 'M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4',
+  search: 'M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0M15.5 15.5L21 21',
+  inbox: 'M3 13l3-9h12l3 9v7H3zM3 13h5l2 3h4l2-3h5',
+  board: 'M3 4h5v16H3zM10 4h5v10h-5zM17 4h4v7h-4z',
+  file: 'M6 2h8l5 5v15H6zM14 2v5h5M9 13h7M9 17h7',
+  upload: 'M12 16V4M7 9l5-5 5 5M4 16v4h16v-4',
+  clock: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 7v5l3 2',
+  check: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M8 12l3 3 5-6',
+  alert: 'M12 3l10 18H2zM12 10v5M12 17.5v1',
+  briefcase: 'M3 8h18v12H3zM9 8V4h6v4M3 13h18',
+  note: 'M4 4h16v16H4zM8 9h8M8 13h8M8 17h4',
+  back: 'M20 12H4M10 6l-6 6 6 6',
+} as const;
+export type IconName = keyof typeof ICONS;
+
+/** A line icon the size of the text around it. Decoration only: the words next to it say the same. */
+@Component({
+  selector: 'app-icon',
+  template: `<svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="path()" /></svg>`,
+  styles: `
+    :host { display: inline-flex; flex: none; vertical-align: -0.12em; }
+    svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+  `,
+})
+export class Icon {
+  readonly name = input.required<IconName>();
+  protected readonly path = computed(() => ICONS[this.name()]);
+}
+
+/** Square with the company's initials. */
 @Component({
   selector: 'app-avatar',
-  template: `<span [style.background]="colour()" [style.width.px]="size()" [style.height.px]="size()" [style.font-size.px]="size() * 0.38" aria-hidden="true">{{ initials() }}</span>`,
+  template: `<span [style.width.px]="size()" [style.height.px]="size()" [style.font-size.px]="size() * 0.34" aria-hidden="true">{{ initials() }}</span>`,
   styles: `
     :host { display: inline-flex; flex: none; }
-    span { display: grid; place-items: center; border-radius: 50%; color: #fff; font-weight: 800; letter-spacing: 0.02em; text-shadow: 0 1px 2px rgb(0 0 0 / 0.18); }
+    span { display: grid; place-items: center; color: var(--text-2); background: var(--surface-3); border: 1px solid var(--line); font-weight: 600; }
   `,
 })
 export class Avatar {
@@ -46,24 +82,17 @@ export class Avatar {
     const words = this.name().replace(/[^\p{L}\p{N} ]/gu, ' ').trim().split(/\s+/).filter(Boolean);
     return ((words[0]?.[0] ?? '?') + (words[1]?.[0] ?? '')).toUpperCase();
   });
-  protected readonly colour = computed(() => {
-    let h = 0;
-    for (const ch of this.name().toLowerCase()) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-    const hue = h % 360;
-    return `linear-gradient(135deg, hsl(${hue} 72% 58%), hsl(${(hue + 40) % 360} 72% 50%))`;
-  });
 }
 
-/** Where a job came from, each source in its own soft tint. */
+/** Where a job came from. */
 @Component({
   selector: 'app-source',
-  template: `<span class="chip" [style.--tint]="tint()">{{ label() }}</span>`,
-  styles: `:host { display: inline-flex; } .chip { font-size: 0.74rem; padding: 0.1rem 0.6rem; }`,
+  template: `<span class="chip">{{ label() }}</span>`,
+  styles: `:host { display: inline-flex; }`,
 })
 export class SourceBadge {
   readonly source = input('');
   readonly label = input('');
-  protected readonly tint = computed(() => SOURCE_TINTS[this.source()] ?? '#7A7190');
 }
 
 /** A number that counts up when it changes. */
@@ -102,7 +131,7 @@ export class CountUp implements OnDestroy {
   }
 }
 
-/** Editable list of short strings: pill chips with remove buttons plus an add box. */
+/** Editable list of short strings: chips with remove buttons plus an add box. */
 @Component({
   selector: 'app-chips',
   template: `
@@ -136,10 +165,10 @@ export class CountUp implements OnDestroy {
   `,
   styles: `
     ul { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0; padding: 0; list-style: none; align-items: center; }
-    .chip { padding-right: 0.3rem; font-size: 0.86rem; animation: pop 200ms var(--ease) both; }
-    .chip button { border: 0; background: none; color: inherit; opacity: 0.55; cursor: pointer; font-size: 1.05rem; line-height: 1; padding: 0 0.3rem; border-radius: 50%; }
+    .chip { padding-right: 0.15rem; font-size: 0.78rem; letter-spacing: 0; text-transform: none; }
+    .chip button { border: 0; background: none; color: inherit; opacity: 0.55; cursor: pointer; font-size: 1.05rem; line-height: 1; padding: 0 0.35rem; }
     .chip button:hover { opacity: 1; }
-    .add input { width: 11.5rem; padding: 0.25rem 0.8rem; font-size: 0.86rem; border-style: dashed; }
+    .add input { width: 11.5rem; padding: 0.22rem 0.6rem; font-size: 0.82rem; border-style: dashed; }
   `,
 })
 export class Chips {
@@ -161,12 +190,13 @@ export class Chips {
   }
 }
 
-/** Friendly empty state: one big emoji, one line, one action. */
+/** Friendly empty state: one icon, one line, one action. */
 @Component({
   selector: 'app-empty',
+  imports: [Icon],
   template: `
     <div class="empty card">
-      <div class="emoji" aria-hidden="true">{{ emoji() }}</div>
+      <div class="mark" aria-hidden="true"><app-icon [name]="icon()" /></div>
       <h2>{{ heading() }}</h2>
       <p>{{ text() }}</p>
       <ng-content />
@@ -174,7 +204,7 @@ export class Chips {
   `,
 })
 export class Empty {
-  readonly emoji = input('✨');
+  readonly icon = input<IconName>('inbox');
   readonly heading = input('');
   readonly text = input('');
 }
@@ -193,7 +223,7 @@ export class Empty {
       </div>
     </div>
   `,
-  styles: `.head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; } h2 { font-size: 1.2rem; }`,
+  styles: `.head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; } h2 { font-size: 1.25rem; font-weight: 500; letter-spacing: -0.02em; }`,
 })
 export class Dialog {
   readonly heading = input('');
@@ -222,11 +252,14 @@ export class Dialog {
     </div>
   `,
   styles: `
-    .tabs { display: flex; gap: 0.3rem; overflow-x: auto; scrollbar-width: none; margin-bottom: 1.1rem; border-bottom: 1px solid var(--line); }
-    button { font: 600 0.94rem var(--font); color: var(--muted); background: none; border: 0; border-bottom: 3px solid transparent; padding: 0.55rem 0.9rem 0.6rem; cursor: pointer; white-space: nowrap; border-radius: 10px 10px 0 0; transition: color 160ms, border-color 160ms; }
-    button:hover { color: var(--text); background: color-mix(in srgb, var(--primary) 7%, transparent); }
-    button.on { color: var(--text); border-bottom-color: var(--primary); }
-    .n { font: 600 0.76rem var(--mono); background: var(--surface-2); color: var(--muted); border-radius: 999px; padding: 0.05rem 0.45rem; margin-left: 0.2rem; }
+    .tabs { display: flex; width: fit-content; max-width: 100%; overflow-x: auto; scrollbar-width: none; margin-bottom: 1.25rem; border: 1px solid var(--line); }
+    button { font: 400 0.75rem/1.35 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); background: none; border: 0; padding: 0.6rem 1rem; cursor: pointer; white-space: nowrap; transition: color 150ms, background 150ms; }
+    button + button { border-left: 1px solid var(--line); }
+    button:focus-visible { outline-offset: -4px; }
+    button:hover { color: var(--text); background: var(--surface-2); }
+    button.on { color: var(--on-primary); background: var(--primary); }
+    button.on:focus-visible { outline-color: var(--on-primary); }
+    .n { margin-left: 0.35rem; opacity: 0.7; }
   `,
 })
 export class Tabs {
@@ -262,9 +295,10 @@ export class Tabs {
   `,
   styles: `
     .toasts { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 80; display: grid; gap: 0.6rem; justify-items: end; max-width: min(24rem, calc(100vw - 2.5rem)); }
-    .toast { display: flex; align-items: center; background: var(--surface); border-left: 5px solid var(--mint); border-radius: 14px; box-shadow: var(--shadow-lift); animation: slide 260ms var(--ease) both; }
-    .toast button { font: 600 0.92rem var(--font); text-align: left; color: var(--text); background: none; border: 0; cursor: pointer; padding: 0.75rem 1.1rem; }
-    .toast .act { color: var(--primary); font-weight: 700; padding-left: 0.2rem; }
+    .toast { display: flex; align-items: center; color: var(--on-primary); background: var(--primary); border-left: 4px solid var(--mint); animation: slide 260ms var(--ease) both; }
+    .toast button { font: 500 0.88rem/1.45 var(--font); text-align: left; color: inherit; background: none; border: 0; cursor: pointer; padding: 0.75rem 1.1rem; }
+    .toast .act { flex: none; text-decoration: underline; text-underline-offset: 0.2em; padding-left: 0.2rem; }
+    .toast button:focus-visible { outline-color: var(--on-primary); outline-offset: -4px; }
     .toast.info { border-left-color: var(--sky); }
     .toast.bad { border-left-color: var(--rose); }
     @keyframes slide { from { opacity: 0; transform: translateX(24px); } }

@@ -22,6 +22,21 @@ describe('App', () => {
     expect(links).toEqual(['Today', 'Apply', 'Jobs', 'Side income', 'Tracker', 'Resume', 'My details', 'Settings']);
     expect(el.querySelector('.sync')?.textContent?.trim()).toBe('Sync');
   });
+
+  it('repeats the last sync and the job counts in the strip', async () => {
+    const fixture = TestBed.createComponent(App);
+    const http = TestBed.inject(HttpTestingController);
+    const strip = () => (fixture.nativeElement.querySelector('.strip') as HTMLElement).textContent?.replace(/\s+/g, ' ');
+    await fixture.whenStable();
+    expect(strip()).toContain('No sync yet');
+    const finished = new Date(Date.now() - 3 * 3600_000).toISOString();
+    http.match('/api/sync/status').forEach((r) => r.flush({ running: false, data_version: '1', results: [], last: { finished, new: 0, discovered: 0, stopped: false } }));
+    http.match('/api/stats').forEach((r) => r.flush({ total: 1234, visible: 56, companies: 7890, by_status: {}, by_source: [], by_region: [], by_job_type: [], has_resume: true, last_sync: {} }));
+    await fixture.whenStable();
+    expect(strip()).toContain('Last sync 3h ago');
+    expect(strip()).toContain('1,234 jobs stored');
+    expect(strip()).toContain('56 fit you');
+  });
 });
 
 describe('ScoreRing', () => {

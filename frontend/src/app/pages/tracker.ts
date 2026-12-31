@@ -4,7 +4,7 @@ import { RouterLink } from '@angular/router';
 import { Api, DataVersion, InsightGroup, Insights, Job, Status } from '../api';
 import { Toasts, ago, cheer, shortDate } from '../core';
 import { JobsStore } from '../store';
-import { Avatar, Dialog, Empty, ScoreRing, SourceBadge } from '../ui';
+import { Avatar, Dialog, Empty, Icon, ScoreRing, SourceBadge } from '../ui';
 import { AddJob } from './add-job';
 import { Pursue } from './pursue';
 
@@ -28,7 +28,7 @@ const COLUMNS: Column[] = [
 
 @Component({
   selector: 'app-tracker',
-  imports: [CdkDropListGroup, CdkDropList, CdkDrag, RouterLink, Avatar, ScoreRing, SourceBadge, Dialog, Empty, AddJob, Pursue],
+  imports: [CdkDropListGroup, CdkDropList, CdkDrag, RouterLink, Avatar, ScoreRing, SourceBadge, Dialog, Empty, Icon, AddJob, Pursue],
   encapsulation: ViewEncapsulation.None,
   template: `
     <div class="page-head">
@@ -96,11 +96,11 @@ const COLUMNS: Column[] = [
     @if (loading()) {
       <div class="trk-board">
         @for (c of columns; track c.status) {
-          <div class="skeleton" style="height: 16rem; border-radius: 16px"></div>
+          <div class="skeleton" style="height: 16rem"></div>
         }
       </div>
     } @else if (!count()) {
-      <app-empty emoji="🗂️" heading="Your board is empty" text="Save a job you like, or add one from any site with its link. Your applications will line up here.">
+      <app-empty icon="board" heading="Your board is empty" text="Save a job you like, or add one from any site with its link. Your applications will line up here.">
         <div class="row">
           <a class="btn primary" routerLink="/jobs">Browse jobs</a>
           <button class="btn" type="button" (click)="adding.set(true)">Add a job by link</button>
@@ -132,7 +132,7 @@ const COLUMNS: Column[] = [
                         <span>Applied {{ shortDate(job.applied_at) }}</span>
                       }
                       @if (job.notes) {
-                        <span title="Has notes" aria-label="Has notes">📝</span>
+                        <span title="Has notes" aria-label="Has notes"><app-icon name="note" /></span>
                       }
                       @if (job.follow_up) {
                         <span class="chip rose" title="Applied a week ago or more and nothing since">Follow up?</span>
@@ -192,50 +192,50 @@ const COLUMNS: Column[] = [
     }
   `,
   styles: `
-    .trk-board { display: grid; grid-template-columns: repeat(5, minmax(13.5rem, 1fr)); gap: 0.9rem; overflow-x: auto; padding-bottom: 1rem; align-items: start; }
-    .trk-col { background: color-mix(in srgb, var(--tint) 7%, var(--surface)); border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; min-width: 0; }
-    .trk-col header { padding: 0.8rem 1rem 0.7rem; background: color-mix(in srgb, var(--tint) 22%, var(--surface)); border-top: 4px solid var(--tint); }
-    .trk-col h2 { display: flex; justify-content: space-between; align-items: center; font-size: 1rem; }
-    .trk-col h2 .mono { font-size: 0.82rem; background: var(--surface); border-radius: 999px; padding: 0.05rem 0.55rem; }
+    .trk-board { display: grid; grid-template-columns: repeat(5, minmax(13.5rem, 1fr)); gap: 0.75rem; overflow-x: auto; padding-bottom: 1rem; align-items: start; }
+    .trk-col { background: var(--surface-2); border: 1px solid var(--line); border-top: 2px solid var(--tint); overflow: hidden; min-width: 0; }
+    .trk-col header { padding: 0.8rem 0.9rem 0.7rem; background: var(--surface); border-bottom: 1px solid var(--line); }
+    .trk-col h2 { display: flex; justify-content: space-between; align-items: center; font: 500 0.75rem/1.6 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; }
+    .trk-col h2 .mono { color: var(--muted); }
     .trk-col small { color: var(--muted); font-size: 0.78rem; }
-    .trk-list { display: grid; gap: 0.6rem; padding: 0.7rem; min-height: 7rem; align-content: start; }
-    .trk-none { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 1.4rem 0.5rem; border: 2px dashed color-mix(in srgb, var(--tint) 35%, transparent); border-radius: 12px; margin: 0; }
-    .trk-card { cursor: grab; border-radius: 14px; }
-    .trk-inner { background: var(--surface); border-radius: 14px; padding: 0.7rem 0.75rem; box-shadow: 0 3px 10px rgb(var(--shadow-rgb) / 0.09); display: grid; gap: 0.5rem; transition: transform 180ms var(--ease), box-shadow 180ms var(--ease); }
-    .trk-card:hover .trk-inner { transform: translateY(-2px); box-shadow: 0 10px 22px color-mix(in srgb, var(--tint, var(--primary)) 28%, transparent); }
+    .trk-list { display: grid; gap: 0.5rem; padding: 0.5rem; min-height: 7rem; align-content: start; }
+    .trk-none { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 1.4rem 0.5rem; border: 1px dashed var(--line-2); margin: 0; }
+    .trk-card { cursor: grab; }
+    .trk-inner { background: var(--surface); border: 1px solid var(--line); padding: 0.75rem; display: grid; gap: 0.6rem; transition: border-color 150ms; }
+    .trk-card:hover .trk-inner { border-color: var(--primary); }
     .trk-top { display: flex; gap: 0.55rem; align-items: center; }
     .trk-text { flex: 1; min-width: 0; display: grid; }
     .trk-text strong { font-size: 0.9rem; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
     .trk-text span { font-size: 0.8rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .trk-foot { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; font-size: 0.76rem; color: var(--muted); }
-    /* dragging: slight tilt; dropping: small bounce */
+    .trk-foot { --chip-pad: 0.1rem 0.4rem; --chip-size: 0.64rem; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; font-size: 0.76rem; color: var(--muted); }
+    /* dragging: slight tilt; dropping: a short flash */
     .cdk-drag-preview.trk-card { cursor: grabbing; }
-    .cdk-drag-preview.trk-card .trk-inner { transform: rotate(3deg) scale(1.03); box-shadow: var(--shadow-lift); }
+    .cdk-drag-preview.trk-card .trk-inner { transform: rotate(2deg); border-color: var(--primary); }
     .cdk-drag-placeholder.trk-card { opacity: 0.3; }
     .cdk-drag-animating { transition: transform 220ms var(--ease); }
     .trk-list.cdk-drop-list-dragging .trk-card:not(.cdk-drag-placeholder) { transition: transform 220ms var(--ease); }
     .trk-dropped .trk-inner { animation: trk-bounce 300ms var(--ease); }
     /* reply stats: stat tiles, then one meter list per breakdown (name, bar, one figure) */
-    .ins { margin-bottom: 1rem; display: grid; gap: 0.9rem; }
+    .ins { margin-bottom: 1.5rem; display: grid; gap: 1.2rem; }
     .ins-head { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; align-items: baseline; justify-content: space-between; }
     .ins-head h2 { font-size: 1.05rem; }
     .ins-head small, .ins-note, .ins-more { color: var(--muted); font-size: 0.8rem; }
-    .ins-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0.6rem; }
-    .ins-tile { background: var(--surface-2); border-radius: 12px; padding: 0.6rem 0.8rem; display: grid; gap: 0.1rem; align-content: start; }
-    .ins-label { font-size: 0.8rem; color: var(--muted); }
-    .ins-value { font-size: 1.5rem; font-weight: 650; line-height: 1.2; }
+    .ins-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); padding: 0 1px 1px 0; }
+    .ins-tile { border: 1px solid var(--line); margin: 0 -1px -1px 0; padding: 0.85rem 1rem; display: grid; gap: 0.2rem; align-content: start; }
+    .ins-label { font: 400 0.66rem/1.5 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .ins-value { font-size: 1.75rem; font-weight: 500; letter-spacing: -0.03em; line-height: 1.2; }
     .ins-sub { font-size: 0.76rem; color: var(--muted); }
     .ins-lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 0.9rem 1.6rem; }
-    .ins-list h3 { font-size: 0.88rem; margin: 0 0 0.4rem; }
+    .ins-list h3 { font-size: 0.88rem; font-weight: 600; margin: 0 0 0.5rem; }
     .ins-list ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
     /* label and figure on one line, the bar under them: long names never get cut, bars share one start */
-    .ins-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 0.6rem; align-items: baseline; font-size: 0.84rem; border-radius: 6px; }
+    .ins-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 0.6rem; align-items: baseline; font-size: 0.84rem; }
     .ins-name { overflow-wrap: anywhere; }
     .ins-name small { color: var(--muted); margin-left: 0.2rem; }
-    .ins-figure { grid-column: 2; grid-row: 1; text-align: right; font-variant-numeric: tabular-nums; }
-    .ins-track { grid-column: 1 / -1; grid-row: 2; height: 8px; border-radius: 0 4px 4px 0; background: color-mix(in srgb, var(--primary) 16%, var(--surface)); overflow: hidden; }
-    .ins-fill { display: block; height: 100%; background: var(--primary); border-radius: 0 4px 4px 0; }
-    @keyframes trk-bounce { 0% { transform: scale(0.94); } 55% { transform: scale(1.05); } 100% { transform: scale(1); } }
+    .ins-figure { grid-column: 2; grid-row: 1; text-align: right; font: 400 0.8rem var(--mono); font-variant-numeric: tabular-nums; }
+    .ins-track { grid-column: 1 / -1; grid-row: 2; height: 4px; background: var(--line); overflow: hidden; }
+    .ins-fill { display: block; height: 100%; background: var(--primary); }
+    @keyframes trk-bounce { from { border-color: var(--primary); background: var(--surface-3); } }
   `,
 })
 export class Tracker {

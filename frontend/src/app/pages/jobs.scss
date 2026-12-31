@@ -1,14 +1,16 @@
 .jobs-head {
   justify-content: flex-start;
   align-items: baseline;
-  margin-bottom: 0.9rem;
+  margin-bottom: 1.5rem;
 }
 
 .filters {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
-  padding: 0.85rem 1rem;
-  margin-bottom: 1rem;
+  padding: 0.9rem 1rem;
+  margin-bottom: 1.5rem;
+  background: var(--surface-2);
 }
 
 .bar-row {
@@ -21,11 +23,15 @@
     flex: 1 1 15rem;
   }
 
+  select.input {
+    font: 400 0.75rem/1.9 var(--mono);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
   .n {
-    font-size: 0.78rem;
-    background: color-mix(in srgb, currentColor 18%, transparent);
-    border-radius: 999px;
-    padding: 0 0.45rem;
+    font-size: 0.72rem;
+    opacity: 0.7;
   }
 }
 
@@ -39,7 +45,7 @@
   .switches {
     grid-column: 1 / -1;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(17.5rem, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(17.5rem, 100%), 1fr));
     gap: 0.6rem 1.2rem;
     padding-top: 0.2rem;
   }
@@ -56,10 +62,6 @@
 
 .chosen > .chip,
 .preset .chip {
-  font: 600 0.82rem var(--font);
-  border: 0;
-  cursor: pointer;
-
   span {
     opacity: 0.6;
     font-size: 1rem;
@@ -77,30 +79,33 @@
 
 .linkish {
   font: inherit;
-  color: var(--primary);
+  color: var(--text);
   background: none;
   border: 0;
   padding: 0;
   text-decoration: underline;
+  text-underline-offset: 0.2em;
   cursor: pointer;
 }
 
 .split {
   display: grid;
   grid-template-columns: minmax(0, 27rem) minmax(0, 1fr);
-  gap: 1.1rem;
+  gap: 1.5rem;
   align-items: start;
 }
 
+// One column of rows that share their borders.
 .list {
   display: grid;
-  gap: 0.6rem;
+  grid-template-columns: minmax(0, 1fr);
+  padding-bottom: 1px;
   min-width: 0;
 }
 
 .row-skeleton {
-  height: 5.4rem;
-  border-radius: var(--radius);
+  height: 6.6rem;
+  margin-bottom: -1px;
 }
 
 .job {
@@ -108,25 +113,25 @@
   align-items: center;
   gap: 0.85rem;
   width: 100%;
-  padding: 0.85rem 1rem;
+  margin-bottom: -1px;
+  padding: 1rem 1.05rem;
   text-align: left;
   font: inherit;
   color: var(--text);
   background: var(--surface);
-  border: 1.5px solid transparent;
-  border-radius: var(--radius);
-  box-shadow: 0 4px 14px rgb(var(--shadow-rgb) / 0.07);
+  border: 1px solid var(--line);
   cursor: pointer;
-  transition: transform 180ms var(--ease), box-shadow 180ms var(--ease), border-color 180ms;
+  transition: background 150ms, border-color 150ms;
 
   &:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 28px color-mix(in srgb, var(--primary) 26%, transparent);
+    background: var(--surface-2);
   }
 
   &.active {
+    position: relative;
+    z-index: 1;
     border-color: var(--primary);
-    box-shadow: 0 10px 26px color-mix(in srgb, var(--primary) 24%, transparent);
+    box-shadow: inset 3px 0 0 var(--primary);
   }
 
   &.closed {
@@ -136,13 +141,14 @@
 
 .body {
   display: grid;
-  gap: 0.15rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.2rem;
   flex: 1;
   min-width: 0;
 }
 
 .title {
-  font-weight: 700;
+  font-weight: 600;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -165,16 +171,12 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.35rem;
-  margin-top: 0.2rem;
-
-  .chip {
-    font-size: 0.74rem;
-    padding: 0.1rem 0.6rem;
-    text-transform: capitalize;
-  }
+  margin-top: 0.35rem;
+  --chip-pad: 0.1rem 0.4rem;
+  --chip-size: 0.66rem;
 
   .age {
-    font-size: 0.76rem;
+    font: 400 0.72rem/1.4 var(--mono);
     color: var(--muted);
     margin-left: auto;
   }
@@ -182,13 +184,13 @@
 
 .more {
   justify-self: center;
-  margin-top: 0.5rem;
+  margin-top: 1.2rem;
 }
 
 .detail {
   position: sticky;
-  top: 4.6rem;
-  max-height: calc(100vh - 5.6rem);
+  top: 5rem;
+  max-height: calc(100vh - 6rem);
   overflow: auto;
   display: grid;
   gap: 1.1rem;
@@ -205,13 +207,15 @@
     min-width: 0;
 
     h2 {
-      font-size: 1.35rem;
-      font-weight: 800;
-      line-height: 1.25;
+      font-size: 1.7rem;
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
     }
 
     p {
-      font-weight: 600;
+      margin-top: 0.3rem;
+      font-weight: 500;
     }
 
     .muted {
@@ -221,12 +225,11 @@
   }
 
   h3 {
-    font-size: 0.82rem;
-    font-weight: 700;
+    font: 400 0.69rem/1.5 var(--mono);
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
     color: var(--muted);
-    margin-bottom: 0.45rem;
+    margin-bottom: 0.5rem;
   }
 
   .back {
@@ -238,16 +241,23 @@
 .skills {
   display: grid;
   gap: 0.9rem;
-  padding: 0.9rem 1rem;
-  border-radius: 14px;
+  padding: 1rem;
   background: var(--surface-2);
+  border: 1px solid var(--line);
 }
 
 .description {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  line-height: 1.65;
+  line-height: 1.7;
+  color: var(--text-2);
   margin-top: -0.6rem;
+}
+
+@media (max-width: 640px) {
+  .bar-row select.input {
+    flex: 1 1 100%;
+  }
 }
 
 @media (max-width: 980px) {
@@ -299,41 +309,34 @@
 // ---------- small pieces ----------
 
 .bar {
-  height: 3px;
-  border-radius: 999px;
+  height: 2px;
+  margin-bottom: 0.4rem;
   background: linear-gradient(90deg, transparent, var(--primary), transparent);
   background-size: 200% 100%;
   animation: shimmer 1.1s linear infinite;
 }
 
 kbd {
-  font: 600 0.78rem var(--mono);
+  font: 400 0.75rem var(--mono);
   padding: 0.05rem 0.4rem;
-  border: 1px solid var(--line);
-  border-bottom-width: 2px;
-  border-radius: 6px;
+  border: 1px solid var(--line-2);
   background: var(--surface-2);
 }
 
 .help {
   display: grid;
   gap: 0.45rem;
+  margin-bottom: 0.8rem;
   font-size: 0.88rem;
 }
 
 .tags .pay {
-  font: 600 0.76rem var(--mono);
-  color: color-mix(in srgb, var(--mint) 60%, var(--text));
+  font: 500 0.75rem var(--mono);
+  color: var(--text);
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.warn {
-  padding: 0.55rem 0.8rem;
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--sun) 20%, var(--surface));
 }
 
 .meta {
@@ -345,8 +348,8 @@ kbd {
 
   summary {
     cursor: pointer;
-    font-weight: 600;
-    color: var(--muted);
+    font-weight: 500;
+    color: var(--text-2);
   }
 
   ul {
@@ -355,8 +358,8 @@ kbd {
     padding: 0.7rem 0.9rem;
     display: grid;
     gap: 0.35rem;
-    border-radius: 12px;
     background: var(--surface-2);
+    border: 1px solid var(--line);
   }
 
   li {
@@ -382,7 +385,6 @@ kbd {
     background: none;
     border: 0;
     padding: 0.2rem 0.35rem;
-    border-radius: 50%;
     cursor: pointer;
 
     &:hover {
@@ -392,6 +394,6 @@ kbd {
 }
 
 .preset-name {
-  padding: 0.3rem 0.8rem;
+  padding: 0.3rem 0.7rem;
   font-size: 0.86rem;
 }

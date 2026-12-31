@@ -10,7 +10,7 @@
 
 @if (stats() && !stats()!.total && !store.loading()) {
   <app-empty
-    emoji="🚀"
+    icon="inbox"
     heading="No jobs yet"
     [text]="stats()!.has_resume ? 'Hit Sync and JobHub will check job boards and about 10,000 company career pages for roles that fit you.' : 'Upload your resume and hit Sync to get started.'"
   >
@@ -165,7 +165,7 @@
           <div class="skeleton row-skeleton"></div>
         }
       } @else if (!store.items().length) {
-        <app-empty emoji="🔍" heading="Nothing matches those filters" text="Loosen a filter or two. Good roles are still out there.">
+        <app-empty icon="search" heading="Nothing matches those filters" text="Loosen a filter or two. Good roles are still out there.">
           <button class="btn primary" type="button" (click)="clear()">Clear filters</button>
         </app-empty>
       } @else {
@@ -187,7 +187,7 @@
                         [title]="(fitTips[job.fit] || '') + (job.exp_source === 'title' ? ' · Estimated from the job title' : '')">{{ y }}</span>
                 }
                 @if (job.top_payer) {
-                  <span class="chip mint" title="On your top-payer list">💎 Top payer</span>
+                  <span class="chip mint" title="On your top-payer list"><app-icon name="gem" /> Top payer</span>
                 }
                 @if (job.job_type === 'contract') {
                   <span class="chip" title="Contract or freelance work">Contract</span>
@@ -261,7 +261,7 @@
                   [title]="job.exp_source === 'title' ? 'Estimated from the job title' : job.exp_source === 'source' ? 'From the job board' : 'From the job description'">Asks {{ y }}</span>
           }
           @if (job.top_payer) {
-            <span class="chip mint">💎 Top payer</span>
+            <span class="chip mint"><app-icon name="gem" /> Top payer</span>
           }
           @if (job.salary) {
             <span class="chip mint">{{ job.salary }}</span>
@@ -302,7 +302,7 @@
             <a class="btn accent" [href]="job.url_direct || job.url" target="_blank" rel="noopener noreferrer" (click)="openedEmployer(job)">Apply ↗</a>
           }
           @if (job.auto_apply) {
-            <button class="btn" type="button" (click)="applying.set(job)" title="Fill the application form for me">⚡ One-click apply</button>
+            <button class="btn" type="button" (click)="applying.set(job)" title="Fill the application form for me"><app-icon name="bolt" /> One-click apply</button>
           }
           @if (job.url) {
             <button class="btn ghost" type="button" (click)="checkOpen(job)" [disabled]="checking()" title="Check the posting is still up before you spend time on it">{{ checking() ? 'Checking…' : 'Is it still open?' }}</button>
@@ -400,7 +400,7 @@
         }
       } @else {
         <div class="empty">
-          <div class="emoji" aria-hidden="true">👈</div>
+          <div class="mark" aria-hidden="true"><app-icon name="back" /></div>
           <h2>Pick a job</h2>
           <p>Its match breakdown, description and apply link show up here. <button type="button" class="linkish" (click)="help.set(true)">Keyboard shortcuts</button></p>
         </div>

@@ -9,7 +9,7 @@ h2 {
   margin-top: 0.15rem;
 }
 
-.small {
+.small:not(.btn) {
   font-size: 0.84rem;
 }
 
@@ -56,21 +56,19 @@ h2 {
   align-items: center;
   gap: 1rem;
   padding: 0.7rem 1rem;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--surface) 88%, transparent);
-  backdrop-filter: blur(10px);
-  box-shadow: var(--shadow-lift);
+  background: var(--surface);
+  border: 1px solid var(--primary);
   animation: rise 220ms var(--ease) both;
 }
 
 .ok {
   color: var(--mint);
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .bad {
   color: var(--rose);
-  font-weight: 600;
+  font-weight: 500;
   overflow-wrap: anywhere;
 }
 
@@ -81,26 +79,26 @@ h2 {
 .origins {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
-  gap: 0.7rem;
+  padding: 0 1px 1px 0;
 }
 
 .origin {
   display: grid;
+  align-content: start;
   gap: 0.05rem;
   text-align: left;
   font: inherit;
   color: var(--text);
-  background: var(--surface-2);
-  border: 1.5px solid transparent;
-  border-radius: 14px;
-  padding: 0.7rem 0.95rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  margin: 0 -1px -1px 0;
+  padding: 0.9rem 1rem;
   cursor: pointer;
-  transition: transform 160ms var(--ease), border-color 160ms;
+  transition: background 150ms, border-color 150ms;
 
   app-count {
     font-size: 1.4rem;
-    font-weight: 700;
-    color: var(--primary);
+    font-weight: 500;
   }
 
   small {
@@ -109,12 +107,14 @@ h2 {
   }
 
   &:hover {
-    transform: translateY(-2px);
+    background: var(--surface-2);
   }
 
   &.on {
+    position: relative;
+    z-index: 1;
     border-color: var(--primary);
-    background: color-mix(in srgb, var(--primary) 10%, var(--surface));
+    background: var(--surface-3);
   }
 }
 
@@ -122,7 +122,7 @@ h2 {
   padding: 1rem;
   text-align: center;
   background: var(--surface-2);
-  border-radius: 14px;
+  border: 1px solid var(--line);
 }
 
 .companies {
@@ -169,9 +169,9 @@ td {
 }
 
 th {
-  font-size: 0.78rem;
+  font: 400 0.69rem/1.5 var(--mono);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.12em;
   color: var(--muted);
 }
 
@@ -196,7 +196,6 @@ th {
 
   details {
     border: 1px solid var(--line);
-    border-radius: 12px;
     padding: 0.4rem 0.7rem;
   }
 
@@ -247,12 +246,13 @@ th {
 
 .callout {
   padding: 0.55rem 0.8rem;
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--sun) 18%, var(--surface));
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--sun);
 }
 
 .trouble {
   font-size: 0.78rem;
-  font-weight: 600;
-  color: color-mix(in srgb, var(--rose) 75%, var(--text));
+  font-weight: 500;
+  color: var(--rose);
 }

@@ -21,6 +21,6 @@ docker compose -f docker-compose.dev.yml up
 | `src/app/api.ts` | every backend call and its types |
 | `src/app/store.ts` | the job list, its filters, and the cache that survives a refresh |
 | `src/app/core.ts` | theme, toasts, sync progress, dates and labels |
-| `src/app/ui.ts` | small shared components: score ring, chips, tabs, dialog |
+| `src/app/ui.ts` | small shared components: icons, score ring, chips, tabs, dialog |
 | `src/app/pages/` | the screens, and the dialogs they open |
 | `src/styles.scss` | colours, spacing and both themes |

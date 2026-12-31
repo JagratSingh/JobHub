@@ -3,7 +3,7 @@ import { Router, RouterLink } from '@angular/router';
 import { Api, DataVersion, InterviewOutcome, InterviewRound, Job, MessageKind, Referral, SetupItem, Settings, Status, TodayData, errorText } from '../api';
 import { Sync, Toasts, ago, cheer, copyText, dateIn, greeting, whenLabel, yearsLabel } from '../core';
 import { JobsStore } from '../store';
-import { Avatar, Empty, ScoreRing } from '../ui';
+import { Avatar, Empty, Icon, ScoreRing } from '../ui';
 import { MessageDialog } from './message-dialog';
 
 /** Last answer, so coming back to this screen shows at once while it refreshes. */
@@ -12,7 +12,7 @@ let remembered: TodayData | null = null;
 /** Where to start the day: what needs me, then the best jobs to apply to. */
 @Component({
   selector: 'app-today',
-  imports: [RouterLink, Avatar, Empty, ScoreRing, MessageDialog],
+  imports: [RouterLink, Avatar, Empty, Icon, ScoreRing, MessageDialog],
   templateUrl: './today.html',
   styleUrl: './today.scss',
 })

@@ -3,7 +3,7 @@ import { Router, RouterLink } from '@angular/router';
 import { Api, FilterPreset, Job, Status, errorText } from '../api';
 import { SOURCE_LABELS, Sync, Toasts, ago, cheer, shortDate, yearsLabel } from '../core';
 import { DEFAULT_FILTERS, Filters, JobsStore } from '../store';
-import { Avatar, Empty, ScoreRing, SourceBadge } from '../ui';
+import { Avatar, Empty, Icon, ScoreRing, SourceBadge } from '../ui';
 import { ApplyDialog } from './apply-dialog';
 import { Pursue } from './pursue';
 
@@ -37,7 +37,7 @@ export function statusFits(filter: string, status: Status): boolean {
 
 @Component({
   selector: 'app-jobs',
-  imports: [RouterLink, Avatar, Empty, ScoreRing, SourceBadge, ApplyDialog, Pursue],
+  imports: [RouterLink, Avatar, Empty, Icon, ScoreRing, SourceBadge, ApplyDialog, Pursue],
   templateUrl: './jobs.html',
   styleUrl: './jobs.scss',
 })

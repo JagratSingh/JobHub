@@ -1,16 +1,16 @@
 @if (failed()) {
-  <app-empty emoji="🔌" heading="JobHub is not answering" text="Check that Docker Desktop is running, then try again.">
+  <app-empty icon="plug" heading="JobHub is not answering" text="Check that Docker Desktop is running, then try again.">
     <button class="btn primary" type="button" (click)="retry()">Try again</button>
   </app-empty>
 } @else if (!data()) {
   <div class="stack">
-    <div class="skeleton" style="height: 6rem; border-radius: 16px"></div>
-    <div class="skeleton" style="height: 20rem; border-radius: 16px"></div>
+    <div class="skeleton" style="height: 6rem"></div>
+    <div class="skeleton" style="height: 20rem"></div>
   </div>
 } @else {
   @let t = data()!;
   <header class="top">
-    <h1>{{ hello }}{{ t.name ? ', ' + t.name : '' }} <span aria-hidden="true">👋</span></h1>
+    <h1>{{ hello }}{{ t.name ? ', ' + t.name : '' }}</h1>
     <p class="muted">
       @if (due()) {
         {{ due() }} {{ due() === 1 ? 'thing needs' : 'things need' }} you.
@@ -114,7 +114,7 @@
           </span>
         </div>
         @if (!t.matches.length) {
-          <app-empty emoji="🚀" [heading]="t.has_resume ? 'No strong matches right now' : 'Start with your resume'" [text]="t.has_resume ? 'A sync looks at job boards and about 10,000 company career pages.' : 'Upload it once and JobHub finds and scores roles for you.'">
+          <app-empty icon="inbox" [heading]="t.has_resume ? 'No strong matches right now' : 'Start with your resume'" [text]="t.has_resume ? 'A sync looks at job boards and about 10,000 company career pages.' : 'Upload it once and JobHub finds and scores roles for you.'">
             @if (t.has_resume) {
               <button class="btn accent" type="button" (click)="sync.start('quick')" [disabled]="sync.running()">{{ sync.running() ? 'Syncing…' : 'Quick sync' }}</button>
             } @else {
@@ -143,7 +143,7 @@
                     <span class="chip mint pay">{{ job.salary_inr || job.salary }}</span>
                   }
                   @if (job.top_payer) {
-                    <span class="chip mint">💎 Top payer</span>
+                    <span class="chip mint"><app-icon name="gem" /> Top payer</span>
                   }
                 </div>
                 <div class="acts">
@@ -179,7 +179,7 @@
             <span class="mono">{{ t.week.goal }}</span>
             <button type="button" (click)="goal(1)" aria-label="Raise the weekly goal">+</button>
             @if (t.week.streak > 1) {
-              <span class="streak">🔥 {{ t.week.streak }} day streak</span>
+              <span class="streak"><app-icon name="flame" /> {{ t.week.streak }} day streak</span>
             }
           </p>
         </div>
