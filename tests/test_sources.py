@@ -441,3 +441,13 @@ def test_job_type_filter_and_counts(open_filters, client):
                                       "experience": {"show_over": True}})
     counts = {r["job_type"]: r["count"] for r in client.get("/api/stats").json()["by_job_type"]}
     assert counts == {"contract": 3, "full_time": 3}
+
+
+def test_india_listed_next_to_its_cities():
+    from app.sources.enterprise import _india_facets
+    places = [{"descriptor": d, "id": i} for d, i in (
+        ("Basel", "b"), ("Hyderabad", "h"), ("India", "in"), ("Indianapolis", "us"), ("Chennai", "c"))]
+    roche = [{"facetParameter": "locationMainGroup", "values": [{"facetParameter": "locations", "values": places}]}]
+    assert _india_facets(roche) == {"locations": ["in", "h", "c"]}
+    country = {"facetParameter": "locationCountry", "values": [{"descriptor": "India", "id": "IN1"}]}
+    assert _india_facets([country, *roche]) == {"locationCountry": ["IN1"]}

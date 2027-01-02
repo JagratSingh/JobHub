@@ -30,10 +30,12 @@ def _find_facet(facets: list[dict], wanted: str) -> tuple[str, str] | None:
 
 
 def _india_facets(facets: list[dict]) -> dict[str, list[str]]:
-    """Facet filter for India. The country facet if there is one, else every Indian city/site listed."""
+    """Facet filter for India: the country facet if there is one, else every Indian city/site listed.
+
+    Roche lists "India" as one place next to Hyderabad and Chennai, so the Indian places that share
+    a facet with "India" are always added. Values of one facet are OR-ed.
+    """
     exact = _find_facet(facets, "india")
-    if exact:
-        return {exact[0]: [exact[1]]}
     from ..matching import _INDIA
     found: dict[str, list[str]] = {}
 
@@ -47,6 +49,9 @@ def _india_facets(facets: list[dict]) -> dict[str, list[str]]:
                     found.setdefault(param, []).append(value["id"])
 
     walk(facets)
+    if exact:
+        param, country = exact
+        return {param: list(dict.fromkeys([country, *found.get(param, [])]))[:40]}
     if not found:
         return {}
     param = max(found, key=lambda p: len(found[p]))  # one facet only: several would be AND-ed
