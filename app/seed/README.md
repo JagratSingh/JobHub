@@ -30,6 +30,9 @@ API call per hit.
 | Arcesium | Greenhouse `arcesiumllc` (38 jobs, 11 India) | yes, `companies_seed.csv` |
 | Glean | Greenhouse `gleanwork` (124 jobs, 20 India; the page builds the link in script, slug found by API) | yes, `companies_seed.csv` |
 | UiPath | Ashby `uipath` (98 jobs, 10 India) | yes, `companies_seed.csv` |
+| Roche | Workday `roche.wd3.myworkdayjobs.com/roche-ext` (37 India jobs on 2027-01-02, listed per city) | yes, `workday_seed.csv` |
+| Charles Schwab, Octave, Anaptyss | own sites (2027-01-02) | yes, `app/sources/employers.py` reads their sitemaps |
+| T-Mobile | Workday for the US; India jobs are on Talent500 | no: see "Not automated" in `docs/reference.md` |
 | Atlassian | iCIMS | no: system not supported |
 | American Express | Eightfold (`aexp`) | no: Eightfold not built (fewer than 3 wanted companies use it) |
 | Qualcomm | Eightfold | no: same |

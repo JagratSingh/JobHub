@@ -51,7 +51,7 @@ def html_to_text(value: object) -> str:
 
 
 def clean(value: str) -> str:
-    value = value.replace("\xa0", " ").replace("\r", "")
+    value = value.replace("\xa0", " ").replace("\r", "").replace("\u200b", "")
     value = re.sub(r"[ \t]+", " ", value)
     value = re.sub(r" ?\n ?", "\n", value)
     return re.sub(r"\n{3,}", "\n\n", value).strip()

@@ -465,7 +465,7 @@ CITY_ALIASES = {
 }
 # Lower rank = closer to the employer.
 _RANK = {"greenhouse": 0, "lever": 0, "ashby": 0, "workday": 0, "smartrecruiters": 0, "manual": 0,
-         "amazon": 0, "improving": 0, "workable": 0,
+         "amazon": 0, "improving": 0, "workable": 0, "schwab": 0, "octave": 0, "anaptyss": 0,
          "linkedin": 1, "indeed": 1, "naukri": 1, "google": 1, "glassdoor": 1, "instahyre": 1,
          "hirist": 1, "hasjob": 1}
 

@@ -69,10 +69,11 @@ How each part works, in detail. For what JobHub is and how to start it, see the 
 | Source | How | Notes |
 |---|---|---|
 | Greenhouse, Lever, Ashby | Official public job-board APIs | Over 9,000 companies from the [directory](../README.md#credits), plus `app/seed/companies_seed.csv`. A posting gone from the board is marked "Posting removed" at once |
-| Workday | The JSON endpoint each career site calls | 53 sites (`app/seed/workday_seed.csv`). Since December 2026 they answer with a "prove you are human" page, so nothing comes in; see [Rate limits](#rate-limits) |
+| Workday | The JSON endpoint each career site calls | 54 sites (`app/seed/workday_seed.csv`). In December 2026 they answered with a "prove you are human" page; on 2027-01-02 they answered again, but many soon asked to slow down; see [Rate limits](#rate-limits) |
 | SmartRecruiters | Public postings API | Bosch, ServiceNow, Freshworks, LinkedIn, Wise and others |
 | Amazon | amazon.jobs search JSON | India software roles, with the qualifications text |
 | Improving | The site's own jobs feed | One list for every region; includes InfraCloud, its India arm |
+| Charles Schwab, Octave, Anaptyss | The sitemap each career site publishes, then the page of each job whose title fits | At most 40 pages per sync; a job already stored is not opened again. Octave is the software company spun off from Hexagon; its pages give no posting date |
 | LinkedIn, Indeed, Naukri, Google Jobs | [python-jobspy](https://github.com/speedyapply/JobSpy), public logged-out pages | See [About LinkedIn](#about-linkedin). Naukri is asked only for jobs that accept your years (JobSpy has no option for it, so one search parameter is added; if JobSpy changes, the search runs without it). Naukri's experience range and LinkedIn's level are used. Google Jobs sends apps a page without jobs (none received so far, checked December 2026) |
 | Instahyre | The site's public search endpoint, plus each job page | India only. The job page gives the experience range; it sits behind a bot check at times, then the job is stored from the list |
 | Hirist | The site's search endpoint | India tech. Filtered by experience on Hirist's side; years and salary are structured |
@@ -101,6 +102,7 @@ How each part works, in detail. For what JobHub is and how to start it, see the 
 | Daijob | Most roles need business Japanese and the listing has no language flag; every detail page would have to be read |
 | Crypto Jobs List | Cloudflare challenge on the feed |
 | Virtual Vocations | HTTP 403 bot wall, and full listings need a paid membership |
+| T-Mobile (India) | Its own Workday site lists no jobs in India. Those are on Talent500, where the pages are built in the browser and the data comes back empty without the site's own key (2027-01-02). Some reach JobHub through freehire.me as "TMUS Global Solutions" |
 | Cutshort | Its terms forbid scraping, with account suspension as the penalty (read 2026-12-23). Browse it yourself and use "Add job by link" |
 | EU Remote Jobs | Feed and REST API answer 401; the listing endpoint works but its roles are EU-only, so it was left out |
 | 4 Day Week | The API ignores its filters (35,000 unfiltered jobs) |

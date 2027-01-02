@@ -251,7 +251,7 @@ export const SOURCE_LABELS: Record<string, string> = {
   rocketship: 'Remote Rocketship', weworkremotely: 'We Work Remotely', jobspresso: 'Jobspresso', nodesk: 'NoDesk',
   rwfa: 'Real Work From Anywhere', hasjob: 'Hasjob', landingjobs: 'Landing.jobs', hnhiring: 'HN Who is hiring',
   japandev: 'Japan Dev', workable: 'Workable', arcdev: 'Arc.dev', pythonorg: 'python.org Jobs',
-  improving: 'Improving',
+  improving: 'Improving', schwab: 'Charles Schwab', octave: 'Octave', anaptyss: 'Anaptyss',
 };
 
 export const REGION_LABELS: Record<string, string> = {

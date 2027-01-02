@@ -31,6 +31,9 @@ const GROUPS: Group[] = [
     items: [
       { key: 'amazon', label: 'Amazon Jobs' },
       { key: 'improving', label: 'Improving', note: 'includes InfraCloud (its India arm)' },
+      { key: 'schwab', label: 'Charles Schwab' },
+      { key: 'octave', label: 'Octave', note: 'the software company spun off from Hexagon' },
+      { key: 'anaptyss', label: 'Anaptyss' },
     ],
   },
   {

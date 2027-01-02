@@ -270,6 +270,7 @@ DEFAULT_SETTINGS: dict[str, Any] = {
         "remotive": True, "remoteok": True, "arbeitnow": True, "jobicy": True,
         "adzuna": False, "mercor": True, "instahyre": True,
         "hirist": True, "himalayas": True, "workingnomads": True, "amazon": True, "improving": True,
+        "schwab": True, "octave": True, "anaptyss": True,
         "weworkremotely": True, "jobspresso": True, "nodesk": True, "rwfa": True, "hasjob": True,
         "freehire": True, "wellfound": True, "rocketship": True, "japandev": True,
         "workable": True, "arcdev": True, "pythonorg": True,

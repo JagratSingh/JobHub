@@ -62,19 +62,27 @@ def parse_page(url: str, page: str) -> dict[str, Any]:
                            "description": "", "salary": None, "posted_at": None, "found": False}
     for block in _LD.findall(page):
         try:
-            data = json.loads(html.unescape(block.strip()) if "&quot;" in block else block.strip())
+            data = json.loads(block.strip())
         except ValueError:
-            continue
+            try:  # the whole block is entity-escaped
+                data = json.loads(html.unescape(block.strip()))
+            except ValueError:
+                continue
         posting = next(_postings(data), None)
         if not posting:
             continue
         org = posting.get("hiringOrganization")
+        description = html_to_text(s(posting.get("description")))
+        extra = posting.get("qualifications")  # some sites keep the years of experience only here
+        extra = html_to_text(extra) if isinstance(extra, str) else ""
+        if extra and extra not in description:
+            description = f"{description}\n\n{extra}".strip()
         job.update(
             title=html_to_text(s(posting.get("title"))),
             company=s(org.get("name")) if isinstance(org, dict) else s(org),
             location=_location(posting),
             remote=s(posting.get("jobLocationType")).upper() == "TELECOMMUTE",
-            description=html_to_text(s(posting.get("description"))),
+            description=description,
             salary=_salary(posting), posted_at=s(posting.get("datePosted")) or None, found=True)
         return job
     meta = {k.lower(): html.unescape(v).strip() for k, v in _META.findall(page)}

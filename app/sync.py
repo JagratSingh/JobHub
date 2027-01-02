@@ -26,7 +26,7 @@ LABELS = {
     "rwfa": "Real Work From Anywhere", "hasjob": "Hasjob", "japandev": "Japan Dev",
     "wellfound": "Wellfound", "rocketship": "Remote Rocketship", "freehire": "freehire.me",
     "workable": "Workable", "arcdev": "Arc.dev", "pythonorg": "python.org Jobs",
-    "improving": "Improving",
+    "improving": "Improving", "schwab": "Charles Schwab", "octave": "Octave", "anaptyss": "Anaptyss",
 }
 
 STATE: dict[str, Any] = {
@@ -597,12 +597,12 @@ MIN_HOURS = {"remotive": 6, "remoteok": 1, "arbeitnow": 1, "jobicy": 1, "working
              "weworkremotely": 1, "jobspresso": 1, "nodesk": 1, "rwfa": 1, "hasjob": 1,
              "himalayas": 1, "hnhiring": 6, "rocketship": 1, "wellfound": 6, "japandev": 6, "freehire": 3,
              "amazon": 3, "workable": 3, "arcdev": 3, "pythonorg": 3,
-             "improving": 6}
+             "improving": 6, "schwab": 6, "octave": 6, "anaptyss": 6}
 
 
 def plan(settings: dict, only: list[str] | None = None) -> list[tuple[str, Runner]]:
     """The ordered list of (source name, runner) for this sync."""
-    from .sources import ats, boards, enterprise, feeds, japan, jobspy_src, worldwide
+    from .sources import ats, boards, employers, enterprise, feeds, japan, jobspy_src, worldwide
 
     on = settings["sources"]
     relocation = bool(settings.get("relocation", True))
@@ -626,6 +626,8 @@ def plan(settings: dict, only: list[str] | None = None) -> list[tuple[str, Runne
     unit("instahyre", "instahyre", boards.instahyre)
     unit("amazon", "amazon", boards.amazon)
     unit("improving", "improving", boards.improving)
+    for name in employers.EMPLOYERS:
+        unit(name, name, employers.runner(name))
     unit("landingjobs", "landingjobs", boards.landingjobs, relocation)
     unit("freehire", "freehire", boards.freehire)
     unit("wellfound", "wellfound", boards.wellfound)
