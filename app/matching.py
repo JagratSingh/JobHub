@@ -24,6 +24,7 @@ _TITLE_FIXES = [
     (r"\ba\.i\.", "ai"),
     (r"\bsde[\s-]*(?:\d|i{1,3})\b", "sde"),
     (r"\bsoftware development engineer\b", "sde software engineer"),
+    (r"\bsoftware development (?:and|&) engineering\b", "sde software engineer"),  # Charles Schwab
 ]
 GENERIC = {
     "developer", "engineer", "senior", "junior", "lead", "software", "programmer",

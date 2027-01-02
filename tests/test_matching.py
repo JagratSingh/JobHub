@@ -70,6 +70,7 @@ def test_title_matching():
     assert m.title_matches("Full-Stack Developer (Angular)", kw)
     assert m.title_matches("Senior Back End Engineer", kw)
     assert m.title_matches("Software Development Engineer II", kw)
+    assert m.title_matches("Specialist, Software Development & Engineering", kw)
     assert m.title_matches("SDE-2, Payments", kw)
     assert m.title_matches("Node.js Developer", kw)
     assert m.title_matches("AI Engineer", kw)
